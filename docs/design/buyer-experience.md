@@ -1,25 +1,40 @@
-# Stunt Double · buyer experience · pass 8
+# Stunt Double · buyer experience · pass 9
 
-Pass 8 keeps the pass 7 direction (pearl / alabaster-mist studio ground, champagne and periwinkle light pools, Liquid Glass chrome, charcoal ink, deep garnet accent, cover-first layout) and fixes the primary button Ian flagged. Pass 7 and earlier passes, the spec, and git repos were not modified.
+**Locked:** On Dec 28, 2026, Ian said "Lets lock it" for this pass 9 Ready hierarchy. Pass 9 is the locked buyer-experience design. Later the same day he asked to replace the pass 8 design on PR 1 with this locked pass 9.
 
-## Primary buttons
+Pass 9 changes only the Ready screens. Everything else is the pass 8 design: pearl-mist studio ground, champagne and periwinkle light pools, Liquid Glass chrome, charcoal ink, cover-first layout, and the pass 8 button material with no horizontal gloss seam. Pass 8 and earlier passes were not modified. `docs/spec.md` is unchanged.
 
-The dark CTA (`Make my issue`, `Check again`, `Try again`, `Back to your purchase`) and the garnet `Download the PDF` had a white gloss layer that stopped at 50% of the button height. That hard horizontal line read as old glossy plastic.
+## Decision
 
-- Removed that mid-button gloss layer completely. There is no horizontal seam on any primary button.
-- Dark CTA: smoked obsidian glass, `rgba(36,35,48,.70)` to `rgba(24,23,34,.74)`, `backdrop-filter: blur(22px) saturate(1.85)`. The pearl ground lightens it slightly compared with pass 7, and white text stays crisp.
-- `Download the PDF`: deep garnet glass, `rgba(138,28,70,.76)` to `rgba(116,22,58,.78)`, same blur and saturation.
-- Depth now comes from the edge: a `1px` hairline rim at `rgba(255,255,255,.34)` (`.38` on garnet), inset top highlight `inset 0 1px 1px rgba(255,255,255,.45)`, faint inset bottom highlight `rgba(255,255,255,.10)`, a soft top glow that fades out with no edge, and a diffused shadow underneath.
+On Dec 28, 2026, Ian decided that the PDF stays in v1 but becomes the secondary action. Saving the 8 phone images (JPEGs, 1080×1350) is the primary action, because people post and share images, not PDFs. The PDF remains a keepsake and print download.
 
-## Small polish
+The spec still requires separate PDF and JPEG downloads, with no ZIP. **"Save all 8 pages" hands over the 8 JPEGs, not a zip.** On iPhone, the share sheet can save those 8 images straight to Photos.
 
-- Completed step discs (`Photos checked`, `In line`) and the current-step disc had no hard band, but they were nearly opaque with a glossy cap. They now use the same smooth translucent glass and rim as the buttons.
-- `phone-03-rejected` and `desktop-03-rejected`: the rejected slot is widened to fit Replace and Remove, and its 68px thumbnail was left-aligned inside it, so "Photo 2" and the pills sat right of the thumbnail. The thumbnail is now centered, and the caption, thumbnail and pills line up.
-- `phone-09-expired` and the other quiet states: the body paragraph inherited the shared glass `backdrop-filter`, which drew a faint rectangle behind the text inside the sheet. The paragraph is plain text now.
+## New hierarchy on Ready
+
+Under the timer (phone), and under the timer and cover in the left column (desktop):
+
+1. Primary, full width: **Save all 8 pages**
+2. Secondary, full width, directly under it: **Download the PDF**
+3. Fine print: **All 8 phone images, ready to post. The PDF is the whole issue in one file.**
+4. The existing **Phone images** grid, with each page's own **Save**. The individual Saves are unchanged.
+
+The garnet `Download the PDF` button from pass 8 is gone from Ready. Garnet is no longer used for a Ready action.
+
+## Button treatments
+
+- **Save all 8 pages** uses the pass 8 smoked obsidian primary glass (`.go`), the same treatment as `Make my issue`: `rgba(36,35,48,.70)` to `rgba(24,23,34,.74)`, `backdrop-filter: blur(22px) saturate(1.85)`, white label, `1px` hairline rim at `rgba(255,255,255,.34)`, inset top highlight, soft top glow with no seam, diffused shadow underneath.
+- **Download the PDF** is quiet translucent light glass (`.go.quiet`): white at about `.56` to `.40` opacity over the pearl ground, charcoal label `#1d1d26`, hairline rim `rgba(34,36,52,.16)` with a soft inner white edge, and a lighter shadow. Same capsule shape and height as the primary, so it reads as a real button, but clearly less prominent. Not garnet, and not a text link.
+
+## Layout notes
+
+- Phone: the cover stays the pass 8 size (198×248 CSS px) and in the same position. Both buttons and the fine print are fully visible on the first 390×844 screen without scrolling. The extra button pushes the first row of page Saves below the fold; the tops of the Cover and Page 2 images still show. The gaps around the button pair were tightened slightly (10px above the primary, 8px between the buttons) instead of shrinking the cover.
+- Phone fine print is set as two lines, one sentence per line, so it does not break mid-phrase. Desktop keeps it on one line.
+- Desktop: the pair sits in the left column under the timer. The right-side grid is unchanged.
 
 ## Unchanged
 
-Copy, flow, states, cover treatment, and the rest of the glass system are the same as pass 7. The open questions from pass 7 still stand: whether the recovery button names Hummingbird, whether photo 1 can be removed, and the final style and layout names.
+Copy outside the Ready actions, flow, states, cover treatment, and the rest of the glass system are the same as pass 8. Every screen other than `phone-07-ready` and `desktop-07-ready` is pixel-identical to pass 8.
 
 ## Files
 
@@ -27,7 +42,7 @@ Phone: `phone/phone-01-missing-link.png`, `phone-01b-use-unavailable.png`, `phon
 
 Desktop: `desktop/desktop-01-missing-link.png`, `desktop-01b-use-unavailable.png`, `desktop-02-upload-empty.png`, `desktop-02-upload.png`, `desktop-02-upload-hk-zine.png`, `desktop-02b-checking.png`, `desktop-03-rejected.png`, `desktop-05-generating.png`, `desktop-07-ready.png`, `desktop-08-failed.png`, `desktop-09-expired.png`.
 
-Overview: `contact-sheet-phone.png`. Button close-ups (3x renders): `button-closeup-make-issue.png`, `button-closeup-pdf.png`. Source: `src/`.
+Overview: `contact-sheet-phone.png` (labelled pass 9). Close-up of the new Ready button pair, 3x render: `button-closeup-ready-actions.png`. The pass 8 close-up `button-closeup-make-issue.png` still applies to the primary button material. The pass 8 close-up of the garnet `Download the PDF` button is superseded on Ready and is not included here.
 
 ## Screens
 
@@ -35,13 +50,13 @@ Relative paths below are from this file, so the images render on GitHub.
 
 ### Overview
 
-![Phone contact sheet for pass 8 buyer screens](contact-sheet-phone.png)
+![Phone contact sheet for pass 9 buyer screens](contact-sheet-phone.png)
 
 ### Button close-ups
 
 ![Make my issue button, smoked obsidian glass with no mid-button gloss seam](button-closeup-make-issue.png)
 
-![Download the PDF button, deep garnet glass with no mid-button gloss seam](button-closeup-pdf.png)
+![Ready actions: Save all 8 pages as the smoked obsidian primary, Download the PDF as quiet light glass](button-closeup-ready-actions.png)
 
 ### Key phone screens
 
@@ -53,7 +68,7 @@ Relative paths below are from this file, so the images render on GitHub.
 
 ![Phone: generating the issue](phone/phone-05-generating.png)
 
-![Phone: issue ready, with PDF download and separate JPEG saves](phone/phone-07-ready.png)
+![Phone: issue ready, with Save all 8 pages primary and Download the PDF secondary](phone/phone-07-ready.png)
 
 ![Phone: issue could not be finished](phone/phone-08-failed.png)
 
@@ -67,7 +82,7 @@ Relative paths below are from this file, so the images render on GitHub.
 
 ![Desktop: generating the issue](desktop/desktop-05-generating.png)
 
-![Desktop: issue ready, with PDF download and separate JPEG saves](desktop/desktop-07-ready.png)
+![Desktop: issue ready, with Save all 8 pages primary and Download the PDF secondary](desktop/desktop-07-ready.png)
 
 ![Desktop: issue could not be finished](desktop/desktop-08-failed.png)
 
