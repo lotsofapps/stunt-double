@@ -1,6 +1,6 @@
 # Stunt Double v1 spec
 
-**Status:** v1 decisions locked by Ian on Dec 19, 2026. Ready for verification. The formal spec lock (fresh-context challenge) has not run yet, and nothing here is built.
+**Status:** v1 decisions locked by Ian on Dec 19, 2026. Ready for verification. Design locked in `docs/design/buyer-experience.md` (pass 10, 2026-12-29). The formal spec lock (fresh-context challenge) has not run yet, and nothing here is built.
 **Date:** Dec 19, 2026 (UTC+8)
 **Format:** structured claim blocks, the shape Ian chose on Dec 17, 2026 for his specs design (latest draft: revision 8, still a proposal and not adopted). One block per requirement, with its pass case, reject case, and how it is checked. No test code or commands live here.
 **Reviewed by:** Vera - Verification, Dec 19, 2026, twice, and a third time on Dec 20, 2026; findings of all three reviews fixed (see Changes after Vera's review, Changes after Vera's second review, and Changes after Vera's third review).
@@ -86,7 +86,7 @@ Deadline timing: the 20-minute job deadline is counted from when the job was que
 
 ## Claim blocks
 
-IDs are stable and never reused. Every claim is `current`. Ian locked the six v1 decisions on Dec 19, 2026, and each claim names its decision in `From` where one applies. `Points to: none` because Stunt Double has no locked design documents yet.
+IDs are stable and never reused. Every claim is `current`. Ian locked the six v1 decisions on Dec 19, 2026, and each claim names its decision in `From` where one applies. Design is locked in `docs/design/buyer-experience.md` (pass 10). The claim blocks below still read `Points to: none`; filling them from the design doc is a pass still to run.
 
 Hummingbird stand-in: an integration claim whose Verify line says `double allowed: yes` may use a stand-in for the Hummingbird Usage API only while SD-HB-12 passes for that stand-in. No claim requires every check to call live Hummingbird.
 
@@ -166,7 +166,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Status**: current
 
 ### SD-HB-09: After a failure the same use can try again
-- **Rule**: When a job is `failed` and its unit was returned, the same use code may start one new job by submitting again, which makes a new hold with a new idempotency key.
+- **Rule**: When a job is `failed` and its unit was returned, the same use code may start a new job by submitting again, which makes a new hold with a new idempotency key. This holds after each failed job, for as long as Hummingbird allows a new hold.
 - **Pass**: A job fails and is released. The buyer submits again with the same code. A new job is queued.
 - **Reject**: The buyer is refused after a released failure while the entitlement still has the unit.
 - **Verify**: integration | oracle: assertion | double allowed: yes
@@ -279,7 +279,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Status**: current
 
 ### SD-JOB-04: A failed job shows an error and a retry
-- **Rule**: When a job is `failed`, the page shows the error state and, when SD-HB-09 applies, a retry control. It never shows download links.
+- **Rule**: When a job is `failed`, the page shows the error state and a retry control. It never shows download links.
 - **Pass**: Generation fails. The error state and retry control are shown, and no download link is shown.
 - **Reject**: A failed job shows a download link, or shows the progress state.
 - **Verify**: UI | oracle: assertion | double allowed: n/a
@@ -494,4 +494,4 @@ Price and the image model remain commercial and implementation choices, outside 
 ## Before formal lock
 
 - A fresh-context challenge checks coverage against the decisions, as the specs design describes.
-- `Points to` stays `none` until Stunt Double has locked design documents.
+- `Points to` is filled from `docs/design/buyer-experience.md` (pass 10); this has not run yet.
