@@ -1,4 +1,4 @@
-# Stunt Double · buyer experience · pass 10 (draft)
+# Stunt Double · buyer experience · pass 10 (locked)
 
 **Locked:** On 2026-12-29, Ian said "Apply it to the Stunt Double repo" for this pass 10 draft. Pass 10
 is the locked buyer-experience design. Written 2026-12-28 by iris (design owner) from the pass 9 lock, the
@@ -9,7 +9,7 @@ or any uncommitted source.
 Pass 9 remains the visual reference for every screen it covers. Pass 10 changes only the items marked
 **Changed** or **New**; everything else restates pass 9 so nothing is lost.
 
-## 1. Decisions locked in this draft
+## 1. Decisions locked in pass 10
 
 The five items marked Owner in the fix list. Each is a design-owner decision, confirmed by Ian when he said "Apply it to the Stunt Double repo" on 2026-12-29.
 
