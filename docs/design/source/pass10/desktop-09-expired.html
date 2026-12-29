@@ -1,0 +1,1027 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Expired</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:#ffc3ae;
+  color:#3b1724;
+  font-family:'Outfit',sans-serif;
+  font-weight:400;
+}
+.phone{width:390px;min-height:844px;margin:0 auto;padding:16px 20px 32px;position:relative;overflow:hidden}
+.desk{width:1280px;min-height:860px;margin:0 auto;padding:26px 48px 44px;position:relative;overflow:hidden}
+
+/* warm set behind the cover only: an arch that follows the cover */
+.stage{isolation:isolate}
+.stage::before{
+  content:"";
+  position:absolute;left:50%;transform:translateX(-50%);
+  top:10px;width:318px;height:calc(100% - 20px);
+  background:#ff9d86;
+  border-radius:160px 160px 36px 36px;
+  z-index:-1;
+}
+.desk .stage::before{top:12px;width:410px;height:calc(100% - 24px);border-radius:200px 200px 44px 44px}
+
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.brand{font-family:'Fraunces',serif;font-size:22px;font-weight:600;letter-spacing:-.02em;color:#3b1724}
+.brand span{font-style:italic;font-weight:450}
+.now{
+  font-size:13px;color:#6a2a38;background:rgba(255,255,255,.42);
+  padding:5px 12px;border-radius:999px;font-weight:550;
+}
+h1{font-family:'Fraunces',serif;font-weight:540;font-size:32px;line-height:1.02;letter-spacing:-.03em;margin:0 0 6px;color:#3b1724}
+h1 em{font-style:italic;font-weight:460;color:#c4125a}
+.lede{margin:0 0 12px;color:#6a3040;font-size:15px;line-height:1.35}
+
+.stage{display:flex;justify-content:center;position:relative;margin:2px 0 0}
+.cover{
+  width:262px;height:328px;border-radius:28px;position:relative;overflow:hidden;
+  box-shadow:0 22px 36px rgba(120,40,40,.22);
+  container-type:inline-size;
+}
+.mast{
+  position:absolute;top:14px;left:12px;right:12px;text-align:center;
+  font-family:'Fraunces',serif;font-size:34px;line-height:.9;z-index:3;
+}
+.mast i{font-style:italic}
+.arch{
+  position:absolute;left:50%;transform:translateX(-50%);
+  top:20%;width:64%;height:60%;
+  border-radius:999px 999px 28px 28px;
+  overflow:hidden;background:rgba(255,255,255,.42);
+  z-index:2;
+}
+.arch svg{width:100%;height:100%;display:block}
+.arch.empty{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:8px;background:rgba(255,255,255,.62);
+  color:#3a1830;text-align:center;padding:16px;
+}
+.plus{
+  width:46px;height:46px;border-radius:50%;background:#fff;color:#c4125a;
+  display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1;
+  box-shadow:0 6px 16px rgba(120,40,60,.14);
+}
+.arch.empty b{font-weight:650;font-size:15px}
+.arch.empty span{font-size:12px;color:#6a4050}
+.starline{
+  position:absolute;left:16px;right:16px;bottom:16px;text-align:center;z-index:3;
+  font-family:'Fraunces',serif;font-style:italic;font-size:22px;
+}
+.coverline{display:none}
+.zine .mast{font-family:'Outfit',sans-serif;font-size:16px;font-weight:650;top:16px;letter-spacing:0}
+.zine .arch{top:16%;width:78%;height:52%;border-radius:18px}
+.zine .ztitle{
+  position:absolute;left:16px;bottom:42px;z-index:3;
+  font-family:'Fraunces',serif;font-size:28px;line-height:.9;
+}
+.zine .starline{left:auto;right:16px;bottom:46px;text-align:right;font-size:16px;width:46%}
+.zine .zcap{position:absolute;left:16px;right:16px;bottom:14px;font-size:12px;z-index:3}
+
+.photocap{
+  text-align:center;margin:10px 0 0;font-size:14px;font-weight:650;color:#3b1724;
+}
+.photocap span{display:block;font-weight:450;font-size:13px;color:#6a3040;margin-top:1px}
+
+.extras{margin-top:14px;text-align:center}
+.extras h2{font-size:15px;margin:0 0 8px;font-weight:650}
+.extras h2 span{font-weight:450;color:#6a3040}
+.tucks{display:flex;justify-content:center;gap:12px}
+.tuck{width:68px;text-align:center}
+.tuck .pic{
+  width:68px;height:84px;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.38);
+  position:relative;
+}
+.tuck .pic svg{width:100%;height:100%;display:block}
+.tuck .pic.add{
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(255,255,255,.28);color:#c4125a;font-size:26px;
+  border:2px dashed rgba(196,18,90,.45);
+}
+.tuck small{display:block;margin-top:4px;font-size:12px;color:#5a2836;font-weight:550}
+.tuck.bad .pic{outline:3px solid #c4125a;outline-offset:2px}
+.hint{text-align:center;color:#6a3040;font-size:12px;line-height:1.35;margin:8px 8px 0}
+
+.block{margin-top:18px}
+.block h2{font-size:18px;margin:0 0 4px;font-weight:650;letter-spacing:-.02em}
+.block .sub{margin:0 0 10px;font-size:13px;color:#6a3040;line-height:1.3}
+.looks{display:flex;gap:12px}
+.look{flex:1;text-align:center}
+.look .mini{
+  aspect-ratio:4/5;height:auto;border-radius:18px;overflow:hidden;position:relative;
+  box-shadow:0 8px 16px rgba(120,40,40,.14);
+}
+.look.sel .mini{outline:3px solid #c4125a;outline-offset:3px}
+.look b{display:block;margin-top:8px;font-size:13px;font-weight:620;line-height:1.2}
+.layouts{display:flex;gap:14px}
+.layout{flex:1;text-align:left}
+.layout .mini{width:78%;aspect-ratio:4/5;height:auto;border-radius:18px;overflow:hidden;position:relative;box-shadow:0 8px 16px rgba(120,40,40,.14)}
+.layout.sel .mini{outline:3px solid #c4125a;outline-offset:3px}
+.layout b{display:block;margin-top:8px;font-size:14px;font-weight:650}
+.layout span{display:block;color:#6a3040;font-size:13px;margin-top:2px}
+
+.sample{
+  position:absolute;left:8px;bottom:8px;z-index:5;
+  background:rgba(255,255,255,.88);color:#3b1724;
+  font-family:'Outfit',sans-serif;font-size:11px;font-weight:650;
+  padding:2px 7px;border-radius:999px;
+}
+
+.storybox{margin-top:18px}
+.storybox h2{font-size:18px;margin:0 0 8px;font-weight:650}
+.storybox h2 span{font-weight:450;color:#6a3040;font-size:14px}
+.field{margin-top:10px}
+.field label{display:flex;justify-content:space-between;font-size:14px;font-weight:620;margin-bottom:6px}
+.field label span{font-weight:450;color:#6a3040}
+.field .box{
+  background:rgba(255,255,255,.46);border-radius:16px;padding:12px 14px;font-size:15px;color:#3b1724;min-height:46px;
+}
+.field .box.ph{color:#8a5060}
+.field .area{min-height:72px;line-height:1.35}
+
+.go{
+  display:block;width:100%;margin-top:18px;border:0;border-radius:18px;
+  background:#3b1724;color:#fff7f4;text-align:center;text-decoration:none;
+  font-family:'Outfit',sans-serif;font-weight:650;font-size:17px;padding:16px 18px;
+}
+.go.cherry{background:#c4125a}
+.fine{text-align:center;color:#6a3040;font-size:13px;line-height:1.4;margin:10px 8px 0}
+.notice{
+  background:#fff1f4;color:#8d1844;border-radius:18px;padding:12px 14px;margin:8px 0 10px;
+  font-size:14px;line-height:1.4;
+}
+.notice b{display:block;font-size:15px;margin-bottom:2px}
+.steps{list-style:none;padding:0;margin:16px 0 0}
+.steps li{display:flex;gap:12px;align-items:flex-start;padding:9px 0;font-size:16px}
+.steps .n{
+  width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.5);color:#6a3040;
+  display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:650;flex:0 0 28px;
+}
+.steps li.done .n{background:#c4125a;color:#fff}
+.steps li.now .n{background:#3b1724;color:#fff}
+.steps li.now{font-weight:650}
+.steps small{display:block;color:#6a3040;font-weight:450;margin-top:2px}
+.note{
+  margin-top:14px;background:rgba(255,255,255,.46);border-radius:18px;padding:12px 14px;font-size:14px;line-height:1.4;color:#3b1724;
+}
+.timer{margin-top:12px;display:flex;justify-content:space-between;gap:12px;align-items:end}
+.timer b{font-family:'Fraunces',serif;font-size:28px;font-weight:540;display:block;white-space:nowrap}
+.timer span{color:#6a3040;font-size:13px;line-height:1.35;max-width:190px;text-align:right}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-top:8px}
+.saveitem{min-width:0}
+.saveitem .pic{height:196px;border-radius:18px;overflow:hidden;position:relative;background:#fff;box-shadow:0 8px 16px rgba(120,40,40,.12)}
+.saveitem .pic > *{width:100%;height:100%}
+.saveitem .cap{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:14px}
+.saveitem a{
+  color:#fff;background:#c4125a;font-weight:650;text-decoration:none;
+  font-size:13px;padding:5px 12px;border-radius:12px;
+}
+.state{padding-top:42px}
+.state h1{font-size:38px}
+
+.desk .split{display:grid;grid-template-columns:500px 1fr;gap:40px;align-items:start;margin-top:4px}
+.desk .cover{width:340px;height:425px}
+.desk h1{font-size:46px}
+.deskgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:10px}
+.deskgrid .saveitem .pic{height:196px}
+.side{padding-top:4px}
+.mini{position:relative}
+.mini .cover{width:100%;height:100%;border-radius:18px;box-shadow:none}
+.pageart{position:relative;width:100%;height:100%;overflow:hidden;background:#fff6f3}
+.pageart svg{width:100%;height:100%;display:block}
+.pageart .ph{position:absolute;font-family:'Fraunces',serif;color:#fff;font-size:18px;left:8px;bottom:8px}
+.saveitem .pic .cover{width:100% !important;height:100% !important;border-radius:18px;box-shadow:none}
+
+.mast{font-size:13cqw;top:5%}
+.starline{font-size:8cqw;bottom:5%}
+.zine .mast{font-size:6.2cqw;top:5%;white-space:nowrap}
+.zine .ztitle{font-size:10cqw;bottom:14%;left:6%}
+.zine .starline{font-size:5.4cqw;right:6%;bottom:16%;width:42%}
+.zine .zcap{font-size:4cqw;bottom:4%}
+.mini .mast{font-size:12cqw;top:6%;white-space:nowrap}
+.mini .mast i{font-style:italic}
+.mini .starline{font-size:7cqw;bottom:6%}
+.mini .zine .mast{font-size:7cqw;white-space:nowrap}
+.mini .ztitle{font-size:11cqw;bottom:16%}
+.mini .zine .starline{font-size:6cqw;bottom:18%}
+.mini .zcap{font-size:4.2cqw}
+.saveitem .pic .mast{font-size:13cqw}
+.saveitem .pic .starline{font-size:8cqw}
+.desk .layout .mini{width:62%}
+.desk .state .go{width:100%;display:block;min-width:0;padding-left:28px;padding-right:28px;text-align:center}
+.desk .state .note{max-width:640px}
+.desk .photocap{margin-top:12px}
+
+.mini .starline{display:none}
+.sample{left:auto;right:7px;top:7px;bottom:auto}
+
+.sample{display:none}
+.sampletag{display:block;margin-top:6px;font-size:12px;font-weight:550;color:#6a3040}
+.look b{margin-top:2px}
+.layout b{margin-top:2px}
+
+.phone .readyhero .cover{width:188px;height:236px;border-radius:22px}
+.phone .readyhero::before{width:250px;top:6px}
+.phone .readyhero + .timer{margin-top:8px}
+
+
+/* ======================= PASS 5 · LIQUID GLASS ======================= */
+
+/* luminous warm canvas: layered light pools so glass has something to refract */
+html{background:#ffbfa9}
+body{
+  background-color:#ffbfa9;
+  background-image:
+    radial-gradient(120% 520px at 8% 0%, rgba(255,214,160,.95) 0%, rgba(255,214,160,0) 60%),
+    radial-gradient(110% 560px at 100% 6%, rgba(255,138,128,.85) 0%, rgba(255,138,128,0) 62%),
+    radial-gradient(120% 620px at 50% 34%, rgba(255,176,160,.55) 0%, rgba(255,176,160,0) 70%),
+    radial-gradient(110% 560px at 0% 62%, rgba(255,196,206,.85) 0%, rgba(255,196,206,0) 62%),
+    radial-gradient(120% 600px at 100% 78%, rgba(255,206,150,.75) 0%, rgba(255,206,150,0) 62%),
+    radial-gradient(140% 700px at 40% 100%, rgba(255,170,150,.7) 0%, rgba(255,170,150,0) 65%),
+    linear-gradient(180deg,#ffc9ae 0%,#ffbfa9 45%,#ffc4ad 100%);
+  background-repeat:no-repeat;
+}
+.phone,.desk{isolation:isolate}
+.endmark{height:3px;margin-top:4px;background:#01fe02}
+
+/* the shared glass material */
+.top,.now,.dock,.field .box,.steps li.now,.steps .n,.notice,.note,.timer,.go,.saveitem a,.looks,.layouts,.state .lede{
+  -webkit-backdrop-filter:blur(22px) saturate(1.75);
+  backdrop-filter:blur(22px) saturate(1.75);
+}
+
+/* top bar: floating glass strip with a glass status pill */
+.top{
+  position:relative;
+  margin:-4px -8px 14px;padding:7px 7px 7px 16px;
+  border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.50),rgba(255,255,255,.22));
+  border:1px solid rgba(255,255,255,.55);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.95),
+    inset 1px 0 0 rgba(255,255,255,.55),
+    inset 0 -1px 0 rgba(150,50,60,.10),
+    inset -1px 0 0 rgba(150,50,60,.06),
+    0 10px 26px rgba(150,50,50,.14),
+    0 1px 2px rgba(120,40,50,.08);
+}
+.desk .top{margin:-8px 0 22px;padding:9px 9px 9px 24px}
+.now{
+  background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,240,236,.46));
+  color:#5a1e30;font-weight:620;
+  padding:6px 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:inset 0 1px 0 #fff, inset 0 -1px 0 rgba(150,50,60,.10), 0 2px 6px rgba(140,40,60,.10);
+}
+.desk .now{padding:7px 16px;font-size:14px}
+
+/* ambient glow behind the solid cover (the arch becomes light, not a flat slab) */
+.stage::before{
+  background:
+    radial-gradient(60% 40% at 50% 38%, rgba(255,236,200,.75) 0%, rgba(255,236,200,0) 70%),
+    radial-gradient(80% 60% at 50% 60%, #ff9a82 0%, #ff9f88 55%, rgba(255,150,130,.0) 100%);
+  box-shadow:0 0 60px 10px rgba(255,150,120,.35);
+}
+/* glossy sheen on the solid cover itself: a reflection, not frost */
+.cover::after{
+  content:"";position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(118deg, rgba(255,255,255,.34) 0%, rgba(255,255,255,.10) 22%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 78%, rgba(255,255,255,.12) 100%);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75), inset 0 0 0 1px rgba(255,255,255,.35), inset 0 -10px 24px rgba(150,30,70,.06);
+}
+.cover{box-shadow:0 26px 44px rgba(130,40,50,.26), 0 4px 10px rgba(130,40,50,.12)}
+
+/* extra-photo dock */
+.dock{
+  width:max-content;max-width:100%;margin:14px auto 0;
+  padding:12px 22px 12px;
+  border-radius:30px;
+  background:linear-gradient(160deg,rgba(255,255,255,.52),rgba(255,255,255,.20) 60%,rgba(255,236,230,.30));
+  border:1px solid rgba(255,255,255,.58);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.95),
+    inset 1px 0 0 rgba(255,255,255,.5),
+    inset 0 -1px 0 rgba(150,50,60,.10),
+    0 14px 30px rgba(150,50,50,.13),
+    0 1px 2px rgba(120,40,50,.06);
+}
+.dock h2{margin-bottom:9px}
+.tuck .pic{background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 4px 10px rgba(140,40,60,.10)}
+.tuck .pic.add{
+  background:rgba(255,255,255,.30);
+  border:1.5px dashed rgba(196,18,90,.55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.8);
+}
+
+/* look & layout: a quiet glass tray that groups without becoming a card stack */
+.looks,.layouts{
+  padding:12px 12px 12px;border-radius:28px;
+  background:linear-gradient(165deg,rgba(255,255,255,.34),rgba(255,255,255,.12) 70%,rgba(255,240,234,.22));
+  border:1px solid rgba(255,255,255,.48);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.85),
+    inset 0 -1px 0 rgba(150,50,60,.07),
+    0 10px 24px rgba(150,50,50,.08);
+}
+.look .mini,.layout .mini{box-shadow:0 8px 18px rgba(120,40,40,.16), inset 0 0 0 1px rgba(255,255,255,.35)}
+.look.sel .mini,.layout.sel .mini{outline:3px solid #c4125a;outline-offset:3px;box-shadow:0 0 0 7px rgba(255,255,255,.45), 0 10px 20px rgba(150,30,70,.18)}
+.look b,.layout b{margin-top:9px}
+.sampletag{display:none}
+
+/* story fields: translucent glass with specular rim */
+.field .box{
+  position:relative;
+  background:linear-gradient(180deg,rgba(255,255,255,.56),rgba(255,255,255,.30));
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,.62);
+  color:#3b1724;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.95),
+    inset 1px 0 0 rgba(255,255,255,.55),
+    inset 0 -1px 1px rgba(140,40,60,.10),
+    inset 0 3px 8px rgba(140,40,60,.05),
+    0 6px 16px rgba(150,50,50,.08);
+}
+.field .box.ph{color:#7a3c4e}
+.field .area{border-radius:22px}
+
+/* progress steps */
+.steps{position:relative}
+.steps .n{
+  background:linear-gradient(160deg,rgba(255,255,255,.80),rgba(255,255,255,.36));
+  color:#6a2a3a;
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:inset 0 1.5px 0 #fff, inset 0 -1px 0 rgba(140,40,60,.12), 0 3px 8px rgba(140,40,60,.12);
+}
+.steps li.done .n{
+  background:linear-gradient(160deg,rgba(232,60,120,.92),rgba(176,12,78,.94));
+  color:#fff;border-color:rgba(255,255,255,.45);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.65), inset 0 -2px 3px rgba(90,0,40,.25), 0 4px 10px rgba(176,12,78,.28);
+}
+.steps li.now{
+  align-items:center;
+  margin:6px -12px;padding:10px 14px 10px 10px;
+  border-radius:999px;
+  background:linear-gradient(120deg,rgba(255,255,255,.70),rgba(255,236,240,.40) 55%,rgba(255,214,226,.50));
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:
+    inset 0 1.5px 0 #fff,
+    inset 1px 0 0 rgba(255,255,255,.6),
+    inset 0 -1px 0 rgba(150,40,70,.10),
+    0 0 0 4px rgba(255,255,255,.16),
+    0 12px 28px rgba(170,40,80,.18),
+    0 0 30px rgba(255,190,200,.55);
+}
+.steps li.now .n{
+  background:linear-gradient(160deg,#5a2638,#2e101c);
+  color:#fff;border-color:rgba(255,255,255,.35);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45), 0 3px 8px rgba(50,10,25,.3);
+}
+.steps li.now small{color:#a3124f;font-weight:650;letter-spacing:.02em}
+
+/* banners: tinted glass sheets */
+.notice,.note{
+  position:relative;
+  border-radius:24px;
+  border:1px solid rgba(255,255,255,.68);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.95),
+    inset 1px 0 0 rgba(255,255,255,.5),
+    inset 0 -1px 0 rgba(150,40,70,.08),
+    0 12px 28px rgba(150,40,70,.12);
+}
+.notice{
+  background:linear-gradient(150deg,rgba(255,255,255,.74),rgba(255,226,234,.50));
+  color:#7a1238;
+}
+.notice b{color:#8d0f42}
+.note{
+  background:linear-gradient(150deg,rgba(255,255,255,.66),rgba(255,240,232,.40));
+  color:#3b1724;
+}
+
+/* ready: expiry timer as a glass sheet */
+.timer{
+  padding:12px 16px;border-radius:24px;
+  background:linear-gradient(150deg,rgba(255,255,255,.58),rgba(255,240,234,.30));
+  border:1px solid rgba(255,255,255,.64);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95), inset 1px 0 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(150,50,60,.08), 0 10px 24px rgba(150,50,50,.10);
+  align-items:center;
+}
+.timer b{color:#3b1724}
+
+/* primary CTA: dark plum liquid glass capsule with specular top rim */
+.go{
+  position:relative;overflow:hidden;
+  border-radius:999px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.20) 0%, rgba(255,255,255,.04) 46%, rgba(255,255,255,0) 50%),
+    linear-gradient(180deg, rgba(92,36,58,.86), rgba(46,14,28,.92));
+  color:#fff8f5;
+  border:1px solid rgba(255,255,255,.30);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.62),
+    inset 1px 0 0 rgba(255,255,255,.22),
+    inset 0 -1.5px 0 rgba(0,0,0,.30),
+    0 14px 30px rgba(60,14,32,.32),
+    0 2px 4px rgba(60,14,32,.18);
+  text-shadow:0 1px 1px rgba(0,0,0,.25);
+}
+.go.cherry{
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,.06) 46%, rgba(255,255,255,0) 50%),
+    linear-gradient(180deg, rgba(226,40,112,.90), rgba(176,10,80,.94));
+  border-color:rgba(255,255,255,.42);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.75),
+    inset 1px 0 0 rgba(255,255,255,.28),
+    inset 0 -1.5px 0 rgba(90,0,40,.30),
+    0 14px 30px rgba(176,12,78,.34),
+    0 2px 4px rgba(140,10,60,.18);
+}
+
+/* Save pills: crisp translucent glass */
+.saveitem a{
+  position:relative;
+  color:#a30f4c;font-weight:700;
+  background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,236,242,.56));
+  border:1px solid rgba(255,255,255,.85);
+  border-radius:999px;padding:5px 13px;
+  box-shadow:inset 0 1.5px 0 #fff, inset 0 -1px 0 rgba(160,30,80,.14), 0 3px 8px rgba(150,30,70,.16);
+}
+.saveitem .pic{box-shadow:0 10px 22px rgba(120,40,40,.16), inset 0 0 0 1px rgba(255,255,255,.4)}
+.saveitem .cap{margin-top:8px}
+
+/* phone ready: cover larger and in proportion with upload, first Saves still on screen */
+.phone .readyhero .cover{width:216px;height:270px;border-radius:24px}
+.phone .readyhero::before{width:286px;top:6px}
+.phone .readyhero + .timer{margin-top:12px}
+
+/* phone ready: keep the cover close to upload size while the first row of Saves stays fully on the first screen */
+.phone:has(.readyhero){padding-top:12px}
+.phone:has(.readyhero) .top{margin-bottom:8px;padding-top:5px;padding-bottom:5px}
+.phone:has(.readyhero) h1{margin-bottom:4px}
+.phone .readyhero .cover{width:206px;height:258px;border-radius:24px}
+.phone .readyhero::before{width:276px;top:4px}
+.phone .readyhero + .timer{margin-top:8px;padding:9px 16px}
+.phone:has(.readyhero) .go{margin-top:12px;padding-top:14px;padding-bottom:14px}
+.phone:has(.readyhero) .fine{margin-top:7px}
+.phone:has(.readyhero) .block{margin-top:12px}
+.phone:has(.readyhero) .block .sub{margin-bottom:8px}
+.phone .readyhero .cover{width:198px;height:248px}
+.phone .readyhero::before{width:266px}
+.phone:has(.readyhero) .saveitem .cap{margin-top:6px}
+
+
+/* ======================= PASS 6 · EDITORIAL STUDIO, CROSS-AGE ======================= */
+
+/* pearl / alabaster-mist ground with organic light pools: champagne-sand, periwinkle-mist, mauve-stone */
+html{background:#e1e4eb}
+body{
+  background-color:#e1e4eb;
+  color:#18181f;
+  background-image:
+    radial-gradient(95% 520px at 6% -2%, rgba(229,214,198,.95) 0%, rgba(229,214,198,.45) 38%, rgba(229,214,198,0) 68%),
+    radial-gradient(90% 560px at 104% 4%, rgba(190,204,232,.95) 0%, rgba(195,208,232,.5) 40%, rgba(195,208,232,0) 70%),
+    radial-gradient(80% 520px at 50% 30%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 70%),
+    radial-gradient(95% 600px at -6% 58%, rgba(214,204,218,.85) 0%, rgba(216,206,218,.4) 42%, rgba(216,206,218,0) 70%),
+    radial-gradient(95% 620px at 106% 72%, rgba(229,214,198,.85) 0%, rgba(229,214,198,.38) 42%, rgba(229,214,198,0) 70%),
+    radial-gradient(90% 560px at 30% 104%, rgba(192,205,230,.85) 0%, rgba(195,208,232,.4) 45%, rgba(195,208,232,0) 72%),
+    linear-gradient(180deg,#e6e7ec 0%,#dfe3ea 48%,#e2e1e4 100%);
+  background-repeat:no-repeat;
+}
+
+/* ink */
+.brand,.brand span,h1,.photocap,.block h2,.storybox h2,.timer b,.note{color:#18181f}
+.lede,.photocap span,.extras h2 span,.block .sub,.layout span,.storybox h2 span,.field label span,.hint,.fine,.timer span,.steps small,.tuck small{color:#4c4f5c}
+.now{color:#2a2c36}
+h1 em{color:#8e224b}
+.field .box{color:#18181f}
+.field .box.ph{color:#5d6070}
+.arch.empty{color:#18181f}
+.arch.empty span{color:#4c4f5c}
+.plus{color:#8e224b;box-shadow:0 6px 16px rgba(30,34,52,.16)}
+.tuck .pic.add{color:#8e224b;border-color:rgba(142,34,75,.55)}
+.tuck.bad .pic{outline-color:#8e224b}
+.sampletag{color:#4c4f5c}
+
+/* studio halo behind the solid cover: cool-champagne / mist light, neutral for pink, emerald and ice blue */
+.stage::before{
+  background:
+    radial-gradient(58% 38% at 50% 34%, rgba(250,243,232,.95) 0%, rgba(244,236,224,.55) 45%, rgba(244,236,224,0) 75%),
+    radial-gradient(82% 62% at 50% 60%, rgba(206,214,232,.92) 0%, rgba(214,216,228,.62) 55%, rgba(214,216,228,0) 100%);
+  box-shadow:0 0 70px 18px rgba(206,212,228,.55);
+}
+.cover{box-shadow:0 26px 46px rgba(28,32,50,.26), 0 4px 10px rgba(28,32,50,.12)}
+.cover::after{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75), inset 0 0 0 1px rgba(255,255,255,.35), inset 0 -10px 24px rgba(20,22,40,.06)}
+
+/* glass: crisper white specular rims, cool ambient shadows */
+.top{
+  background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.30));
+  border:1px solid rgba(255,255,255,.78);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.98),
+    inset 1px 0 0 rgba(255,255,255,.85),
+    inset 0 -1px 0 rgba(40,44,66,.12),
+    inset -1px 0 0 rgba(40,44,66,.07),
+    0 10px 26px rgba(40,46,70,.14),
+    0 1px 2px rgba(40,46,70,.08);
+}
+.now{
+  background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(244,246,250,.52));
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 0 #fff, inset 0 -1px 0 rgba(40,44,66,.12), 0 2px 6px rgba(40,46,70,.12);
+}
+.dock{
+  background:linear-gradient(160deg,rgba(255,255,255,.64),rgba(255,255,255,.28) 60%,rgba(246,244,242,.38));
+  border:1px solid rgba(255,255,255,.80);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.98),
+    inset 1px 0 0 rgba(255,255,255,.85),
+    inset 0 -1px 0 rgba(40,44,66,.12),
+    0 14px 30px rgba(40,46,70,.14),
+    0 1px 2px rgba(40,46,70,.07);
+}
+.tuck .pic{background:rgba(255,255,255,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 4px 10px rgba(40,46,70,.12)}
+.tuck .pic.add{background:rgba(255,255,255,.36);box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
+.looks,.layouts{
+  background:linear-gradient(165deg,rgba(255,255,255,.46),rgba(255,255,255,.18) 70%,rgba(246,244,242,.28));
+  border:1px solid rgba(255,255,255,.72);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.95),
+    inset 1px 0 0 rgba(255,255,255,.6),
+    inset 0 -1px 0 rgba(40,44,66,.09),
+    0 10px 24px rgba(40,46,70,.10);
+}
+.look .mini,.layout .mini{box-shadow:0 8px 18px rgba(28,32,50,.18), inset 0 0 0 1px rgba(255,255,255,.35)}
+.look.sel .mini,.layout.sel .mini{outline:3px solid #8e224b;outline-offset:3px;box-shadow:0 0 0 7px rgba(255,255,255,.55), 0 10px 20px rgba(60,20,40,.20)}
+.field .box{
+  background:linear-gradient(180deg,rgba(255,255,255,.68),rgba(255,255,255,.38));
+  border:1px solid rgba(255,255,255,.82);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.98),
+    inset 1px 0 0 rgba(255,255,255,.85),
+    inset 0 -1px 1px rgba(40,44,66,.12),
+    inset 0 3px 8px rgba(40,44,66,.05),
+    0 6px 16px rgba(40,46,70,.09);
+}
+.steps .n{
+  background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(255,255,255,.44));
+  color:#3a3d4a;
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 1.5px 0 #fff, inset 0 -1px 0 rgba(40,44,66,.14), 0 3px 8px rgba(40,46,70,.12);
+}
+.steps li.done .n{
+  background:linear-gradient(160deg,rgba(150,42,84,.94),rgba(122,28,64,.96));
+  color:#fff;border-color:rgba(255,255,255,.45);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6), inset 0 -2px 3px rgba(50,8,26,.28), 0 4px 10px rgba(122,28,64,.28);
+}
+.steps li.now{
+  background:linear-gradient(120deg,rgba(255,255,255,.78),rgba(246,246,250,.46) 55%,rgba(236,232,240,.56));
+  border:1px solid rgba(255,255,255,.88);
+  box-shadow:
+    inset 0 1.5px 0 #fff,
+    inset 1px 0 0 rgba(255,255,255,.85),
+    inset 0 -1px 0 rgba(40,44,66,.12),
+    0 0 0 4px rgba(255,255,255,.20),
+    0 12px 28px rgba(40,46,70,.16),
+    0 0 30px rgba(226,222,232,.6);
+}
+.steps li.now .n{
+  background:linear-gradient(160deg,#2c2a38,#15131c);
+  color:#fff;border-color:rgba(255,255,255,.35);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45), 0 3px 8px rgba(20,18,30,.3);
+}
+.steps li.now small{color:#8e224b}
+.notice,.note{
+  border:1px solid rgba(255,255,255,.84);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.98),
+    inset 1px 0 0 rgba(255,255,255,.8),
+    inset 0 -1px 0 rgba(40,44,66,.10),
+    0 12px 28px rgba(40,46,70,.12);
+}
+.notice{
+  background:linear-gradient(150deg,rgba(255,255,255,.78),rgba(240,226,234,.54));
+  color:#6e1a3c;
+}
+.notice b{color:#7a1c40}
+.note{
+  background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(244,242,240,.44));
+  color:#18181f;
+}
+.timer{
+  background:linear-gradient(150deg,rgba(255,255,255,.68),rgba(246,244,242,.36));
+  border:1px solid rgba(255,255,255,.84);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98), inset 1px 0 0 rgba(255,255,255,.8), inset 0 -1px 0 rgba(40,44,66,.10), 0 10px 24px rgba(40,46,70,.11);
+}
+
+/* primary CTA: deep obsidian-ink glass capsule */
+.go{
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.05) 46%, rgba(255,255,255,0) 50%),
+    linear-gradient(180deg, rgba(34,32,46,.88), rgba(20,18,28,.94));
+  color:#fbfbfd;
+  border:1px solid rgba(255,255,255,.32);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.66),
+    inset 1px 0 0 rgba(255,255,255,.24),
+    inset 0 -1.5px 0 rgba(0,0,0,.32),
+    0 14px 30px rgba(22,20,34,.32),
+    0 2px 4px rgba(22,20,34,.18);
+}
+/* PDF: editorial garnet glass */
+.go.cherry{
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,.06) 46%, rgba(255,255,255,0) 50%),
+    linear-gradient(180deg, rgba(150,40,82,.92), rgba(116,24,60,.95));
+  border-color:rgba(255,255,255,.42);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.72),
+    inset 1px 0 0 rgba(255,255,255,.28),
+    inset 0 -1.5px 0 rgba(50,6,26,.32),
+    0 14px 30px rgba(110,22,56,.32),
+    0 2px 4px rgba(90,18,46,.18);
+}
+.saveitem a{
+  color:#7a1c40;
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(246,244,248,.60));
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:inset 0 1.5px 0 #fff, inset 0 -1px 0 rgba(60,30,50,.14), 0 3px 8px rgba(40,46,70,.16);
+}
+.saveitem .pic{box-shadow:0 10px 22px rgba(28,32,50,.16), inset 0 0 0 1px rgba(255,255,255,.4)}
+
+
+/* pass 6 polish: the halo is light, not a gray arch */
+.stage::before{
+  background:
+    radial-gradient(56% 36% at 50% 32%, rgba(255,250,242,.98) 0%, rgba(248,241,230,.6) 48%, rgba(248,241,230,0) 78%),
+    radial-gradient(80% 60% at 50% 60%, rgba(232,236,246,.85) 0%, rgba(236,236,242,.45) 58%, rgba(236,236,242,0) 100%);
+  box-shadow:0 0 80px 26px rgba(255,252,246,.55);
+  filter:blur(6px);
+}
+
+/* ======================= PASS 7 · SELF-REVIEW REFINEMENTS ======================= */
+
+.coverwrap{position:relative;display:inline-block;line-height:0}
+.replacepill{
+  position:absolute;z-index:6;
+  left:50%;right:auto;top:auto;bottom:-46px;
+  transform:translateX(-50%);
+  display:inline-flex;align-items:center;
+  padding:6px 12px;
+  border-radius:999px;
+  font-family:'Outfit',sans-serif;font-size:12px;font-weight:650;line-height:1;
+  color:#18181f;
+  background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.52));
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:inset 0 1px 0 #fff, inset 0 -1px 0 rgba(40,44,66,.12), 0 4px 12px rgba(28,32,50,.18);
+  -webkit-backdrop-filter:blur(16px) saturate(1.6);
+  backdrop-filter:blur(16px) saturate(1.6);
+  white-space:nowrap;
+}
+ .desk .replacepill{font-size:13px;padding:7px 14px;bottom:-48px}
+.coverwrap{margin-bottom:42px}
+.stage:has(.coverwrap){margin-bottom:8px}
+
+/* picker trays: readable glass, still quiet */
+.looks,.layouts{
+  background:linear-gradient(165deg,rgba(255,255,255,.78),rgba(255,255,255,.46) 68%,rgba(248,246,244,.58));
+  border:1px solid rgba(255,255,255,.96);
+  box-shadow:
+    inset 0 1.5px 0 #fff,
+    inset 1px 0 0 rgba(255,255,255,.8),
+    inset 0 -1px 0 rgba(40,44,66,.10),
+    0 0 0 1px rgba(62,68,90,.12),
+    0 14px 28px rgba(40,46,70,.12);
+}
+
+/* story: one airy glass sheet, optional and editorial */
+.storybox.sheet{
+  margin-top:20px;
+  padding:16px 16px 16px;
+  border-radius:28px;
+  background:linear-gradient(165deg,rgba(255,255,255,.70),rgba(255,255,255,.36) 70%,rgba(248,246,244,.46));
+  border:1px solid rgba(255,255,255,.94);
+  box-shadow:
+    inset 0 1.5px 0 #fff,
+    inset 1px 0 0 rgba(255,255,255,.75),
+    inset 0 -1px 0 rgba(40,44,66,.10),
+    0 0 0 1px rgba(62,68,90,.10),
+    0 14px 28px rgba(40,46,70,.10);
+  -webkit-backdrop-filter:blur(22px) saturate(1.7);
+  backdrop-filter:blur(22px) saturate(1.7);
+}
+.storyhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.storybox.sheet h2{margin:0;font-family:'Fraunces',serif;font-weight:540;font-size:22px;letter-spacing:-.02em}
+.storybox .opt{
+  font-size:12px;font-weight:620;color:#4c4f5c;
+  padding:3px 10px;border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.5));
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:inset 0 1px 0 #fff, 0 2px 6px rgba(40,46,70,.08);
+}
+.storylede{margin:6px 0 2px;font-size:13px;line-height:1.4;color:#4c4f5c}
+.storybox.sheet .field{margin-top:12px}
+.storybox.sheet .field .box{
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.28));
+}
+
+/* secondary states: a composed glass sheet, optically centered */
+.phone .state,.desk .state{
+  min-height:700px;
+  display:flex;align-items:center;justify-content:center;
+  padding:12px 0 36px;
+}
+.statesheet{
+  width:100%;
+  padding:28px 22px 26px;
+  border-radius:32px;
+  background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(255,255,255,.38) 62%,rgba(246,244,242,.46));
+  border:1px solid rgba(255,255,255,.94);
+  box-shadow:
+    inset 0 1.5px 0 #fff,
+    inset 1px 0 0 rgba(255,255,255,.8),
+    inset 0 -1px 0 rgba(40,44,66,.10),
+    0 0 0 1px rgba(62,68,90,.08),
+    0 18px 40px rgba(40,46,70,.12);
+  -webkit-backdrop-filter:blur(24px) saturate(1.7);
+  backdrop-filter:blur(24px) saturate(1.7);
+}
+.statesheet h1{margin-bottom:10px}
+.statesheet .lede{margin-bottom:0}
+.statesheet .go{margin-top:20px}
+.statesheet .note{margin-top:16px}
+.desk .state{min-height:720px;justify-content:center}
+.desk .statesheet{width:680px;padding:36px 36px 32px}
+.desk .statesheet h1{font-size:52px}
+.desk .state .go{margin-top:22px}
+
+
+/* rejected extra: make replace and remove visible on the bad photo */
+.tuck.bad{width:118px}
+.slotacts{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.slotacts span{
+  display:inline-flex;align-items:center;
+  padding:4px 8px;border-radius:999px;
+  font-family:'Outfit',sans-serif;font-size:11px;font-weight:650;line-height:1;
+  color:#18181f;
+  background:linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.5));
+  border:1px solid rgba(255,255,255,.94);
+  box-shadow:inset 0 1px 0 #fff, 0 2px 6px rgba(28,32,50,.12);
+}
+.desk .slotacts span{font-size:12px;padding:5px 9px}
+.desk .split > div > .notice{margin:14px 0 4px}
+
+
+/* ======================= PASS 8 · LIQUID GLASS PRIMARY CTA ======================= */
+
+/* No mid-button gloss band. Depth comes from smoked translucency, a hairline
+   specular rim and a soft top-edge inner glow that fades without a seam. */
+.go{
+  background:
+    radial-gradient(120% 70% at 50% -18%, rgba(255,255,255,.16) 0%, rgba(255,255,255,.06) 42%, rgba(255,255,255,0) 78%),
+    linear-gradient(180deg, rgba(36,35,48,.70) 0%, rgba(24,23,34,.74) 100%);
+  color:#ffffff;
+  border:1px solid rgba(255,255,255,.34);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.45),
+    inset 0 -1px 1px rgba(255,255,255,.10),
+    inset 0 0 0 1px rgba(255,255,255,.04),
+    0 14px 30px rgba(22,20,34,.22),
+    0 3px 8px rgba(22,20,34,.12);
+  -webkit-backdrop-filter:blur(22px) saturate(1.85);
+  backdrop-filter:blur(22px) saturate(1.85);
+  text-shadow:0 1px 2px rgba(0,0,0,.28);
+}
+/* PDF: translucent deep-garnet liquid glass, same rim, no seam */
+.go.cherry{
+  background:
+    radial-gradient(120% 70% at 50% -18%, rgba(255,255,255,.18) 0%, rgba(255,255,255,.07) 42%, rgba(255,255,255,0) 78%),
+    linear-gradient(180deg, rgba(138,28,70,.76) 0%, rgba(116,22,58,.78) 100%);
+  border-color:rgba(255,255,255,.38);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.48),
+    inset 0 -1px 1px rgba(255,255,255,.12),
+    inset 0 0 0 1px rgba(255,255,255,.05),
+    0 14px 30px rgba(110,22,56,.24),
+    0 3px 8px rgba(90,18,46,.12);
+}
+
+/* completed step discs: smooth garnet glass, no glossy cap */
+.steps li.done .n{
+  background:
+    radial-gradient(110% 70% at 50% -20%, rgba(255,255,255,.20) 0%, rgba(255,255,255,0) 75%),
+    linear-gradient(170deg, rgba(150,42,84,.80), rgba(122,28,64,.84));
+  border-color:rgba(255,255,255,.40);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.45),
+    inset 0 -1px 1px rgba(255,255,255,.12),
+    0 4px 10px rgba(122,28,64,.22);
+}
+.steps li.now .n{
+  background:
+    radial-gradient(110% 70% at 50% -20%, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 75%),
+    linear-gradient(170deg, rgba(40,38,52,.78), rgba(20,18,28,.82));
+  border-color:rgba(255,255,255,.34);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.42), inset 0 -1px 1px rgba(255,255,255,.10), 0 3px 8px rgba(20,18,30,.24);
+}
+
+/* rejected extra: the bad slot is widened for Replace / Remove, so centre its thumbnail */
+.tuck.bad .pic{margin-left:auto;margin-right:auto}
+
+/* quiet states: the body paragraph inherited the glass backdrop-filter, which drew a
+   faint rectangle behind it inside the sheet. Text only, no band. */
+.state .lede{
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  background:none;
+}
+
+
+/* ======================= PASS 9 · READY: SAVE THE 8 IMAGES FIRST ======================= */
+
+/* Primary: "Save all 8 pages" keeps the pass 8 smoked obsidian .go unchanged.
+   Secondary: "Download the PDF" is quiet translucent light glass with a charcoal
+   label and a hairline rim. Same capsule, same rim language, no gloss seam. */
+.readyacts{display:flex;flex-direction:column}
+.go.quiet{
+  background:
+    radial-gradient(120% 70% at 50% -18%, rgba(255,255,255,.50) 0%, rgba(255,255,255,.18) 42%, rgba(255,255,255,0) 78%),
+    linear-gradient(180deg, rgba(255,255,255,.56) 0%, rgba(255,255,255,.40) 100%);
+  color:#1d1d26;
+  border:1px solid rgba(34,36,52,.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.92),
+    inset 0 0 0 1px rgba(255,255,255,.34),
+    inset 0 -1px 1px rgba(34,36,52,.05),
+    0 6px 16px rgba(28,32,50,.07),
+    0 1px 3px rgba(28,32,50,.05);
+  -webkit-backdrop-filter:blur(22px) saturate(1.6);
+  backdrop-filter:blur(22px) saturate(1.6);
+  text-shadow:none;
+  font-weight:600;
+}
+.readyacts .go + .go.quiet{margin-top:10px}
+
+/* phone ready: the second button fits by tightening the gaps around the pair,
+   not by shrinking the cover */
+.phone:has(.readyhero) .readyacts .go{margin-top:10px}
+.phone:has(.readyhero) .readyacts .go + .go.quiet{margin-top:8px}
+.phone:has(.readyhero) .readyacts + .fine{margin-top:8px}
+
+/* desktop ready: same pair in the left column */
+.desk .readyacts .go{margin-top:16px}
+.desk .readyacts .go + .go.quiet{margin-top:10px}
+/* phone: one sentence per line, so the fine print does not break mid-phrase */
+.phone .readyacts + .fine span{display:block}
+
+
+/* ======================= PASS 10 · LOCKED DESIGN ======================= */
+
+/* Primary and quiet buttons (§2.1, §2.3, §5, specimen A): 48 px capsule,
+   smoked-glass rest fill, rim, top glow and diffused shadow. */
+.go{
+  display:flex;align-items:center;justify-content:center;
+  height:48px;padding:0 24px;
+  border:0;border-radius:999px;
+  font-family:'Outfit',sans-serif;font-weight:600;font-size:17px;line-height:22px;
+  color:#ffffff;
+  background:linear-gradient(rgba(36,35,48,.70), rgba(24,23,34,.74));
+  -webkit-backdrop-filter:blur(22px) saturate(1.85);
+  backdrop-filter:blur(22px) saturate(1.85);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,.34),
+    inset 0 1px 1px rgba(255,255,255,.45),
+    inset 0 -1px 1px rgba(255,255,255,.10),
+    0 14px 26px rgba(30,28,46,.28),
+    0 -10px 24px rgba(255,255,255,.18);
+  text-shadow:none;
+  transition:background 140ms ease-out, transform 140ms ease-out;
+}
+.go.quiet{
+  color:#1d1d26;
+  background:linear-gradient(rgba(255,255,255,.56), rgba(255,255,255,.40));
+  -webkit-backdrop-filter:blur(22px) saturate(1.6);
+  backdrop-filter:blur(22px) saturate(1.6);
+  box-shadow:
+    0 0 0 1px rgba(34,36,52,.16) inset,
+    0 1px 1px rgba(255,255,255,.8) inset,
+    0 10px 20px rgba(40,38,60,.14);
+  font-weight:600;
+}
+.go:hover{background:linear-gradient(rgba(36,35,48,.84), rgba(24,23,34,.88))}
+.go.quiet:hover{
+  background:linear-gradient(rgba(255,255,255,.74), rgba(255,255,255,.58));
+  box-shadow:
+    0 0 0 1px rgba(34,36,52,.28) inset,
+    0 1px 1px rgba(255,255,255,.8) inset,
+    0 10px 20px rgba(40,38,60,.14);
+}
+.go:active{background:linear-gradient(rgba(24,23,34,.86), rgba(18,17,26,.90));transform:translateY(1px)}
+.go.quiet:active{background:linear-gradient(rgba(255,255,255,.50), rgba(255,255,255,.36));transform:translateY(1px)}
+.go:focus-visible{outline:2px solid #1d1d26;outline-offset:3px}
+.go[aria-busy="true"]{cursor:default}
+
+/* Pills (D4, §5, specimen B): min-height 44 px phone / 32 px desktop,
+   min-width 44 px, padding 16 / 14, #f8f8fa fill, rim and small shadow. */
+.pill{
+  appearance:none;border:0;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;
+  border-radius:999px;
+  font-family:'Outfit',sans-serif;font-weight:600;font-size:14px;line-height:20px;
+  color:#1d1d26;background:#f8f8fa;text-decoration:none;
+  min-height:44px;min-width:44px;padding:0 16px;
+  box-shadow:0 0 0 1px rgba(34,36,52,.10) inset, 0 6px 14px rgba(40,38,60,.16);
+  transition:background 140ms ease-out, transform 140ms ease-out, box-shadow 140ms ease-out;
+}
+.desk .pill{min-height:32px;min-width:44px;padding:0 14px}
+.pill.save{color:#7a1c40}
+.pill:hover{background:#ffffff;box-shadow:0 0 0 1px rgba(34,36,52,.22) inset, 0 6px 14px rgba(40,38,60,.16)}
+.pill:active{transform:translateY(1px);background:#f1f1f4}
+.pill:focus-visible{outline:2px solid #1d1d26;outline-offset:3px}
+.pill[aria-busy="true"]{cursor:default}
+
+/* Save pills in the Ready grid */
+.saveitem a.pill{
+  color:#7a1c40;background:#f8f8fa;border:0;border-radius:999px;
+  font-weight:600;font-size:14px;line-height:20px;
+  min-height:44px;min-width:44px;padding:0 16px;
+  box-shadow:0 0 0 1px rgba(34,36,52,.10) inset, 0 6px 14px rgba(40,38,60,.16);
+}
+.desk .saveitem a.pill{min-height:32px;min-width:44px;padding:0 14px}
+.saveitem a.pill:hover{background:#ffffff;box-shadow:0 0 0 1px rgba(34,36,52,.22) inset, 0 6px 14px rgba(40,38,60,.16)}
+.saveitem a.pill:active{transform:translateY(1px);background:#f1f1f4}
+.saveitem a.pill:focus-visible{outline:2px solid #1d1d26;outline-offset:3px}
+
+/* Replace cover photo pill: same pill, under the cover */
+.replacepill.pill{
+  position:absolute;left:50%;transform:translateX(-50%);bottom:-50px;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;min-width:44px;padding:0 16px;
+  border:0;border-radius:999px;
+  font-family:'Outfit',sans-serif;font-weight:600;font-size:14px;line-height:20px;
+  color:#1d1d26;background:#f8f8fa;
+  box-shadow:0 0 0 1px rgba(34,36,52,.10) inset, 0 6px 14px rgba(40,38,60,.16);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+.desk .replacepill.pill{bottom:-46px;min-height:32px;padding:0 14px}
+.replacepill.pill:hover{background:#ffffff;box-shadow:0 0 0 1px rgba(34,36,52,.22) inset, 0 6px 14px rgba(40,38,60,.16)}
+.replacepill.pill:active{transform:translateX(-50%) translateY(1px);background:#f1f1f4}
+.replacepill.pill:focus-visible{outline:2px solid #1d1d26;outline-offset:3px}
+.phone .coverwrap{margin-bottom:48px}
+
+/* Replace / Remove pills on a rejected extra photo */
+.slotacts{gap:8px;margin-top:8px}
+.slotacts span.pill{
+  display:inline-flex;min-height:44px;min-width:44px;padding:0 16px;
+  border:0;border-radius:999px;
+  font-family:'Outfit',sans-serif;font-weight:600;font-size:14px;line-height:20px;
+  color:#1d1d26;background:#f8f8fa;
+  box-shadow:0 0 0 1px rgba(34,36,52,.10) inset, 0 6px 14px rgba(40,38,60,.16);
+}
+.desk .slotacts span.pill{min-height:32px;min-width:44px;padding:0 14px}
+.slotacts span.pill:hover{background:#ffffff;box-shadow:0 0 0 1px rgba(34,36,52,.22) inset, 0 6px 14px rgba(40,38,60,.16)}
+.slotacts span.pill:active{transform:translateY(1px);background:#f1f1f4}
+.slotacts span.pill:focus-visible{outline:2px solid #1d1d26;outline-offset:3px}
+.phone .tuck.bad{width:176px}
+.desk .tuck.bad{width:164px}
+
+/* Selected look / layout card (§5, specimen C): 2 px garnet ring plus a
+   24 px garnet check disc, never colour alone. */
+.look .mini,.layout .mini{position:relative}
+.look.sel .mini,.layout.sel .mini{
+  outline:none;
+  box-shadow:0 0 0 2px #8a1c46, 0 10px 20px rgba(60,20,40,.20);
+}
+.check{
+  position:absolute;top:6px;right:6px;z-index:6;
+  width:24px;height:24px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:#8a1c46;color:#ffffff;
+  font-family:'Outfit',sans-serif;font-weight:700;font-size:14px;line-height:1;
+  box-shadow:0 4px 10px rgba(60,20,40,.3);
+}
+
+/* Upload banners and the download-expired banner (§4.1, §7.4, specimen D/F) */
+.banner{
+  margin:8px 0 10px;
+  padding:16px 20px;border-radius:20px;
+  background:rgba(255,255,255,.6);
+  border:1px solid rgba(34,36,52,.06);
+  box-shadow:0 18px 40px rgba(40,38,60,.12), inset 0 1px 1px rgba(255,255,255,.85);
+  -webkit-backdrop-filter:blur(22px) saturate(1.75);
+  backdrop-filter:blur(22px) saturate(1.75);
+}
+.banner .t{font-size:16px;line-height:22px;font-weight:700;color:#1d1d26;margin-bottom:2px}
+.banner .b{font-size:16px;line-height:24px;color:#4c4f5c}
+.desk .split > div > .banner{margin:14px 0 4px}
+.statesheet .banner{margin:0 0 18px}
+
+@media (prefers-reduced-motion: reduce){
+  .go,.pill{transition:none}
+  .go:active,.pill:active,.replacepill.pill:active{transform:none}
+  .replacepill.pill:active{transform:translateX(-50%)}
+}
+</style></head><body><div class="desk"><div class="top"><div class="brand">Stunt <span>Double</span></div><div class="now">Expired</div></div><div class="state"><div class="statesheet"><h1>This issue is <em>no longer</em> available.</h1><p class="lede">It was deleted 1 hour after it was ready, along with your photos. Nothing from it is kept.</p></div></div><div class="endmark" id="endmark"></div></div></body></html>

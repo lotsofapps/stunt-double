@@ -1,0 +1,179 @@
+
+
+/* ======================= PASS 6 · EDITORIAL STUDIO, CROSS-AGE ======================= */
+
+/* pearl / alabaster-mist ground with organic light pools: champagne-sand, periwinkle-mist, mauve-stone */
+html{background:#e1e4eb}
+body{
+  background-color:#e1e4eb;
+  color:#18181f;
+  background-image:
+    radial-gradient(95% 520px at 6% -2%, rgba(229,214,198,.95) 0%, rgba(229,214,198,.45) 38%, rgba(229,214,198,0) 68%),
+    radial-gradient(90% 560px at 104% 4%, rgba(190,204,232,.95) 0%, rgba(195,208,232,.5) 40%, rgba(195,208,232,0) 70%),
+    radial-gradient(80% 520px at 50% 30%, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 70%),
+    radial-gradient(95% 600px at -6% 58%, rgba(214,204,218,.85) 0%, rgba(216,206,218,.4) 42%, rgba(216,206,218,0) 70%),
+    radial-gradient(95% 620px at 106% 72%, rgba(229,214,198,.85) 0%, rgba(229,214,198,.38) 42%, rgba(229,214,198,0) 70%),
+    radial-gradient(90% 560px at 30% 104%, rgba(192,205,230,.85) 0%, rgba(195,208,232,.4) 45%, rgba(195,208,232,0) 72%),
+    linear-gradient(180deg,#e6e7ec 0%,#dfe3ea 48%,#e2e1e4 100%);
+  background-repeat:no-repeat;
+}
+
+/* ink */
+.brand,.brand span,h1,.photocap,.block h2,.storybox h2,.timer b,.note{color:#18181f}
+.lede,.photocap span,.extras h2 span,.block .sub,.layout span,.storybox h2 span,.field label span,.hint,.fine,.timer span,.steps small,.tuck small{color:#4c4f5c}
+.now{color:#2a2c36}
+h1 em{color:#8e224b}
+.field .box{color:#18181f}
+.field .box.ph{color:#5d6070}
+.arch.empty{color:#18181f}
+.arch.empty span{color:#4c4f5c}
+.plus{color:#8e224b;box-shadow:0 6px 16px rgba(30,34,52,.16)}
+.tuck .pic.add{color:#8e224b;border-color:rgba(142,34,75,.55)}
+.tuck.bad .pic{outline-color:#8e224b}
+.sampletag{color:#4c4f5c}
+
+/* studio halo behind the solid cover: cool-champagne / mist light, neutral for pink, emerald and ice blue */
+.stage::before{
+  background:
+    radial-gradient(58% 38% at 50% 34%, rgba(250,243,232,.95) 0%, rgba(244,236,224,.55) 45%, rgba(244,236,224,0) 75%),
+    radial-gradient(82% 62% at 50% 60%, rgba(206,214,232,.92) 0%, rgba(214,216,228,.62) 55%, rgba(214,216,228,0) 100%);
+  box-shadow:0 0 70px 18px rgba(206,212,228,.55);
+}
+.cover{box-shadow:0 26px 46px rgba(28,32,50,.26), 0 4px 10px rgba(28,32,50,.12)}
+.cover::after{box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75), inset 0 0 0 1px rgba(255,255,255,.35), inset 0 -10px 24px rgba(20,22,40,.06)}
+
+/* glass: crisper white specular rims, cool ambient shadows */
+.top{
+  background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.30));
+  border:1px solid rgba(255,255,255,.78);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.98),
+    inset 1px 0 0 rgba(255,255,255,.85),
+    inset 0 -1px 0 rgba(40,44,66,.12),
+    inset -1px 0 0 rgba(40,44,66,.07),
+    0 10px 26px rgba(40,46,70,.14),
+    0 1px 2px rgba(40,46,70,.08);
+}
+.now{
+  background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(244,246,250,.52));
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 0 #fff, inset 0 -1px 0 rgba(40,44,66,.12), 0 2px 6px rgba(40,46,70,.12);
+}
+.dock{
+  background:linear-gradient(160deg,rgba(255,255,255,.64),rgba(255,255,255,.28) 60%,rgba(246,244,242,.38));
+  border:1px solid rgba(255,255,255,.80);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.98),
+    inset 1px 0 0 rgba(255,255,255,.85),
+    inset 0 -1px 0 rgba(40,44,66,.12),
+    0 14px 30px rgba(40,46,70,.14),
+    0 1px 2px rgba(40,46,70,.07);
+}
+.tuck .pic{background:rgba(255,255,255,.62);box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 4px 10px rgba(40,46,70,.12)}
+.tuck .pic.add{background:rgba(255,255,255,.36);box-shadow:inset 0 1px 0 rgba(255,255,255,.85)}
+.looks,.layouts{
+  background:linear-gradient(165deg,rgba(255,255,255,.46),rgba(255,255,255,.18) 70%,rgba(246,244,242,.28));
+  border:1px solid rgba(255,255,255,.72);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.95),
+    inset 1px 0 0 rgba(255,255,255,.6),
+    inset 0 -1px 0 rgba(40,44,66,.09),
+    0 10px 24px rgba(40,46,70,.10);
+}
+.look .mini,.layout .mini{box-shadow:0 8px 18px rgba(28,32,50,.18), inset 0 0 0 1px rgba(255,255,255,.35)}
+.look.sel .mini,.layout.sel .mini{outline:3px solid #8e224b;outline-offset:3px;box-shadow:0 0 0 7px rgba(255,255,255,.55), 0 10px 20px rgba(60,20,40,.20)}
+.field .box{
+  background:linear-gradient(180deg,rgba(255,255,255,.68),rgba(255,255,255,.38));
+  border:1px solid rgba(255,255,255,.82);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.98),
+    inset 1px 0 0 rgba(255,255,255,.85),
+    inset 0 -1px 1px rgba(40,44,66,.12),
+    inset 0 3px 8px rgba(40,44,66,.05),
+    0 6px 16px rgba(40,46,70,.09);
+}
+.steps .n{
+  background:linear-gradient(160deg,rgba(255,255,255,.88),rgba(255,255,255,.44));
+  color:#3a3d4a;
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 1.5px 0 #fff, inset 0 -1px 0 rgba(40,44,66,.14), 0 3px 8px rgba(40,46,70,.12);
+}
+.steps li.done .n{
+  background:linear-gradient(160deg,rgba(150,42,84,.94),rgba(122,28,64,.96));
+  color:#fff;border-color:rgba(255,255,255,.45);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6), inset 0 -2px 3px rgba(50,8,26,.28), 0 4px 10px rgba(122,28,64,.28);
+}
+.steps li.now{
+  background:linear-gradient(120deg,rgba(255,255,255,.78),rgba(246,246,250,.46) 55%,rgba(236,232,240,.56));
+  border:1px solid rgba(255,255,255,.88);
+  box-shadow:
+    inset 0 1.5px 0 #fff,
+    inset 1px 0 0 rgba(255,255,255,.85),
+    inset 0 -1px 0 rgba(40,44,66,.12),
+    0 0 0 4px rgba(255,255,255,.20),
+    0 12px 28px rgba(40,46,70,.16),
+    0 0 30px rgba(226,222,232,.6);
+}
+.steps li.now .n{
+  background:linear-gradient(160deg,#2c2a38,#15131c);
+  color:#fff;border-color:rgba(255,255,255,.35);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45), 0 3px 8px rgba(20,18,30,.3);
+}
+.steps li.now small{color:#8e224b}
+.notice,.note{
+  border:1px solid rgba(255,255,255,.84);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.98),
+    inset 1px 0 0 rgba(255,255,255,.8),
+    inset 0 -1px 0 rgba(40,44,66,.10),
+    0 12px 28px rgba(40,46,70,.12);
+}
+.notice{
+  background:linear-gradient(150deg,rgba(255,255,255,.78),rgba(240,226,234,.54));
+  color:#6e1a3c;
+}
+.notice b{color:#7a1c40}
+.note{
+  background:linear-gradient(150deg,rgba(255,255,255,.72),rgba(244,242,240,.44));
+  color:#18181f;
+}
+.timer{
+  background:linear-gradient(150deg,rgba(255,255,255,.68),rgba(246,244,242,.36));
+  border:1px solid rgba(255,255,255,.84);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98), inset 1px 0 0 rgba(255,255,255,.8), inset 0 -1px 0 rgba(40,44,66,.10), 0 10px 24px rgba(40,46,70,.11);
+}
+
+/* primary CTA: deep obsidian-ink glass capsule */
+.go{
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.22) 0%, rgba(255,255,255,.05) 46%, rgba(255,255,255,0) 50%),
+    linear-gradient(180deg, rgba(34,32,46,.88), rgba(20,18,28,.94));
+  color:#fbfbfd;
+  border:1px solid rgba(255,255,255,.32);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.66),
+    inset 1px 0 0 rgba(255,255,255,.24),
+    inset 0 -1.5px 0 rgba(0,0,0,.32),
+    0 14px 30px rgba(22,20,34,.32),
+    0 2px 4px rgba(22,20,34,.18);
+}
+/* PDF: editorial garnet glass */
+.go.cherry{
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.28) 0%, rgba(255,255,255,.06) 46%, rgba(255,255,255,0) 50%),
+    linear-gradient(180deg, rgba(150,40,82,.92), rgba(116,24,60,.95));
+  border-color:rgba(255,255,255,.42);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255,255,255,.72),
+    inset 1px 0 0 rgba(255,255,255,.28),
+    inset 0 -1.5px 0 rgba(50,6,26,.32),
+    0 14px 30px rgba(110,22,56,.32),
+    0 2px 4px rgba(90,18,46,.18);
+}
+.saveitem a{
+  color:#7a1c40;
+  background:linear-gradient(180deg,rgba(255,255,255,.92),rgba(246,244,248,.60));
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:inset 0 1.5px 0 #fff, inset 0 -1px 0 rgba(60,30,50,.14), 0 3px 8px rgba(40,46,70,.16);
+}
+.saveitem .pic{box-shadow:0 10px 22px rgba(28,32,50,.16), inset 0 0 0 1px rgba(255,255,255,.4)}
