@@ -128,11 +128,12 @@ State names shown to the buyer stay plain words; spec job states stay internal.
 | `14-no-photo` | Your cover | — | **New.** Zero-photo banner (§4.1) |
 | `15-photo-too-large`, `16-photo-wrong-type`, `17-photo-unreadable`, `18-photo1-no-face` | Your cover | — | **New.** Banner copy variants (§4.1) |
 
-Phone has all 22 screens: the 14 pass 9 PNGs, plus `11-download-expired`, `12-timer-last-minute` and
-`13`–`18` (eight new, rendered for pass 10; §10). The table above lists all 22 phone files (`02` names three,
-and `15`–`18` are banner copy variants). Desktop adds `queued`, `repeat-same-job`,
-`resubmit-after-expiry`, `download-expired` and `timer-last-minute` (the five screens it lacked), plus the one
-desktop banner twin (`desktop-14-no-photo`); its layout is the phone layout mapped through §3.
+Phone has 22 screens in all: the 14 pass 9 PNGs, plus eight new ones for pass 10 — `11-download-expired`,
+`12-timer-last-minute` and `13`–`18`. None of the eight is in the repo yet; §10 lists them to render from the
+design source. The table above lists all 22 phone files (`02` names three, and `15`–`18` are banner copy
+variants). Desktop adds `queued`, `repeat-same-job`, `resubmit-after-expiry`, `download-expired` and
+`timer-last-minute` (the five screens it lacked), plus the one desktop banner twin (`desktop-14-no-photo`); its
+layout is the phone layout mapped through §3.
 
 ### 4.1 Banners on the upload page
 
