@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stunt Double · pass 10 specimen (draft)</title>
+<title>Stunt Double · pass 10 specimen</title>
 <style>
   :root {
     --ink: #1d1d26;
@@ -35,7 +35,7 @@
   .wordmark { font-family: var(--serif); font-size: 24px; line-height: 28px; }
   .wordmark i { font-style: italic; }
   .status { background: #f8f8fa; border-radius: 999px; padding: 8px 18px; font-size: 13px; font-weight: 600; line-height: 18px; box-shadow: 0 6px 14px rgba(40,38,60,.16); }
-  h1 { font-family: var(--serif); font-weight: 700; font-size: 42px; line-height: 50px; margin: 30px 0 6px; }
+  h1 { font-family: var(--serif); font-weight: 700; font-size: 46px; line-height: 54px; margin: 30px 0 6px; }
   h1 i { color: var(--accent); }
   .lede { color: var(--ink-muted); font-size: 16px; line-height: 24px; margin: 0 0 26px; }
   section { margin: 0 0 34px; }
@@ -66,8 +66,8 @@
     box-shadow: 0 0 0 1px rgba(34,36,52,.10) inset, 0 6px 14px rgba(40,38,60,.16); display: inline-flex; align-items: center; justify-content: center; }
   .pill.save { color: var(--accent-text); }
   .pill.old { height: 22px; min-width: 52px; padding: 0 12px; }
-  .pill.a44 { min-height: 44px; min-width: 76px; padding: 0 16px; }
-  .pill.a32 { min-height: 32px; min-width: 64px; padding: 0 14px; }
+  .pill.a44 { min-height: 44px; min-width: 44px; padding: 0 16px; }
+  .pill.a32 { min-height: 32px; min-width: 44px; padding: 0 14px; }
   .pill.is-hover { background: #fff; box-shadow: 0 0 0 1px rgba(34,36,52,.22) inset, 0 6px 14px rgba(40,38,60,.16); }
   .pill.is-pressed { transform: translateY(1px); background: #f1f1f4; }
   .pill.is-focus { outline: 2px solid var(--ink); outline-offset: 3px; }
@@ -118,7 +118,7 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="head"><span class="wordmark">Stunt <i>Double</i></span><span class="status">pass 10 draft</span></div>
+  <div class="head"><span class="wordmark">Stunt <i>Double</i></span><span class="status">pass 10 locked</span></div>
   <h1>What pass 10 <i>adds.</i></h1>
   <p class="lede">Specimen of the new and changed pieces only. The pass 9 screens stay the look reference for everything not shown here.</p>
 
@@ -154,7 +154,7 @@
       <div class="cell"><span class="cap">HOVER</span><button class="pill a44 is-hover">Replace</button></div>
       <div class="cell"><span class="cap">PRESSED</span><button class="pill a44 is-pressed">Replace</button></div>
       <div class="cell"><span class="cap">FOCUS-VISIBLE</span><button class="pill a44 is-focus">Remove</button></div>
-      <div class="cell"><span class="cap">BUSY</span><button class="pill save a44 is-busy" aria-busy="true" style="min-width:92px">Saving…</button></div>
+      <div class="cell"><span class="cap">BUSY</span><button class="pill save a44 is-busy" aria-busy="true">Saving…</button></div>
     </div>
   </section>
 
@@ -187,9 +187,9 @@
     <h2>E · Timer states</h2>
     <p class="note">"N min more" rounds up to whole minutes. Last full minute: "1 min more", then "Under 1 min" for the last 60 seconds. The value stays on one line. At zero the page switches to the Expired screen by itself.</p>
     <div class="row">
-      <div class="timer"><div><small>Available for</small><b>52 min more</b></div><div class="r">Deleted 1 hour after your issue is ready. Even if you never download it.</div></div>
-      <div class="timer"><div><small>Available for</small><b>1 min more</b></div><div class="r">Deleted 1 hour after your issue is ready. Even if you never download it.</div></div>
-      <div class="timer"><div><small>Available for</small><b>Under 1 min</b></div><div class="r">Deleted 1 hour after your issue is ready. Even if you never download it.</div></div>
+      <div class="timer"><div><small>Available for</small><b>52 min more</b></div><div class="r">Deleted 1 hour after your issue is ready, even if you never download it.</div></div>
+      <div class="timer"><div><small>Available for</small><b>1 min more</b></div><div class="r">Deleted 1 hour after your issue is ready, even if you never download it.</div></div>
+      <div class="timer"><div><small>Available for</small><b>Under 1 min</b></div><div class="r">Deleted 1 hour after your issue is ready, even if you never download it.</div></div>
     </div>
   </section>
 

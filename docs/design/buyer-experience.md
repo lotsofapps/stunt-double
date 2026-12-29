@@ -1,6 +1,6 @@
 # Stunt Double · buyer experience · pass 10 (locked)
 
-**Locked:** On 2026-12-29, Ian said "Apply it to the Stunt Double repo" for this pass 10 draft. Pass 10
+**Locked:** On 2026-12-29, Ian said "Apply it to the Stunt Double repo" for this pass 10 design. Pass 10
 is the locked buyer-experience design. Written 2026-12-28 by iris (design owner) from the pass 9 lock, the
 readiness review, and the fix list. Pass 10 replaces pass 9's change-note form: it is
 self-contained, so a dev at HEAD can build from this file and the screens without reading pass 8, pass 7,
@@ -25,8 +25,8 @@ The five items marked Owner in the fix list. Each is a design-owner decision, co
 
 Values in §2.1 are sampled from the pass 9 renders (PNG at 2×) unless marked "set". Values marked "set" are
 fixed by this pass because the renders did not pin them. The source font families and the exact ground
-gradient stops are in the design source, which is not in the repo; record them with the implementation (see
-README).
+gradient stops are in the design source, which is not in the repo; record them with the implementation. The
+specimen's stand-in font stacks are in `specimen-pass10.html`.
 
 ### 2.1 Color
 
@@ -77,10 +77,11 @@ everything else. The pass 9 renders show both; the exact families must be record
 - Section gap 24 px phone. Card padding 20 px phone, 24 px desktop. Card radius 28 px. Input radius 16 px.
   Page-preview radius 14 px. Pills and buttons: full capsule radius.
 - Button height 48 px (pass 9 renders read 47). Pill: min-height 44 px phone / 32 px desktop (§5).
-- Shadows: card `0 18px 40px rgba(40,38,60,.14)`; pill `0 6px 14px rgba(40,38,60,.16)`; primary button as
-  pass 8 (rim `rgba(255,255,255,.34)`, `inset 0 1px 1px rgba(255,255,255,.45)`, soft top glow, diffused
-  shadow below); quiet button rim `rgba(34,36,52,.16)` + `inset 0 1px 1px rgba(255,255,255,.8)`, lighter
-  shadow.
+- Shadows: card `0 18px 40px rgba(40,38,60,.14)`; pill `0 6px 14px rgba(40,38,60,.16)`; primary button
+  rim `rgba(255,255,255,.34)`, `inset 0 1px 1px rgba(255,255,255,.45)`, soft top glow `inset 0 -1px 1px
+  rgba(255,255,255,.10)` + `0 -10px 24px rgba(255,255,255,.18)`, diffused shadow below `0 14px 26px
+  rgba(30,28,46,.28)`; quiet button rim `rgba(34,36,52,.16)` + `inset 0 1px 1px rgba(255,255,255,.8)`,
+  shadow `0 10px 20px rgba(40,38,60,.14)` (the shadow and gradient values are also in `specimen-pass10.html`).
 - No backdrop-filter support: primary fills `#3f3e4c`, quiet `#e7e9f2`, card `#f1eef4`; everything else
   already opaque.
 
@@ -92,6 +93,7 @@ everything else. The pass 9 renders show both; the exact families must be record
 | 761–1023 px (tablet) | One column, content max-width 560 px centred, 32 px gutters. Same order as phone. |
 | ≥1024 px (desktop, reference 1280×900) | Two columns: cover and (on Ready) timer + actions in the left; heading, steps or grid in the right. |
 
+- Phone cover is 198×248 CSS px, at the top of the page (cover first); the Ready layout keeps that size.
 - Phone Ready fold rule (pass 9, kept): both buttons and the fine print fit on the first 390×844 screen.
   In the pass 9 render the fine print ends at ~602 CSS px. The first row of page cards starts at ~669 CSS px;
   its Save pills may sit below the fold.
@@ -122,10 +124,15 @@ State names shown to the buyer stay plain words; spec job states stay internal.
 | `10-expired-resubmit` | Expired | SD-HB-13 | Expired plus the "use is spent" banner |
 | `11-download-expired` | Expired | SD-PRIV-04 | **New.** Expired screen plus the "The hour ran out." banner (§7.4) |
 | `12-timer-last-minute` | Ready | ready | **New.** Ready with the timer in its last minute (§7.3) |
+| `13-save-all-busy` | Ready | ready | **New.** Save all 8 pages busy, "Saving 8 images…" (§7.2); phone only |
+| `14-no-photo` | Your cover | — | **New.** Zero-photo banner (§4.1) |
+| `15-photo-too-large`, `16-photo-wrong-type`, `17-photo-unreadable`, `18-photo1-no-face` | Your cover | — | **New.** Banner copy variants (§4.1) |
 
-Phone has all 14 screens (`01`–`12` above, with `02-upload-filled`, `02-upload-hk-zine`, `02-upload-empty`,
-`02b`, `01b`). Desktop adds `queued`, `repeat-same-job`, `resubmit-after-expiry`, `download-expired` and
-`timer-last-minute` (the five screens it lacked); its layout is the phone layout mapped through §3.
+Phone has all 22 screens: the 14 pass 9 PNGs, plus `11-download-expired`, `12-timer-last-minute` and
+`13`–`18` (eight new, rendered for pass 10; §10). The table above lists all 22 phone files (`02` names three,
+and `15`–`18` are banner copy variants). Desktop adds `queued`, `repeat-same-job`,
+`resubmit-after-expiry`, `download-expired` and `timer-last-minute` (the five screens it lacked), plus the one
+desktop banner twin (`desktop-14-no-photo`); its layout is the phone layout mapped through §3.
 
 ### 4.1 Banners on the upload page
 
@@ -136,7 +143,7 @@ the problem (SD-IN-01, SD-IN-02). Copy, with `N` the 1-based photo number:
 | Case | Title | Body |
 |---|---|---|
 | More than one face (existing; N can be 2 or 3) | Photo N shows more than one face. | Each photo needs exactly one face: yours. Replace photo N, or remove it. Your use wasn't spent. Your other photos and choices are still here. |
-| No face | Photo N shows no face. | Each photo needs exactly one face: yours. Replace photo N, or remove it. Your use wasn't spent. Your other photos and choices are still here. |
+| No face (N can be 2 or 3) | Photo N shows no face. | Each photo needs exactly one face: yours. Replace photo N, or remove it. Your use wasn't spent. Your other photos and choices are still here. |
 | Any check failure on photo 1 | Photo 1 <problem>, with the same problem phrases: "shows more than one face", "shows no face" | Replace photo 1. Your use wasn't spent. Your look, layout and story are still here. |
 | Too large (over 10,485,760 bytes) | Photo N is too large. | Each photo can be up to 10 MB. Choose a smaller file for photo N. |
 | Not an image | Photo N isn't an image. | Use a JPEG, PNG or WebP selfie for photo N. |
@@ -191,7 +198,7 @@ Spacing: 10 px above the primary button, 8 px between the buttons, 15 px from th
 print, 21 px from the fine print to the "Phone images" heading. Timer card sits 16 px above the primary.
 
 The timer card reads "Available for" / "52 min more" and, right-aligned, "Deleted 1 hour after your issue is
-ready. Even if you never download it."
+ready, even if you never download it."
 
 ## 7. Behaviour of the Ready actions (New; this is what pass 9 left open)
 
@@ -274,7 +281,7 @@ stay as the reference for everything else until these come back.
 
 | File | Why |
 |---|---|
-| `phone-02-upload-empty.png`, `phone-02-upload-filled.png`, `phone-02-upload-hk-zine.png` and the three desktop twins | Pill size, check badge on the chosen look and layout |
+| `phone-02-upload-empty.png`, `phone-02-upload-filled.png`, `phone-02-upload-hk-zine.png`, `desktop-02-upload-empty.png`, `desktop-02-upload.png` and `desktop-02-upload-hk-zine.png` | Pill size, check badge on the chosen look and layout |
 | `phone-03-rejected.png`, `desktop-03-rejected.png` | Pill size; check badge |
 | `phone-07-ready.png`, `desktop-07-ready.png` | Save pills at 44 px (phone) and 32 px (desktop) |
 | `phone-12-timer-last-minute.png`, `desktop-12-timer-last-minute.png` (new) | §7.3 |
