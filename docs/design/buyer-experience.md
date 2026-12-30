@@ -24,8 +24,9 @@ The five items marked Owner in the fix list. Each is a design-owner decision, co
 ## 2. Tokens
 
 Values in §2.1 are sampled from the pass 9 renders (PNG at 2×) unless marked "set". Values marked "set" are
-fixed by this pass because the renders did not pin them. The source font families and the exact ground
-gradient stops are in the design source, which is not in the repo; record them with the implementation. The
+fixed by this pass because the renders did not pin them. The pass 10 source is `docs/design/source/pass10/`
+(edited from `docs/design/source/pass9/`): the font families are Fraunces (serif) and Outfit (sans); the
+exact ground gradient stops and other exact values are in its CSS. Record them with the implementation. The
 specimen's stand-in font stacks are in `specimen-pass10.html`.
 
 ### 2.1 Color
@@ -128,12 +129,13 @@ State names shown to the buyer stay plain words; spec job states stay internal.
 | `14-no-photo` | Your cover | — | **New.** Zero-photo banner (§4.1) |
 | `15-photo-too-large`, `16-photo-wrong-type`, `17-photo-unreadable`, `18-photo1-no-face` | Your cover | — | **New.** Banner copy variants (§4.1) |
 
-Phone has 22 screens in all: the 14 pass 9 PNGs, plus eight new ones for pass 10 — `11-download-expired`,
-`12-timer-last-minute` and `13`–`18`. None of the eight is in the repo yet; §10 lists them to render from the
-design source. The table above lists all 22 phone files (`02` names three, and `15`–`18` are banner copy
-variants). Desktop adds `queued`, `repeat-same-job`, `resubmit-after-expiry`, `download-expired` and
-`timer-last-minute` (the five screens it lacked), plus the one desktop banner twin (`desktop-14-no-photo`); its
-layout is the phone layout mapped through §3.
+Phone has 22 screens in all, all in `docs/design/phone/`: the 14 pass 9 screens (five re-rendered for pass
+10 — the three `02` upload screens, `03-rejected` and `07-ready`) plus eight new ones for pass 10 —
+`11-download-expired`, `12-timer-last-minute` and `13`–`18` (§10). The table above lists all 22 phone files
+(`02` names three, and `15`–`18` are banner copy variants). Desktop has 17 screens in
+`docs/design/desktop/`: the 11 pass 9 screens (five re-rendered) plus `queued`, `repeat-same-job`,
+`resubmit-after-expiry`, `download-expired`, `timer-last-minute` and the one desktop banner twin
+(`desktop-14-no-photo`); its layout is the phone layout mapped through §3.
 
 ### 4.1 Banners on the upload page
 
@@ -252,7 +254,10 @@ On tap the page fetches the 8 JPEGs, then:
   shows `01b-use-unavailable`.
 - **Back to your purchase (D2).** An anchor styled as the dark primary `.go` button, same label on
   `01-missing-link`, `01b-use-unavailable` and any later refused submission. Destination: the Hummingbird
-  offer page for this service, one configured URL. Same tab.
+  offer page for this service, one configured URL per offer: `https://<buyer-host>/buy/<link_id>`, where
+  `link_id` is the offer's public buy-link id (12 characters, `[A-Za-z0-9_-]`); every buyer of the offer gets
+  the same URL. Staging host is `hummingbird-buyer-sg.onrender.com`; no production buyer host exists yet.
+  Same tab.
 - **Copy kept verbatim** from pass 9: the expired, resubmit-after-expiry, failed, use-unavailable,
   missing-link, checking, queued, generating, repeat-same-job text; the story card labels ("Name on the
   cover", "Storyline or occasion", "3 of 40", "72 of 300", "Optional", placeholders "Add a name" /
@@ -275,10 +280,10 @@ On tap the page fetches the 8 JPEGs, then:
 - Never colour alone: selected card = ring + check badge; errors = banner with words; bullets/discs use a
   check mark or number.
 
-## 10. Screens to add or re-render for pass 10
+## 10. Screens added or re-rendered for pass 10
 
-Re-render because pill size changes (D4), the selection cue changes, or the state is new. The pass 9 PNGs
-stay as the reference for everything else until these come back.
+Rendered for pass 10 from `docs/design/source/pass10/` (edited from the pass 9 source in
+`docs/design/source/pass9/`). The other pass 9 PNGs and the pass 9 folders are unchanged.
 
 | File | Why |
 |---|---|
@@ -294,4 +299,4 @@ stay as the reference for everything else until these come back.
 | `contact-sheet-phone.png` | Rebuilt with the new screens |
 
 `specimen-pass10.html` beside this file (its render is `specimen-pass10.png`) shows the new pieces (states, pills, banners, check badge, copy) as HTML
-over the real ground and glass; the PNGs above still come from the design source.
+over the real ground and glass. The PNGs above were rendered from `docs/design/source/pass10/`.
