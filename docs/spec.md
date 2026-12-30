@@ -1,6 +1,6 @@
 # Stunt Double v1 spec
 
-**Status:** v1 decisions locked by Ian on Dec 19, 2026. Ready for verification. Design locked in `docs/design/buyer-experience.md` (pass 10, 2026-12-29). The formal spec lock (fresh-context challenge) has not run yet, and nothing here is built.
+**Status:** v1 decisions locked by Ian on Dec 19, 2026. Ready for verification. Design locked in `docs/design/buyer-experience.md` (pass 10, 2026-12-29). The formal spec lock (fresh-context challenge) ran on Dec 30, 2026 and returned BLOCKED: 4 blocking and 15 non-blocking findings are recorded under Formal spec lock. Three pointer findings are fixed; the rest are open, so the lock is not closed. Nothing here is built.
 **Date:** Dec 19, 2026 (UTC+8)
 **Format:** structured claim blocks, the shape Ian chose on Dec 17, 2026 for his specs design (latest draft: revision 8, still a proposal and not adopted). One block per requirement, with its pass case, reject case, and how it is checked. No test code or commands live here.
 **Reviewed by:** Vera - Verification, Dec 19, 2026, twice, and a third time on Dec 20, 2026; findings of all three reviews fixed (see Changes after Vera's review, Changes after Vera's second review, and Changes after Vera's third review).
@@ -86,7 +86,7 @@ Deadline timing: the 20-minute job deadline is counted from when the job was que
 
 ## Claim blocks
 
-IDs are stable and never reused. Every claim is `current`. Ian locked the six v1 decisions on Dec 19, 2026, and each claim names its decision in `From` where one applies. Design is locked in `docs/design/buyer-experience.md` (pass 10). The claim blocks below still read `Points to: none`; filling them from the design doc is a pass still to run.
+IDs are stable and never reused. Every claim is `current`. Ian locked the six v1 decisions on Dec 19, 2026, and each claim names its decision in `From` where one applies. Design is locked in `docs/design/buyer-experience.md` (pass 10, 2026-12-29). Every claim's `Points to` names the pass 10 section, line, control, state, copy, token or screen file that carries it, and names what the design doc does not cover. Line numbers are in `docs/design/buyer-experience.md` at `923f5d9`. There are 36 claim blocks.
 
 Hummingbird stand-in: an integration claim whose Verify line says `double allowed: yes` may use a stand-in for the Hummingbird Usage API only while SD-HB-12 passes for that stand-in. No claim requires every check to call live Hummingbird.
 
@@ -95,7 +95,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: A buyer opens the use link with a valid code. The upload page loads, and the resulting address and HTML contain no `hb_use` value.
 - **Reject**: `hb_use` is absent, empty, or 257 characters. The request is refused and the Usage API is not called. Any log line, HTML, or redirect that contains the code fails.
 - **Verify**: integration, UI | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §4 `01-missing-link` (line 114: top pill "Link not recognised", copy "This link is missing its use code.", **Back to your purchase**), §8 **Back to your purchase (D2)** (lines 255–260); `docs/design/phone/phone-01-missing-link.png`, `docs/design/desktop/desktop-01-missing-link.png`. Not in the design doc: reading `hb_use` on the server, the 256-character limit, an empty code, removing the code from the address, and the rule that it never appears in page HTML, logs, analytics or redirects.
 - **From**: Hummingbird spec security rule for `hb_use`; `ac-109`
 - **Status**: current
 
@@ -104,7 +104,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: A buyer opens and reloads the use link three times without submitting. Zero Usage API calls are made.
 - **Reject**: Any `hold` call before a valid upload is submitted fails.
 - **Verify**: integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §4 `02-upload-empty`, `-filled`, `-hk-zine` (line 116), §4.1 "Your use wasn't spent." banner copy (lines 148–150, 158), §8 copy kept verbatim: upload bottom line "We check your photos first. Your use is only held once they pass." (lines 266–267); `docs/design/phone/phone-02-upload-empty.png`, `phone-02-upload-filled.png`, `phone-02-upload-hk-zine.png`, `docs/design/desktop/desktop-02-upload-empty.png`, `desktop-02-upload.png`, `desktop-02-upload-hk-zine.png`. Not in the design doc: reloads before a submit, and the rule that opening or reloading makes no `hold`, `settle` or `release` call.
 - **From**: Check photos before spending a use (todo item 2); OD-2
 - **Status**: current
 
@@ -113,7 +113,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: A valid upload with a valid code. Exactly one `hold` with `units: 1` is made, it answers `allowed`, and the job enters `queued`.
 - **Reject**: Generation starts without an `allowed` hold, or a hold is made for an upload that failed an input check.
 - **Verify**: integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §4 `02b-checking` (line 118) and `04-queued` (line 119: top pill "In line", steps, step 2 current), §8 copy kept verbatim for checking and queued text (line 262), upload fine print (lines 266–267); queued copy "Your photos passed and your use is held." on `docs/design/phone/phone-04-queued.png`, `docs/design/desktop/desktop-04-queued.png` (source `docs/design/source/pass10/pages.py` `progress('queued')`); also `docs/design/phone/phone-02b-checking.png`, `docs/design/desktop/desktop-02b-checking.png`. Not in the design doc: the `hold` call, `units: 1`, the configured `operation`, the `allowed` decision, and that `queued` is entered only on an `allowed` hold.
 - **From**: Hummingbird metering model (`meter-hold`); OD-2
 - **Status**: current
 
@@ -122,7 +122,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: `hold` answers `denied`. No job exists, and the page shows the use-unavailable message.
 - **Reject**: A job is created or generation runs after any answer other than `allowed`.
 - **Verify**: integration, UI | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §4 `01b-use-unavailable` (line 115: top pill "Use unavailable", "This use can't be used.", **Back to your purchase**), §8 **Back to your purchase (D2)** (lines 255–260), §8 **Failed (D3)** final sentence (lines 253–254: a refused new hold shows `01b-use-unavailable`), §2.1 primary `.go` (line 48), §5 primary `.go` control states (lines 168–175); `docs/design/phone/phone-01b-use-unavailable.png`, `docs/design/desktop/desktop-01b-use-unavailable.png`. Not in the design doc: the `denied`, `403`, error, timeout and transport-error cases, and the no-job/no-generation rule; the design draws one screen for all refused uses.
 - **From**: Hummingbird guide: treat every non-`allowed` answer, timeout, or transport error as refusal
 - **Status**: current
 
@@ -131,7 +131,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: A job finishes with all outputs passing. One settle with `actual_units: 1` is recorded for its hold.
 - **Reject**: A job is `ready` with its hold unsettled, settled twice with different keys, or settled with a value other than 1.
 - **Verify**: integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §4 `07-ready` (line 122), §6 Ready hierarchy (lines 188–204: "Deleted 1 hour after your issue is ready, even if you never download it.", "Saving doesn't delete anything. You can come back and download again within the hour."), §7.1 (lines 208–212), §7.2 (lines 214–229); `docs/design/phone/phone-07-ready.png`, `docs/design/desktop/desktop-07-ready.png`. Not in the design doc: the `settle` call, `actual_units: 1`, the job's one settle idempotency key, `ready` gated on settle success, and the unit staying spent when nothing is downloaded.
 - **From**: Hummingbird `meter-settle`; OD-2
 - **Status**: current
 
@@ -143,7 +143,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: Generation fails after the hold. One `release` is made for that hold, and the buyer's unit is back. Separately, a job moves to `failed` after a definite settle `409` on its one settle key, and its release answers `409` with `hold has expired` or `hold is not open`. The unit is already back, because that settle key has no saved success and this job did not settle the hold. Separately, a release succeeds but its answer is lost, and the retry with that job's one release key and the same body returns the saved success. The release is confirmed by that saved success, and the unit is back once.
 - **Reject**: A failed job whose hold is still open is left unsettled and unreleased, or a failed job is settled. A release `409` is treated as the unit being returned when the hold was settled. A job calls `release` while its settle outcome is still unknown. A release retry for a job uses a different idempotency key, so a lost successful release comes back as a `409` instead of the saved success.
 - **Verify**: integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §4 `08-failed` (line 123: top pill "Not finished", state failed, **Try again** → D3), §8 **Failed (D3)** (lines 251–254), §8 copy kept verbatim for failed text (line 262); failed copy "Your use was returned..." on `docs/design/phone/phone-08-failed.png`, `docs/design/desktop/desktop-08-failed.png`. Not in the design doc: the `release` call, the job's one release idempotency key, its retry body, and the `409` rules.
 - **From**: Hummingbird `meter-release` and rollback rule "Hold made, operation fails"; OD-2; Vera's third review, Dec 20, 2026 (release `409` when the hold was already settled)
 - **Status**: current
 
@@ -152,7 +152,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: A job reaches the 20-minute deadline. Its hold is still open, and the release succeeds.
 - **Reject**: A configured TTL less than or equal to the job deadline, or above 3600.
 - **Verify**: unit, integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: Not in the design doc: the design shows no 30-minute hold TTL and no 20-minute job deadline. The only timer in the design is the 1-hour expiry timer (§6 timer card, lines 203–204; §7.3, lines 231–237; `docs/design/phone/phone-07-ready.png`, `phone-12-timer-last-minute.png`, `docs/design/desktop/desktop-12-timer-last-minute.png`).
 - **From**: OD-3; Hummingbird hold TTL limit of 3600 s
 - **Status**: current
 
@@ -161,7 +161,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: The buyer submits, refreshes, and submits again while the job is `generating`. One job exists and one hold was made.
 - **Reject**: Two holds or two jobs for the same code while one job is active.
 - **Verify**: integration, E2E | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §4 `06-repeat-same-job` (line 121: top pill "Making it", as generating plus the "This is the issue you already started…" banner), §4 `05-generating` (line 120), §8 copy kept verbatim for repeat-same-job text and the in-progress bottom line "You can close this page. Come back with the same link, or refresh. You'll see this same issue, not a new one." (lines 262, 266–267); `docs/design/phone/phone-06-repeat-same-job.png`, `docs/design/desktop/desktop-06-repeat-same-job.png`, `docs/design/phone/phone-05-generating.png`, `docs/design/desktop/desktop-05-generating.png`. Not in the design doc: one active job per use code, no new `hold` on a repeat, and reuse of the hold idempotency key and body.
 - **From**: Hummingbird hold idempotency; "one hold per buyer session"
 - **Status**: current
 
@@ -170,7 +170,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: A job fails and is released. The buyer submits again with the same code. A new job is queued.
 - **Reject**: The buyer is refused after a released failure while the entitlement still has the unit.
 - **Verify**: integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §1 D3 (line 20: retry after each failure for as long as Hummingbird allows a new hold; a refused hold lands on `use-unavailable`), §4 `08-failed` (line 123), §8 **Failed (D3)** (lines 251–254), §4 `01b-use-unavailable` (line 115); `docs/design/phone/phone-08-failed.png`, `docs/design/desktop/desktop-08-failed.png`, `docs/design/phone/phone-01b-use-unavailable.png`, `docs/design/desktop/desktop-01b-use-unavailable.png`. Not in the design doc: the new `hold` call and the new hold idempotency key.
 - **From**: Follows SD-HB-06; OD-2
 - **Status**: current
 
@@ -179,7 +179,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: The platform probes availability. The answer is 2xx with a valid body.
 - **Reject**: A non-2xx answer, a timeout, or a body Hummingbird rejects, which shows the offer unavailable.
 - **Verify**: integration | oracle: assertion | double allowed: n/a
-- **Points to**: none
+- **Points to**: Not in the design doc: `POST /v1/availability` and the `X-Hummingbird-Mode` and `X-Hummingbird-Params` headers are server-side; the design has no screen, control, state or copy for them.
 - **From**: Hummingbird `POST /v1/availability` contract
 - **Status**: current
 
@@ -193,7 +193,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: Outputs pass, and settle answers `409` because the hold expired. The job moves to `failed`, its files are deleted, the buyer sees the failure state, and the unit is back through the TTL. Separately, outputs pass, the first settle succeeds but its answer is lost and the call times out, and the retry with the same idempotency key returns the saved success. The job moves to `ready`, and the hold is settled once. Separately, outputs pass, the first settle succeeds but its answer is lost, the same-key retry also times out, later same-key retries continue, and a later same-key retry returns the saved success. The job stays `generating` with its files kept while the outcome is unknown, then moves to `ready`, and the hold is settled once.
 - **Reject**: A job becomes `ready` without a definite settle success, such as after a settle that answered `409`; a job moves to `failed`, or releases its hold, only because a same-key settle retry timed out or otherwise left the outcome unknown, including a timeout, a transport error, or a `5xx`; a failed job whose hold is still open is left unreleased; a job sends a settle for its hold with a different idempotency key; or a job whose timed-out settle is later confirmed by a same-key retry is moved to `failed`.
 - **Verify**: integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §4 `05-generating` (line 120) and `08-failed` (line 123), §8 **Failed (D3)** (lines 251–254), §8 copy kept verbatim for generating and failed text (line 262); `docs/design/phone/phone-05-generating.png`, `docs/design/desktop/desktop-05-generating.png`, `docs/design/phone/phone-08-failed.png`, `docs/design/desktop/desktop-08-failed.png`. Not in the design doc: settle idempotency, definite versus unknown settle outcomes, `409`, settle retries, and the deadline not deciding a job waiting on settle.
 - **From**: Vera's review, Dec 19, 2026 (no state defined when settle fails); Vera's third review, Dec 20, 2026 (a second same-key settle timeout failed a job whose hold was already settled); Hummingbird rollback rule "Settle fails: retry with the same idempotency key"
 - **Status**: current
 
@@ -202,7 +202,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: The same set of hold, settle, and release requests is sent to the stand-in and to the real Usage API in a sandbox or test setup. Every outcome listed in the rule is the same on both.
 - **Reject**: Any listed outcome differs between the stand-in and the real Usage API. An integration claim that used that stand-in is then `not_run`, not a pass.
 - **Verify**: integration | oracle: differential | double allowed: no
-- **Points to**: none
+- **Points to**: Not in the design doc: the design shows no API calls or Usage API contract; this claim compares a stand-in with the real Hummingbird Usage API.
 - **From**: Vera's review, Dec 19, 2026 (doubles allowed with no contract check)
 - **Status**: current
 
@@ -211,7 +211,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: A job reaches `ready` and is settled, then expires 1 hour later. The buyer submits again with the same use code. No job is created, no `hold` is made, and the response is the expired result.
 - **Reject**: A new job is created, or a new `hold` is made, for a use code whose settled job has expired.
 - **Verify**: integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §4 `10-expired-resubmit` (line 125: top pill "Expired", the "use is spent" banner) and `09-expired` (line 124), §8 copy kept verbatim for expired and resubmit-after-expiry text (line 262), §7.4 (lines 243–245: the `410 Gone` download path to `11-download-expired`, line 126); `docs/design/phone/phone-10-expired-resubmit.png`, `docs/design/desktop/desktop-10-expired-resubmit.png`, `docs/design/phone/phone-09-expired.png`, `docs/design/desktop/desktop-09-expired.png`, `docs/design/phone/phone-11-download-expired.png`, `docs/design/desktop/desktop-11-download-expired.png`. Not in the design doc: the server rule that a resubmit starts no new job and makes no new `hold`, the expired HTTP response for the resubmit, and `410 Gone` on the file requests (the design shows the screen for a 410 download).
 - **From**: Vera's review, Dec 19, 2026 (resubmitting after expiry unspecified); OD-2 (after `ready` the use stays spent)
 - **Status**: current
 
@@ -220,7 +220,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: Two JPEG selfies within the limit are accepted.
 - **Reject**: Zero files, four files, a PDF file, or a file of 10,485,761 bytes is refused with a message naming the problem, and no hold is made. A file of exactly 10,485,760 bytes is accepted.
 - **Verify**: unit, integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §1 D5 (line 22: 1–3 photos; Photo 1 has **Replace cover photo** only, never Remove), §4.1 banner table (lines 151–154: over 10,485,760 bytes, not an image, no photo) and zero-photo rule (lines 156–161), §8 copy kept verbatim: helper line "One face per photo, just you. JPEG, PNG or WebP, up to 10 MB each." (line 264); upload intro "Add 1–3 selfies." and slots Photo 1 / Add photo 2 / Add photo 3 on `docs/design/phone/phone-02-upload-empty.png`, `phone-02-upload-filled.png`, `phone-14-no-photo.png`, `phone-15-photo-too-large.png`, `phone-16-photo-wrong-type.png`, `docs/design/desktop/desktop-02-upload-empty.png`, `desktop-14-no-photo.png`. Not in the design doc: the server refusal and no-hold rule for zero files or a fourth file, and the exact boundary that accepts 10,485,760 bytes and refuses 10,485,761 (the design gives the 10,485,760-byte too-large threshold at line 151).
 - **From**: Todo item 2 (1–3 selfies); OD-6
 - **Status**: current
 
@@ -229,7 +229,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: Three clear single-face selfies pass the check.
 - **Reject**: A selfie with no face, a selfie with two faces, or a corrupt image is rejected with no `hold`.
 - **Verify**: unit, integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §4.1 banners (lines 140–161): rows "More than one face" (line 148), "No face" (line 149), "Any check failure on photo 1" (line 150), "Cannot be opened" (line 153), "No photo" (line 154); bullets that face banners appear after the check (SD-IN-02) and that only one banner shows at a time (lines 159–160); §4 `03-rejected` (line 117) and `02b-checking` (line 118); `docs/design/phone/phone-03-rejected.png`, `docs/design/desktop/desktop-03-rejected.png`, `docs/design/phone/phone-02b-checking.png`, `docs/design/desktop/desktop-02b-checking.png`, `docs/design/phone/phone-17-photo-unreadable.png`, `docs/design/phone/phone-18-photo1-no-face.png`. Not in the design doc: the rule that a rejected photo makes no Usage API call (the copy says "Your use wasn't spent.") and that checks run before any hold.
 - **From**: OD-6 (single-face only); todo item 2
 - **Status**: current
 
@@ -238,7 +238,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: A known layout and a known style pack are accepted. The Stunt Double page offers exactly 2 layouts and exactly 3 style packs, and the service is reached from exactly one Hummingbird offer.
 - **Reject**: An unknown layout id or style id is refused with no `hold`. A served catalog with a number of layouts other than 2, or a number of style packs other than 3, fails. More than one Hummingbird offer that leads to this service fails.
 - **Verify**: unit, integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §1 D5 (line 22: locked look names K-Pop Star for a Day, 90s Hong Kong Cinema, Paris Fashion Week; layout names High-Fashion Gloss, Indie Film Zine), §4 `02-upload-empty`, `-filled`, `-hk-zine` (line 116: check badge on the chosen card), §5 selected look and layout card (lines 177–179: 2 px `--accent` ring and 24 px check badge, `radiogroup`/`radio` with `aria-checked`), §2.1 `--accent` (line 39); upload screens `docs/design/phone/phone-02-upload-empty.png`, `phone-02-upload-filled.png`, `phone-02-upload-hk-zine.png`, `docs/design/desktop/desktop-02-upload-empty.png`, `desktop-02-upload.png`, `desktop-02-upload-hk-zine.png` (3 looks and 2 layouts shown). Not in the design doc: the catalog-size rule (exactly 2 layouts and 3 style packs), the one-Hummingbird-offer rule, and refusal of a missing or unknown layout or style id before any hold.
 - **From**: OD-1; OD-4
 - **Status**: current
 
@@ -247,7 +247,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: A name of 40 characters and a storyline of 300 characters are accepted and appear in the issue as written.
 - **Reject**: A name of 41 characters or a storyline of 301 characters is refused with no `hold`. A name containing `<b>` or `{{x}}` appears literally and does not change the page markup.
 - **Verify**: unit, integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §8 copy kept verbatim: story card labels "Name on the cover", "Storyline or occasion", "3 of 40", "72 of 300", "Optional", placeholders "Add a name" / "An occasion or a short story, if you like" (lines 262–264); §2.2 Input text and Counters (lines 71–72); §2.1 Input fill (line 47); upload screens showing "Optional", 0 of 40 / 0 of 300 and 3 of 40 / 72 of 300: `docs/design/phone/phone-02-upload-empty.png`, `phone-02-upload-filled.png`, `phone-02-upload-hk-zine.png`, `phone-03-rejected.png`, `docs/design/desktop/desktop-02-upload-empty.png`, `desktop-02-upload.png`, `desktop-02-upload-hk-zine.png`. Not in the design doc: refusal of text over 40 or 300 characters before any hold, and the rule that accepted text is placed in the template as text, never as HTML or template code.
 - **From**: Product direction (optional storyline or occasion); OD-6
 - **Status**: current
 
@@ -256,7 +256,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: A normal job moves `checking` → `queued` → `generating` → `ready` → `expired` → `deleted`. Downloading the PDF or JPEGs while `ready` leaves the job `ready`. A job still `queued` at the 20-minute deadline moves `queued` → `failed`.
 - **Reject**: Any move not in the table, such as `failed` → `ready` or `deleted` → `ready`, or a download that moves a `ready` job to another state. The listed moves `queued` → `failed` and `generating` → `failed` are allowed.
 - **Verify**: unit, integration | oracle: property | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §4 screens and states table (lines 110–130: buyer-facing plain words, spec states internal; `02b-checking` checking, `04-queued` queued, `05-generating` generating, `07-ready` ready, `08-failed` failed, `09-expired` expired/deleted, `03-rejected` checking → back to upload), §7.2 line 229 and §6 line 198 (saving deletes nothing and does not change the expiry time), §7.3 lines 236–237 (timer zero switches the open page to `09-expired`); screens for each state under `docs/design/phone/` and `docs/design/desktop/`. Not in the design doc: the allowed-moves table, `failed` → `deleted`, `expired` → `deleted`, and that a download never changes state (the design says only that saving does not delete or change expiry).
 - **From**: Job lifecycle needed for verification
 - **Status**: current
 
@@ -265,7 +265,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: The buyer refreshes during `generating`. The page shows `generating` for the same job.
 - **Reject**: A refresh starts a new job, loses the job, or needs the code in the address.
 - **Verify**: E2E, UI | oracle: assertion | double allowed: n/a
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §4 `06-repeat-same-job` (line 121) and `05-generating` (line 120), §8 copy kept verbatim for the in-progress bottom line "You can close this page. Come back with the same link, or refresh. You'll see this same issue, not a new one." (lines 266–267) and repeat-same-job text (line 262), §7.3 line 232 (timer counts from server time, not the device clock); `docs/design/phone/phone-05-generating.png`, `phone-06-repeat-same-job.png`, `docs/design/desktop/desktop-05-generating.png`, `desktop-06-repeat-same-job.png`. Not in the design doc: reading job status without the `hb_use` code in the address, and the reconnection or status-read path.
 - **From**: Buyer flow (progress while generating)
 - **Status**: current
 
@@ -274,7 +274,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: A job stuck in `generating` without having passed its output checks, past the deadline, becomes `failed`, and its hold is released. A job still `queued` 20 minutes after it was queued becomes `failed`, and its hold is released.
 - **Reject**: A job that has not passed its output checks stays `queued` or `generating` after the deadline.
 - **Verify**: integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §4 `08-failed` (line 123), §8 **Failed (D3)** (lines 251–254); failed copy on `docs/design/phone/phone-08-failed.png`, `docs/design/desktop/desktop-08-failed.png`. Not in the design doc: the 20-minute job deadline, the `queued` → `failed` and `generating` → `failed` moves at the deadline, the `release` call, and deletion of the job's files.
 - **From**: OD-3 (20-minute job deadline)
 - **Status**: current
 
@@ -283,7 +283,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: Generation fails. The error state and retry control are shown, and no download link is shown.
 - **Reject**: A failed job shows a download link, or shows the progress state.
 - **Verify**: UI | oracle: assertion | double allowed: n/a
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §4 `08-failed` (line 123: top pill "Not finished", state failed, **Try again** → D3), §8 **Failed (D3)** (lines 251–254: **Try again** is full-width primary `.go`; tapping returns to the upload page empty with look, layout, name and story kept and photos cleared), §1 D3 (line 20), §2.1 primary `.go` (line 48), §5 primary `.go` control states (lines 168–175); `docs/design/phone/phone-08-failed.png`, `docs/design/desktop/desktop-08-failed.png`. The design shows no download link or download control on `08-failed`, but does not state the no-download-links rule.
 - **From**: Buyer flow states
 - **Status**: current
 
@@ -292,7 +292,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: A ready job has one PDF with 8 pages.
 - **Reject**: No PDF, a file that is not a PDF, a 0-byte PDF, or a page count other than 8.
 - **Verify**: integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §4 `07-ready` (line 122), §6 Ready hierarchy (lines 188–204: **Download the PDF**, fine print "The PDF is the whole issue in one file."), §7.1 Files and names (lines 208–212: the job's 8-page PDF, file name `stunt-double-issue.pdf`), §7.4 (lines 239–242: PDF download busy label "Preparing the PDF…"); `docs/design/phone/phone-07-ready.png`, `docs/design/desktop/desktop-07-ready.png`, `docs/design/phone/phone-13-save-all-busy.png`. Not in the design doc: that the PDF opens as a PDF, has at least one page, and is larger than 0 bytes; the 8-page count is at line 209.
 - **From**: OD-4
 - **Status**: current
 
@@ -301,7 +301,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: A ready job produces 8 JPEGs, each 1080 × 1350.
 - **Reject**: A count other than 8, a non-JPEG file, a 0-byte file, or any image that is not 1080 × 1350.
 - **Verify**: integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §7.1 Files and names (lines 208–212: the 8 images are the job's 8 JPEGs at 1080×1350; `stunt-double-page-1.jpg` … `stunt-double-page-8.jpg`), §6 item 4 (lines 196–197: 8 page cards labelled Cover, Page 2 … Page 8, each with a Save pill), §7.2 (lines 214–229); `docs/design/phone/phone-07-ready.png`, `docs/design/desktop/desktop-07-ready.png`, `docs/design/phone/phone-13-save-all-busy.png`. Not in the design doc: that each file is a valid JPEG larger than 0 bytes.
 - **From**: OD-4
 - **Status**: current
 
@@ -310,7 +310,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: A ready issue's rendered text contains none of those markers, and every required slot is filled.
 - **Reject**: Any rendered page or PDF text containing a template marker, or a required slot left empty.
 - **Verify**: integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: Not in the design doc: the design states no template-marker or required-text-slot rule. The only related visuals are the filled page previews on `07-ready` (§6 item 4, lines 196–197; `docs/design/phone/phone-07-ready.png`, `docs/design/desktop/desktop-07-ready.png`), which are sample content (§2.1 line 43).
 - **From**: Output contract needed for verification
 - **Status**: current
 
@@ -319,7 +319,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: Name "Mia" is entered. The cover text contains "Starring Mia".
 - **Reject**: A name was entered and the cover does not contain it, or no name was entered and "Starring" appears with nothing after it.
 - **Verify**: integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §8 copy kept verbatim for the story label "Name on the cover" (line 263), §2.2 Input text (line 71), §2.1 Input fill (line 47); cover copy "Starring Mia" on upload and ready screens with the name field filled: `docs/design/phone/phone-02-upload-filled.png`, `phone-02-upload-hk-zine.png`, `phone-07-ready.png`, `docs/design/desktop/desktop-02-upload.png`, `desktop-02-upload-hk-zine.png`, `desktop-07-ready.png`; no-name cover copy "Starring you" on `docs/design/phone/phone-02-upload-empty.png`, `docs/design/desktop/desktop-02-upload-empty.png`. Not in the design doc: the "Starring <name>" text rule for the rendered cover (shown only as cover preview copy) and the no-empty-Starring-line rule; the design's empty cover reads "Starring you".
 - **From**: Product direction ("Starring [Name]")
 - **Status**: current
 
@@ -328,7 +328,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: A ready job 30 minutes after it became ready. The buyer downloads the PDF, then each of the 8 JPEGs one by one, then the PDF again. Each download returns one file of that job, and the 8 JPEG downloads together give all 8 JPEGs.
 - **Reject**: A download that returns an archive, including a ZIP of all 8 JPEGs, a download that returns another job's file, or a set of JPEG downloads that does not give all 8 JPEGs of the job.
 - **Verify**: integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §1 D1 (line 18: share sheet where supported, otherwise 8 separate downloads, never an archive), §7.1 (lines 208–212: every download is a single file response, no archive ever; file names), §7.2 (lines 214–229: **Save all 8 pages** share path and 8-download path, busy label, live-region messages), §7.4 (lines 239–247: **Download the PDF** and each **Save** pill, busy labels, error lines), §6 (lines 190–198: the two buttons, 8 Save pills, bottom note "You can come back and download again within the hour."), §2.1 primary `.go` (line 48), quiet `.go.quiet` (line 49), pill fill (line 46), §5 pill sizes (lines 180–183); `docs/design/phone/phone-07-ready.png`, `docs/design/desktop/desktop-07-ready.png`, `docs/design/phone/phone-13-save-all-busy.png`, `docs/design/phone/phone-11-download-expired.png`, `docs/design/desktop/desktop-11-download-expired.png`. Not in the design doc: the rule that every download returns only a file of that job (server-side ownership); the design names one file per Save pill only.
 - **From**: OD-5
 - **Status**: current
 
@@ -337,7 +337,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: Rendering produces a JPEG that is not 1080 × 1350. The job becomes `failed`, not `ready`.
 - **Reject**: A job is `ready` while any of SD-OUT-01 to SD-OUT-04 fails, for example a cover that does not contain the name the buyer entered.
 - **Verify**: integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §4 `07-ready` (line 122) and `08-failed` (line 123), §8 **Failed (D3)** (lines 251–254); `docs/design/phone/phone-07-ready.png`, `phone-08-failed.png`, `docs/design/desktop/desktop-07-ready.png`, `desktop-08-failed.png`. Not in the design doc: the output checks SD-OUT-01 to SD-OUT-04, the settle-success gate for `ready`, and what moves a job to `failed`.
 - **From**: Output contract needed for verification
 - **Status**: current
 
@@ -346,7 +346,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: The buyer downloads the PDF 5 minutes after `ready`, then the JPEGs 40 minutes after `ready`. Both downloads succeed, and all files of the job still exist.
 - **Reject**: Any file of a `ready` job is deleted because a download completed, or a later download within the hour fails because an earlier download deleted files.
 - **Verify**: integration, E2E | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §6 item 5 bottom note "Saving doesn't delete anything. You can come back and download again within the hour." (line 198), §7.2 final bullet "Nothing is deleted, and the expiry time does not change (SD-PRIV-01)." (line 229), §7.3 timer and §6 timer card (lines 203–204, 231–237), §7.4 (lines 239–247); `docs/design/phone/phone-07-ready.png`, `phone-12-timer-last-minute.png`, `docs/design/desktop/desktop-07-ready.png`, `desktop-12-timer-last-minute.png`. Not in the design doc: server-side file deletion and keeping every output available until 1 hour after `ready` (the design states the buyer-facing rule).
 - **From**: OD-5 (delete on timer only)
 - **Status**: current
 
@@ -355,7 +355,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: A ready job whose PDF was downloaded is left until 1 hour after `ready`. It becomes `expired`, then `deleted`, and its files are gone within 5 minutes after the expiry.
 - **Reject**: Any file of a ready job still exists more than 5 minutes after 1 hour passed since it became `ready`.
 - **Verify**: integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §6 timer card "Deleted 1 hour after your issue is ready, even if you never download it." (lines 203–204), §7.3 timer (lines 231–237: countdown from the job's expiry time, "Under 1 min", at zero switches the open page to `09-expired`), §4 `09-expired` (line 124: top pill "Expired", no controls) and `10-expired-resubmit` (line 125); expired copy "It was deleted 1 hour after it was ready, along with your photos. Nothing from it is kept." on `docs/design/phone/phone-09-expired.png`, `docs/design/desktop/desktop-09-expired.png`; also `docs/design/phone/phone-07-ready.png`, `phone-10-expired-resubmit.png`, `phone-12-timer-last-minute.png`, `docs/design/desktop/desktop-07-ready.png`, `desktop-12-timer-last-minute.png`. Not in the design doc: the 5-minute cleanup bound, the `deleted` state after cleanup, and server-side deletion of the stored PDF and JPEGs.
 - **From**: OD-3 (1-hour expiry); OD-5 (delete on timer only)
 - **Status**: current
 
@@ -364,7 +364,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: Generation fails after two photos were stored. Every file of that job is gone no later than 5 minutes after the job entered `failed`.
 - **Reject**: Any upload or partial output of a failed job still exists more than 5 minutes after the job entered `failed`.
 - **Verify**: integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §4 `08-failed` (line 123), §8 **Failed (D3)** (lines 251–254: **Try again** returns to the upload page in its empty state with photos cleared), §8 copy kept verbatim for failed text (line 262); failed copy "The photos from this try were deleted, so nothing from it is kept." on `docs/design/phone/phone-08-failed.png`, `docs/design/desktop/desktop-08-failed.png`. Not in the design doc: the 5-minute cleanup bound, deletion of partial outputs, and the cleanup job.
 - **From**: Retention of uploaded selfies and generated issues
 - **Status**: current
 
@@ -373,7 +373,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: The buyer opens the PDF link 1 hour and 1 minute after the job became `ready`. The answer is `410`.
 - **Reject**: An expired or deleted job's link returns a file, or answers `200`.
 - **Verify**: integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §7.4 (lines 243–245: any download that answers `410 Gone` (SD-PRIV-04) switches the page to `11-download-expired` with banner "The hour ran out." / "This download didn't finish because the issue was deleted."), §4 `11-download-expired` (line 126); `docs/design/phone/phone-11-download-expired.png`, `docs/design/desktop/desktop-11-download-expired.png`. Not in the design doc: the server's `410 Gone` answer on the PDF and JPEG links, and the rule that it never returns file content.
 - **From**: OD-5 (delete on timer only)
 - **Status**: current
 
@@ -382,7 +382,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: A request with a random token is refused.
 - **Reject**: A sequential or predictable id lets one buyer read another job's files.
 - **Verify**: integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: Not in the design doc: job tokens, job status and download links have no screen, control, state or copy in the design; nothing in the design covers guessing or reusing another job's token.
 - **From**: Privacy of uploaded selfies
 - **Status**: current
 
@@ -391,7 +391,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: The whole flow from use link to download has no sign-in or email field.
 - **Reject**: Any page in the flow asks for sign-in, registration, or an email address.
 - **Verify**: E2E, UI | oracle: assertion | double allowed: n/a
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §4 screens table (lines 112–130): every flow screen (`01-missing-link`, `01b-use-unavailable`, `02-upload-*`, `02b-checking`, `04-queued`, `05-generating`, `06-repeat-same-job`, `07-ready`, `08-failed`, `09-expired`, `10-expired-resubmit`, `11-download-expired`, `12`–`18`) has no sign-in, registration or email field; §8 story card fields are only "Name on the cover" and "Storyline or occasion" (lines 262–264); screens under `docs/design/phone/` and `docs/design/desktop/`. Not in the design doc: an explicit no-accounts rule; the screens simply show no such control.
 - **From**: No-register, no-account, pay-and-go
 - **Status**: current
 
@@ -400,7 +400,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: After deletion there is no route that lists or shows past issues.
 - **Reject**: A route lists or serves issues of deleted jobs.
 - **Verify**: integration | oracle: assertion | double allowed: yes
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §4 `09-expired` (line 124: "No controls") and `10-expired-resubmit` (line 125), §7.3 (lines 236–237: at zero the screen switches to `09-expired`, no control shown), §8 **Failed (D3)** (line 252: retry returns to the upload page); expired copy "Nothing from it is kept." on `docs/design/phone/phone-09-expired.png`, `phone-10-expired-resubmit.png`, `docs/design/desktop/desktop-09-expired.png`, `desktop-10-expired-resubmit.png`. Not in the design doc: a rule that no gallery, history or hosted result page exists for finished jobs (no route or list is shown or named).
 - **From**: No permanent hosting; OD-5
 - **Status**: current
 
@@ -409,7 +409,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: A prompt change produces different-looking images with the same counts and sizes. Every claim keeps its result.
 - **Reject**: A check fails only because an image or text looks different.
 - **Verify**: review | oracle: review | double allowed: n/a
-- **Points to**: none
+- **Points to**: Not in the design doc: this claim sets the verification boundary; the design doc names no check, oracle or quality rule. Its page previews are sample content only (§2.1 line 43).
 - **From**: Keep art direction outside the verification boundary
 - **Status**: current
 
@@ -418,7 +418,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Pass**: Switching configuration points the same deployment at another Hummingbird key.
 - **Reject**: A second deployed copy of the app exists only to serve the other Hummingbird mode.
 - **Verify**: integration | oracle: assertion | double allowed: n/a
-- **Points to**: none
+- **Points to**: `docs/design/buyer-experience.md` §8 **Back to your purchase (D2)** (lines 255–260) is the only configured URL in the design: one configured Hummingbird offer buy-page URL per offer (`https://<buyer-host>/buy/<link_id>`; staging host `hummingbird-buyer-sg.onrender.com`; no production buyer host yet). That is the purchase destination, not the Usage API configuration. Not in the design doc: the number of deployments, the Hummingbird Usage API base URL, and the server key configuration.
 - **From**: Architecture leaning: single small server
 - **Status**: current
 
@@ -491,7 +491,37 @@ Price and the image model remain commercial and implementation choices, outside 
 
 ---
 
-## Before formal lock
+## Formal spec lock
 
-- A fresh-context challenge checks coverage against the decisions, as the specs design describes.
-- `Points to` is filled from `docs/design/buyer-experience.md` (pass 10); this has not run yet.
+Ran Dec 30, 2026.
+
+- **Challenger:** a fresh-context Claude subagent, created for this challenge, given `docs/spec.md` and `docs/design/buyer-experience.md` cold with no author reasoning; read-only, no edits.
+- **Scope:** coverage against the six locked v1 decisions (OD-1 to OD-6), scope and primary flow; unnamed behavior inside claims; explanation versus claims; stale or wrong `Points to`; claim prose rules.
+- **Verdict:** BLOCKED. 4 blocking findings and 15 non-blocking findings. Three pointer findings (F5 to F7) are fixed in `Points to`; the other 16 are open and recorded below. No locked v1 decision and no claim Rule, Pass or Reject was changed. Under the specs design an unresolved finding blocks the lock, so the formal lock is not closed.
+- **Points to:** filled from `docs/design/buyer-experience.md` (pass 10) on all 36 claim blocks before the challenge. Findings F5 to F7 were pointer wording errors in that pass and are fixed.
+
+Line numbers in the table are in `docs/spec.md` unless marked design doc or a design doc section.
+
+| # | Severity | Claim | Finding | Status |
+|---|---|---|---|---|
+| F1 | blocking | SD-IN-04, SD-OUT-03 | Opposite results for buyer text with a template marker. SD-IN-04 Rule and Reject (lines 246, 248) say a name containing `{{x}}` appears literally. SD-OUT-03 Rule and Reject (lines 309, 311) reject any rendered page or PDF text containing `{{` or `undefined`. | Open; question for Ian |
+| F2 | blocking | SD-HB-04, SD-JOB-01 | SD-HB-04 Rule (line 121) says a refused hold creates no job, and its Pass says no job exists. But the state table (line 71) enters `checking` on upload submit, and the allowed moves (line 79) exit `checking` only to `queued` or the upload page; no move leads to `01b-use-unavailable`. Uploads "stored only for the check" (line 71) also have no cleanup claim on a refused hold or rejected input. | Open; question for Ian |
+| F3 | blocking | SD-HB-04, SD-HB-08 | SD-HB-04 Rule (line 121) makes a hold timeout or transport error a final refusal, with no job and `01b-use-unavailable`. SD-HB-08 Rule (line 160) says a retry hold after a timeout reuses the same idempotency key and body, which can still answer `allowed`. | Open; question for Ian |
+| F4 | blocking | SD-HB-13 | Rule (line 210) says "The response is the expired result, `410 Gone` for the job's files", which mixes the resubmit response with SD-PRIV-04's file `410`. "The expired result" is not defined, and Pass and Reject (lines 211–212) do not settle the resubmit response. | Open; question for Ian |
+| F5 | non-blocking | SD-JOB-02 | Cited design doc §7.3 line 233 for the server-clock timer sentence; that sentence is design doc line 232. | Fixed in `Points to` |
+| F6 | non-blocking | SD-HB-04, SD-JOB-04 | Cited design doc §5 state table (lines 168–175) as if it were a job or refusal state table; it is the control-states table. | Fixed in `Points to`: now cites §5 primary `.go` control states |
+| F7 | non-blocking | SD-NG-04 | Cited §8 D2 for configuration without saying D2 is the purchase destination, not the Usage API configuration. | Fixed in `Points to`: reworded to say so |
+| F8 | non-blocking | SD-HB-05, OD-2 | "After `ready`, the unit stays spent even if the buyer never downloads the issue" (lines 130, 484) has no pass or reject case; no case rejects a `release` or returned unit for a job that reached `ready`. | Open |
+| F9 | non-blocking | SD-HB-02 | Rule (line 103) forbids `hold`, `settle` and `release` on load; Reject (line 105) fails only a `hold`. | Open |
+| F10 | non-blocking | SD-HB-04 | Rule (line 121) covers a timeout or transport error; Reject (line 123) says only "any answer other than `allowed`", which does not cover a timeout. | Open |
+| F11 | non-blocking | SD-IN-02 | Rule (line 228) says the rejection names which photo failed; Pass and Reject (lines 229–230) do not check that the message names the photo. | Open |
+| F12 | non-blocking | SD-IN-01 | Rule (line 219) allows JPEG, PNG or WebP; Pass (line 220) tests only JPEG, and Reject (line 221) ends with an acceptance sentence ("A file of exactly 10,485,760 bytes is accepted"). | Open |
+| F13 | non-blocking | SD-IN-03 | Rule (line 237) refuses a missing or unknown layout or style value; Reject (line 239) names only an unknown id. | Open |
+| F14 | non-blocking | SD-HB-10 | Rule (line 178) says the endpoint accepts the two Hummingbird headers with no stated effect, and "a valid Hummingbird availability body" (lines 178–180) is not defined in this spec. | Open |
+| F15 | non-blocking | SD-OUT-05, SD-JOB-04; no claim | Design-locked behavior is cited in `Points to` but in no Rule: Save all 8 pages share and download paths, busy label and result messages (design doc §7.2, lines 214–229); timer labels and switch at zero (design doc §7.3, lines 231–237); download busy labels and error lines (design doc §7.4, lines 239–247); the result of **Try again** (design doc §8, lines 251–254). Question for Ian: are these inside the verification line? | Open; question for Ian |
+| F16 | non-blocking | SD-HB-05, SD-HB-11, SD-OUT-06 | Requirements written twice: the settle retry key in SD-HB-05 (line 130) and SD-HB-11 (line 187); the settle-success gate for `ready` in SD-OUT-06 (line 336) and SD-HB-05 (line 130). | Open |
+| F17 | non-blocking | Changes after Vera's review | Spec lines 434 and 445 still say a timed-out settle moves the job to `failed`; the third review replaced that rule (lines 188, 471). | Open |
+| F18 | non-blocking | SD-HB-13, SD-NG-02 | SD-HB-13 (line 210) requires a resubmit after `deleted` to be refused, but a `deleted` job has no files (line 77) and SD-NG-02 (line 399) keeps no history. No claim names the minimal record kept after `deleted` (for example a settled or expired marker per use code) or says SD-NG-02 allows it. | Open; question for Ian |
+| F19 | non-blocking | SD-JOB-02 | Pass (line 265) says "The page shows `generating`"; the design keeps spec state names internal and shows the plain word "Making it" on `05-generating` (design doc §4, lines 110, 120). | Open |
+
+Resolution: no blocking finding is closed. Ian decides F1 to F4 and the questions in F15 and F18, and a later pass may resolve the remaining non-blocking findings; then the formal lock must run again.
