@@ -1,0 +1,471 @@
+# spec-gate manifest for docs/spec.md. Each entry runs a deterministic doc check
+# (scripts/verify-docs.py) on the merged tree; no network is used.
+
+[[check]]
+claim_id = "SD-HB-01"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-HB-01 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-HB-01"
+
+[[check]]
+claim_id = "SD-HB-01"
+scope = "UI"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-HB-01 UI"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+
+[[check]]
+claim_id = "SD-HB-02"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-HB-02 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-HB-02"
+
+[[check]]
+claim_id = "SD-HB-03"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-HB-03 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-HB-03"
+
+[[check]]
+claim_id = "SD-HB-04"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-HB-04 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-HB-04"
+
+[[check]]
+claim_id = "SD-HB-04"
+scope = "UI"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-HB-04 UI"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+
+[[check]]
+claim_id = "SD-HB-05"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-HB-05 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-HB-05"
+
+[[check]]
+claim_id = "SD-HB-06"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-HB-06 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-HB-06"
+
+[[check]]
+claim_id = "SD-HB-07"
+scope = "unit"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-HB-07 unit"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+
+[[check]]
+claim_id = "SD-HB-07"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-HB-07 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-HB-07"
+
+[[check]]
+claim_id = "SD-HB-08"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-HB-08 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-HB-08"
+
+[[check]]
+claim_id = "SD-HB-08"
+scope = "E2E"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-HB-08 E2E"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+
+[[check]]
+claim_id = "SD-HB-09"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-HB-09 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-HB-09"
+
+[[check]]
+claim_id = "SD-HB-10"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-HB-10 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+
+[[check]]
+claim_id = "SD-HB-11"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-HB-11 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-HB-11"
+
+[[check]]
+claim_id = "SD-HB-12"
+scope = "integration"
+oracle = "differential"
+command = "python3 scripts/verify-docs.py claim SD-HB-12 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+
+[[check]]
+claim_id = "SD-HB-13"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-HB-13 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-HB-13"
+
+[[check]]
+claim_id = "SD-IN-01"
+scope = "unit"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-IN-01 unit"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+
+[[check]]
+claim_id = "SD-IN-01"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-IN-01 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-IN-01"
+
+[[check]]
+claim_id = "SD-IN-02"
+scope = "unit"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-IN-02 unit"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+
+[[check]]
+claim_id = "SD-IN-02"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-IN-02 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-IN-02"
+
+[[check]]
+claim_id = "SD-IN-03"
+scope = "unit"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-IN-03 unit"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+
+[[check]]
+claim_id = "SD-IN-03"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-IN-03 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-IN-03"
+
+[[check]]
+claim_id = "SD-IN-04"
+scope = "unit"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-IN-04 unit"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+
+[[check]]
+claim_id = "SD-IN-04"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-IN-04 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-IN-04"
+
+[[check]]
+claim_id = "SD-JOB-01"
+scope = "unit"
+oracle = "property"
+command = "python3 scripts/verify-docs.py claim SD-JOB-01 unit"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+
+[[check]]
+claim_id = "SD-JOB-01"
+scope = "integration"
+oracle = "property"
+command = "python3 scripts/verify-docs.py claim SD-JOB-01 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-JOB-01"
+
+[[check]]
+claim_id = "SD-JOB-02"
+scope = "E2E"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-JOB-02 E2E"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+
+[[check]]
+claim_id = "SD-JOB-02"
+scope = "UI"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-JOB-02 UI"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+
+[[check]]
+claim_id = "SD-JOB-03"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-JOB-03 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-JOB-03"
+
+[[check]]
+claim_id = "SD-JOB-04"
+scope = "UI"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-JOB-04 UI"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+
+[[check]]
+claim_id = "SD-OUT-01"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-OUT-01 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-OUT-01"
+
+[[check]]
+claim_id = "SD-OUT-02"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-OUT-02 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-OUT-02"
+
+[[check]]
+claim_id = "SD-OUT-03"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-OUT-03 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-OUT-03"
+
+[[check]]
+claim_id = "SD-OUT-04"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-OUT-04 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-OUT-04"
+
+[[check]]
+claim_id = "SD-OUT-05"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-OUT-05 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-OUT-05"
+
+[[check]]
+claim_id = "SD-OUT-06"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-OUT-06 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-OUT-06"
+
+[[check]]
+claim_id = "SD-PRIV-01"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-PRIV-01 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-PRIV-01"
+
+[[check]]
+claim_id = "SD-PRIV-01"
+scope = "E2E"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-PRIV-01 E2E"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+
+[[check]]
+claim_id = "SD-PRIV-02"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-PRIV-02 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-PRIV-02"
+
+[[check]]
+claim_id = "SD-PRIV-02"
+scope = "UI"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-PRIV-02 UI"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+
+[[check]]
+claim_id = "SD-PRIV-03"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-PRIV-03 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-PRIV-03"
+
+[[check]]
+claim_id = "SD-PRIV-04"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-PRIV-04 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-PRIV-04"
+
+[[check]]
+claim_id = "SD-PRIV-05"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-PRIV-05 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-PRIV-05"
+
+[[check]]
+claim_id = "SD-NG-01"
+scope = "E2E"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-NG-01 E2E"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+
+[[check]]
+claim_id = "SD-NG-01"
+scope = "UI"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-NG-01 UI"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+
+[[check]]
+claim_id = "SD-NG-02"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-NG-02 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-NG-02"
+
+[[check]]
+claim_id = "SD-NG-03"
+scope = "unit"
+oracle = "review"
+tier = "cheap"
+gate = "observe"
+
+[[check]]
+claim_id = "SD-NG-04"
+scope = "integration"
+oracle = "assertion"
+command = "python3 scripts/verify-docs.py claim SD-NG-04 integration"
+tier = "cheap"
+gate = "enforce"
+environment = "local"
+contract_command = "python3 scripts/verify-docs.py contract SD-NG-04"
