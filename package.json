@@ -1,0 +1,23 @@
+{
+  "name": "stunt-double",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "engines": {
+    "bun": ">=1.5.0 <1.6.0"
+  },
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "bun run --filter '@stunt-double/buyer' build && bun run --filter '@stunt-double/service' build",
+    "dev": "bun run scripts/dev.ts",
+    "start": "bun run --filter '@stunt-double/service' start",
+    "test": "bun test",
+    "typecheck": "bun run --filter '@stunt-double/*' typecheck && tsc --noEmit -p tsconfig.tests.json"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "typescript": "^5.9.3"
+  }
+}

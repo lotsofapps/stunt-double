@@ -1,0 +1,16 @@
+.git
+.github
+node_modules
+**/node_modules
+dist
+**/dist
+*.tsbuildinfo
+coverage
+docs
+tests
+scripts
+deploy
+.agents
+.claude
+verifier.toml
+README.md

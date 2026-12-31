@@ -1,0 +1,114 @@
+/* Design tokens from docs/design/buyer-experience.md §2–§3, values recorded from
+   the pass 10 source (docs/design/source/pass10/) and specimen-pass10.html. */
+:root {
+  color-scheme: light;
+
+  /* §2.1 Color */
+  --ink: #1d1d26;
+  --ink-muted: #4c4f5c;
+  --ink-soft: #5f6066;
+  --accent: #8a1c46;
+  --accent-text: #7a1c40;
+  --ground-warm-top-left: #e5dad0;
+  --ground-warm-right: #e2dbd6;
+  --ground-warm-bottom-right: #e3dcd7;
+  --ground-cool-top-right: #c3cfe7;
+  --ground-cool-bottom-left: #d1d5e3;
+  --ground-cool-centre: #dedde5;
+  --page-art-pink-top: #ffddeb;
+  --page-art-pink-bottom: #fed0e3;
+  --glass-card: rgba(255, 255, 255, 0.55);
+  --glass-rim: rgba(34, 36, 52, 0.1);
+  --glass-top-edge: rgba(255, 255, 255, 0.7);
+  --pill-fill: #f8f8fa;
+  --pill-rim: rgba(34, 36, 52, 0.1);
+  --input-fill: rgba(255, 255, 255, 0.72);
+  --input-rim: rgba(34, 36, 52, 0.12);
+  --primary-from: rgba(36, 35, 48, 0.7);
+  --primary-to: rgba(24, 23, 34, 0.74);
+  --primary-hover-from: rgba(36, 35, 48, 0.84);
+  --primary-hover-to: rgba(24, 23, 34, 0.88);
+  --primary-pressed-from: rgba(24, 23, 34, 0.86);
+  --primary-pressed-to: rgba(18, 17, 26, 0.9);
+  --primary-fallback: #3f3e4c;
+  --quiet-from: rgba(255, 255, 255, 0.56);
+  --quiet-to: rgba(255, 255, 255, 0.4);
+  --quiet-hover-from: rgba(255, 255, 255, 0.74);
+  --quiet-hover-to: rgba(255, 255, 255, 0.58);
+  --quiet-pressed-from: rgba(255, 255, 255, 0.5);
+  --quiet-pressed-to: rgba(255, 255, 255, 0.36);
+  --quiet-fallback: #e7e9f2;
+  --card-fallback: #f1eef4;
+  --card-rim-hover: rgba(34, 36, 52, 0.22);
+  --card-ring-hover: rgba(138, 28, 70, 0.35);
+  --card-ring-pressed: rgba(138, 28, 70, 0.55);
+  --pill-pressed: #f1f1f4;
+  --focus-ring: 2px solid #1d1d26;
+  --focus-offset: 3px;
+
+  /* §2.2 Type */
+  --font-serif: "Fraunces", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-sans: "Outfit", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --wordmark-size: 22px;
+  --wordmark-line: 26px;
+  --h1-size: 36px;
+  --h1-line: 42px;
+  --h2-size: 18px;
+  --h2-line: 24px;
+  --eyebrow-size: 14px;
+  --eyebrow-line: 20px;
+  --body-size: 16px;
+  --body-line: 24px;
+  --fine-size: 14px;
+  --fine-line: 22px;
+  --button-size: 17px;
+  --button-line: 22px;
+  --pill-size: 14px;
+  --pill-line: 20px;
+  --status-size: 13px;
+  --status-line: 18px;
+  --input-size: 16px;
+  --input-line: 24px;
+  --counter-size: 14px;
+  --counter-line: 20px;
+
+  /* §2.3 Space, radius, elevation */
+  --space-1: 4px;
+  --page-gutter: 16px;
+  --content-width: 1150px;
+  --section-gap: 24px;
+  --card-padding: 20px;
+  --card-radius: 28px;
+  --input-radius: 16px;
+  --preview-radius: 14px;
+  --button-height: 48px;
+  --pill-min-height: 44px;
+  --pill-min-width: 44px;
+  --pill-padding-x: 16px;
+  --shadow-card: 0 18px 40px rgba(40, 38, 60, 0.14);
+  --shadow-pill: 0 6px 14px rgba(40, 38, 60, 0.16);
+  --primary-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.34),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.1),
+    0 -10px 24px rgba(255, 255, 255, 0.18),
+    0 14px 26px rgba(30, 28, 46, 0.28);
+  --quiet-shadow:
+    inset 0 0 0 1px rgba(34, 36, 52, 0.16),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8),
+    0 10px 20px rgba(40, 38, 60, 0.14);
+  --motion: 140ms ease-out;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --wordmark-size: 24px;
+    --wordmark-line: 28px;
+    --h1-size: 46px;
+    --h1-line: 54px;
+    --page-gutter: 76px;
+    --card-padding: 24px;
+    --pill-min-height: 32px;
+    --pill-padding-x: 14px;
+  }
+}
