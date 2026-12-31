@@ -80,6 +80,28 @@ sandbox/live copies and no keys or URLs in source.
 - `GET /`: the static buyer page shell (design tokens from
   `docs/design/buyer-experience.md`). No screens or flow yet.
 
+## Staging deployment
+
+`Dockerfile` builds the service and buyer page with Bun 1.5 and runs the built
+service with `bun run start`, listening on `HOST`/`PORT` and serving `/healthz`.
+`deploy/targets/stg/render.yaml` is the Render staging Blueprint: one free
+Docker web service `stunt-double-sg` in Singapore with `/healthz` as its health
+check. The five required config values are `sync: false` and are entered in
+Render, never committed.
+
+Local image build and run:
+
+```
+docker build -t stunt-double:local .
+docker run --rm -p 3000:3000 \
+  -e HUMMINGBIRD_USAGE_API_BASE_URL=https://usage.example.test \
+  -e HUMMINGBIRD_API_TOKEN=placeholder \
+  -e STUNT_DOUBLE_OPERATION=placeholder \
+  -e HUMMINGBIRD_OFFER_PAGE_URL=https://buyer.example.test/buy/placeholder \
+  -e HUMMINGBIRD_SERVICE_SECRET=placeholder \
+  stunt-double:local
+```
+
 ## Not in PR 1
 
 Upload, `hb_use` intake, the Usage API client (hold/settle/release), jobs,

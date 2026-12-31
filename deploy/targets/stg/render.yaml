@@ -1,0 +1,38 @@
+# Stunt Double staging (stg) on Render.
+#
+# One free web service built from this repository's Dockerfile. The service
+# serves the buyer page shell at `/`, the Hummingbird stand-in route at
+# `POST /v1/availability`, and the health check at `/healthz`. `PORT` comes
+# from Render; HOST stays non-loopback.
+#
+# The five required config values are `sync: false`, so their values are
+# entered in the Render dashboard and never committed. HOST and NODE_ENV are
+# non-secret server settings. No registry credential is needed: Render builds
+# the image from this repository.
+
+services:
+  - type: web
+    name: stunt-double-sg
+    runtime: docker
+    plan: free
+    region: singapore
+    branch: main
+    autoDeploy: true
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: HUMMINGBIRD_USAGE_API_BASE_URL
+        sync: false
+      - key: HUMMINGBIRD_API_TOKEN
+        sync: false
+      - key: STUNT_DOUBLE_OPERATION
+        sync: false
+      - key: HUMMINGBIRD_OFFER_PAGE_URL
+        sync: false
+      - key: HUMMINGBIRD_SERVICE_SECRET
+        sync: false

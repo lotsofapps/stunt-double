@@ -24,3 +24,5 @@ jobs:
         run: bun run typecheck
       - name: Test
         run: bun test
+      - name: Build Docker image
+        run: docker build --tag stunt-double:ci .
