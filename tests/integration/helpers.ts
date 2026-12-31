@@ -46,6 +46,7 @@ function newestMtime(path: string): number {
 function depsInstalled(): boolean {
   return [
     "node_modules/typescript/package.json",
+    "node_modules/playwright/package.json",
     "apps/service/node_modules/fastify/package.json",
     "apps/buyer/node_modules/vite/package.json",
   ].every((rel) => existsSync(join(ROOT, rel)));

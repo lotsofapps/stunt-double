@@ -1,5 +1,5 @@
 import { existsSync } from "node:fs";
-import { chromium, type Browser } from "playwright";
+import type { Browser } from "playwright";
 
 // Prefer a locally installed Chrome, then fall back to the Chromium that
 // Playwright installs in CI. Set CHROME_PATH to force a specific browser.
@@ -17,7 +17,10 @@ function chromePaths(): string[] {
   return paths;
 }
 
+// Load Playwright lazily: callers run ensureBuilt() first, which installs the
+// workspace dependencies in a fresh tree before this import runs.
 export async function launchBrowser(): Promise<Browser> {
+  const { chromium } = await import("playwright");
   const failures: string[] = [];
   for (const executablePath of chromePaths()) {
     if (!existsSync(executablePath)) continue;
