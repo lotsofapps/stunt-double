@@ -201,7 +201,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Rule**: `POST /v1/availability` on Stunt Double accepts the platform's `X-Hummingbird-Mode` and `X-Hummingbird-Params` headers and answers `200` with a Hummingbird availability body for that mode and those params, as defined by the Hummingbird Usage API availability contract.
 - **Pass**: The platform probes availability with two distinct `X-Hummingbird-Mode`/`X-Hummingbird-Params` pairs. Each answer is `200` with a valid Hummingbird availability body for that mode and those params.
 - **Reject**: Any answer other than `200`, a timeout, a body Hummingbird rejects, or a body that does not match the supplied mode and params, which shows the offer unavailable.
-- **Verify**: integration | oracle: assertion | double allowed: n/a
+- **Verify**: integration | oracle: assertion | double allowed: no
 - **Points to**: none
 - **From**: Hummingbird `POST /v1/availability` contract
 - **Status**: current
@@ -431,7 +431,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Rule**: No claim checks likeness, image style, art direction, prompt wording, or the quality of the written copy. Changing prompts, style packs, or template design does not change any claim's result, as long as the output shape claims still hold.
 - **Pass**: A prompt change produces different-looking images with the same counts and sizes. Every claim keeps its result.
 - **Reject**: A check fails only because an image or text looks different.
-- **Verify**: review | oracle: review | double allowed: n/a
+- **Verify**: unit | oracle: review | double allowed: n/a
 - **Points to**: none
 - **From**: Keep art direction outside the verification boundary
 - **Status**: current
@@ -440,7 +440,7 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Rule**: Stunt Double runs as one deployment. Which Hummingbird Usage API base URL and server key it uses comes from configuration, with no separate sandbox and live copies of the app.
 - **Pass**: Switching configuration points the same deployment at another Hummingbird Usage API base URL and another Hummingbird server key, with no second deployment.
 - **Reject**: A second deployed copy of the app exists to serve a Hummingbird sandbox or live mode.
-- **Verify**: integration | oracle: assertion | double allowed: n/a
+- **Verify**: integration | oracle: assertion | double allowed: yes
 - **Points to**: docs/design/buyer-experience.md#8-other-behaviour-that-pass-10-pins @ sha256:ebfbb1bc5d78efab128fabe4b1e73ff4e81590f5c2054b71a1a19e9be28e9e4b
 - **From**: Architecture leaning: single small server
 - **Status**: current
