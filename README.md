@@ -1,11 +1,12 @@
 # Stunt Double
 
 Buyer page and Hummingbird stand-in service for the Stunt Double product.
-PR 2 adds the use link, the upload page, and input checks: server-side
-`hb_use` intake and the missing-link screen, photo slots and pickers, local
-server-side validation, the pending-submission token, and the checking
-screen. PR 1 was the service shell. Locked behavior is in `docs/spec.md` and
-`docs/design/buyer-experience.md`.
+PR 3 adds the Usage API hold client, the job state machine and in-memory
+store, the `01b-use-unavailable`, `04-queued`, `05-generating`, and
+`06-repeat-same-job` screens, and the Hummingbird Usage API stand-in with its
+differential check. PR 2 added the use link, upload page, input checks, and
+`02b-checking`. PR 1 was the service shell. Locked behavior is in
+`docs/spec.md` and `docs/design/buyer-experience.md`.
 
 ## Toolchain
 
@@ -46,9 +47,21 @@ python3 scripts/verify-docs.py claim SD-IN-03 integration
 python3 scripts/verify-docs.py claim SD-IN-04 unit
 python3 scripts/verify-docs.py claim SD-IN-04 integration
 python3 scripts/verify-docs.py claim SD-HB-10 integration
+python3 scripts/verify-docs.py claim SD-HB-03 integration
+python3 scripts/verify-docs.py claim SD-HB-04 integration
+python3 scripts/verify-docs.py claim SD-HB-04 UI
+python3 scripts/verify-docs.py claim SD-HB-07 unit
+python3 scripts/verify-docs.py claim SD-HB-07 integration
+python3 scripts/verify-docs.py claim SD-HB-08 integration
+python3 scripts/verify-docs.py claim SD-HB-08 E2E
+python3 scripts/verify-docs.py claim SD-HB-12 integration
 python3 scripts/verify-docs.py claim SD-NG-04 integration
 python3 scripts/verify-docs.py contract SD-NG-04
 ```
+
+The SD-HB-12 claim needs staging values in the environment (see **SD-HB-12
+differential check** below); without them it fails and names the missing
+variables. It is never skipped or pointed at the stand-in.
 
 These run the doc checks, then the matching app tests against the built
 service or the unit modules. They require the pinned Bun version from
@@ -72,6 +85,13 @@ Optional:
 
 - `HOST`: bind host, default `0.0.0.0`.
 - `PORT`: bind port, default `3000`.
+- `STUNT_DOUBLE_HOLD_TIMEOUT_MS`: per-attempt `hold` timeout in milliseconds,
+  default `5000`.
+- `STUNT_DOUBLE_HOLD_RETRY_MS`: first `hold` retry delay in milliseconds,
+  default `250`; it doubles each attempt up to the max.
+- `STUNT_DOUBLE_HOLD_RETRY_MAX_MS`: maximum `hold` retry delay in
+  milliseconds, default `2000`. Each retry adds up to 25% jitter, capped at
+  250 ms.
 
 One deployment changes targets through these values only; there are no
 sandbox/live copies and no keys or URLs in source.
@@ -103,20 +123,33 @@ sandbox/live copies and no keys or URLs in source.
     `01-missing-link` page: top pill "Link not recognised" and a same-tab
     **Back to your purchase** link to `HUMMINGBIRD_OFFER_PAGE_URL`. No
     redirect, and no `hb_use` in HTML or assets.
-  - With a valid session cookie and no `hb_use`, reloads the upload page, or
-    the checking page when the session already has a pending submission.
+  - With a valid session cookie and no `hb_use`, reloads the upload page,
+    the checking page for a pending submission, the
+    `01b-use-unavailable` page after a refused hold, or the current job screen
+    (`04-queued`, `05-generating`, or `06-repeat-same-job`).
+  - Reopening the use link while an active job (`queued`, `generating`, or
+    `ready`) exists shows `06-repeat-same-job` for that same job and makes no
+    new hold. Reopening while a hold outcome is unknown shows `02b-checking`
+    for the same pending submission and makes no new hold.
   - `?pending=<token>` for a valid pending submission returns the checking
     page; an unknown token returns `404`.
+  - `?job_token=<token>` for a valid job returns its progress screen; an
+    unknown job token returns `404`.
 - `POST /v1/submissions`: JSON body (up to 64 MB)
   `{"layout","style","name","storyline","photos":[{"data_base64",...}]}` with
-  the session cookie. No session → `401`. An existing pending submission →
-  `200` with the same token. Failed input checks → `400
+  the session cookie. No session → `401`. An active job → `200
+  {"status":"repeat","job_token","preview"}` for that same job, with no hold.
+  An existing pending submission → `200 {"status":"checking","pending_token","preview"}`,
+  or `200 {"status":"use_unavailable","offer_url"}` after a refused hold, with
+  no new hold. Failed input checks → `400
   {"status":"rejected","banner":{"title","body"}}`. Passed checks → `201
   {"status":"checking","pending_token","preview":{"name","storyline","style","layout"}}`.
-  This route does not call the Usage API.
+  Passing the checks starts one `hold` in the background; it does not wait for
+  the hold before answering the request.
 - `GET /v1/status?pending_token=<token>`: `200 {"state":"checking"}` while the
-  pending submission is valid, else `404 {"error":"not found"}`. Job tokens
-  arrive with the job store in PR 3.
+  pending submission is checking, else `404 {"error":"not found"}`.
+  `GET /v1/status?job_token=<token>` returns `200 {"state":"queued"|"generating"|"ready"|"failed"|"expired"|"deleted"}`
+  for a valid job token, else `404`.
 
 Both `/` and `/v1/*` responses send `Cache-Control: no-store`,
 `Referrer-Policy: no-referrer`, and `X-Content-Type-Options: nosniff`.
@@ -151,14 +184,86 @@ runs the ONNX model with `onnxruntime-node` at score threshold 0.6 and NMS IoU
 0.3. Photos never leave the service. Test images and their sources are listed
 in `tests/fixtures/README.md`.
 
-## Upload page
+## Upload page and progress screens
 
 The buyer page has the `01-missing-link` server page, the upload page
-(`02-upload-*`, with `03-rejected` banners inside it), and the `02b-checking`
-screen. Photo 1 is the cover and is replace-only; photos 2 and 3 support
-replace and remove, and extra slots compact in order. Banners follow
-`docs/design/buyer-experience.md` §4.1 and show one at a time; after a server
-rejection the primary button reads **Check again**.
+(`02-upload-*`, with `03-rejected` banners inside it), `02b-checking`, and the
+`01b-use-unavailable`, `04-queued`, `05-generating`, and
+`06-repeat-same-job` screens. Photo 1 is the cover and is replace-only; photos
+2 and 3 support replace and remove, and extra slots compact in order. Banners
+follow `docs/design/buyer-experience.md` §4.1 and show one at a time; after a
+server rejection the primary button reads **Check again**. While checking,
+the page polls `/v1/status` under the pending token every 500 ms; when the
+hold is refused or allowed it reloads onto `01b-use-unavailable` or the job
+screen. While the hold outcome is unknown, `02b-checking` stays up.
+
+## Hold, jobs, and repeats
+
+- **Usage client** (`apps/service/src/usage.ts`): calls `POST
+  /v1/usage/hold` with `Authorization: Bearer <HUMMINGBIRD_API_TOKEN>` and
+  `{access_secret, operation, units: 1, ttl_seconds: 1800, idempotency_key}`.
+  A `200 allowed` needs a non-empty `hold_id`; a `200 denied` and any `4xx`
+  are definite refusals; a timeout, transport error, `5xx`, other status, or
+  malformed `200` is unknown. Unknown attempts are retried forever on the
+  server with the same key and byte-identical body, with configurable
+  exponential backoff and jitter. Logs never contain the access code, tokens,
+  Authorization headers, or request bodies. `settle` and `release` request
+  shapes are present for PR 4/5.
+- **State machine and store** (`apps/service/src/store.ts`): jobs are
+  `queued`, `generating`, `ready`, `failed`, `expired`, or `deleted`, with
+  only the moves in the spec table. A job records its `holdId`,
+  `holdIdempotencyKey`, `queuedAt`, and `deadlineAt = queuedAt + 20 minutes`.
+  `MemoryStore` is the PR 3 storage adapter and the interface is the swap
+  point for persistent storage later; state is lost on restart.
+- **One job per use code**: while a job is `queued`, `generating`, or `ready`,
+  a repeated submit, refresh, or reopened use link returns that job and makes
+  no new hold.
+- **Hold outcome**: a definite refusal shows `01b-use-unavailable` with a
+  same-tab **Back to your purchase** link and starts no job. A refused hold
+  stays refused for that use session (up to the 24-hour session TTL), so a
+  resubmit makes no new hold either. An unknown hold stays on `02b-checking`
+  under the pending token until the same-key retry gets a definite answer.
+
+## Hummingbird Usage API stand-in
+
+`tests/support/hummingbird-standin.ts` is a local stand-in for the real
+Hummingbird Usage API. It implements `POST /v1/usage/hold`, `/settle`, and
+`/release`, plus `GET /v1/entitlements/:id/balance`, matching the real
+contract: request validation before authentication, Bearer auth, idempotency
+replay and `409 conflict` on a changed body, hold expiry, `allowed` and
+`denied` answers, `403` for an invalid secret or unknown operation, `500`
+misconfigured, per-hold ledger state, and `request_id` on error bodies.
+Integration tests that use it are listed in `scripts/verify-docs.py`
+`APP_CHECKS`; the spec allows them while SD-HB-12 passes.
+
+## SD-HB-12 differential check
+
+`tests/integration/hb12-differential.integration.test.ts` sends the same set
+of `hold`, `settle`, and `release` requests to the real Usage API and to the
+stand-in, then compares the outcomes: hold `allowed`, hold `denied`, invalid
+secret `403`, settle `actual_units: 1` on an open hold, `409` on expired or
+closed holds, release of an open hold returning the unit, and same-key/body
+replays returning the saved answer. Dynamic fields (`hold_id`, `expires_at`,
+relative `remaining`) are normalized; status codes, error codes and messages,
+field shapes, `request_id` presence, and replay equality are compared.
+
+Required staging values, read only from the environment:
+
+- `SD_HB12_USAGE_API_BASE_URL`: real Usage API base URL.
+- `SD_HB12_API_TOKEN`: real Usage API Bearer token for the creator that owns
+  both test entitlements.
+- `SD_HB12_OPERATION`: a configured operation key on both test entitlements.
+- `SD_HB12_ALLOWED_ACCESS_SECRET`: access secret for an entitlement with the
+  operation configured and at least 2 units remaining. One run settles 1 unit
+  and releases or expires the rest. A rerun needs at least 2 units again.
+- `SD_HB12_DENIED_ACCESS_SECRET`: access secret for a second entitlement with
+  the operation configured and 0 units remaining (quota exhausted), so `hold`
+  answers `200 denied` with `remaining: 0`.
+
+The test takes about 3 seconds because it waits for two 1-second holds to
+expire. It never prints credentials and never substitutes the stand-in for
+the real API. When any variable is missing, the claim command fails with a
+clear message naming the missing variables.
 
 ## Staging deployment
 
@@ -184,8 +289,10 @@ docker run --rm -p 3000:3000 \
   stunt-double:local
 ```
 
-## Not in PR 2
+## Not in PR 3
 
-Hold, settle, and release (PR 3; the Usage API is not called at all yet),
-jobs and generation (PR 4), downloads and expiry (PR 5), the job-token status
-flow, storage/deletion, font files, and deployment.
+Generation, templates, output checks, settle on success (PR 4), ready and
+download screens and expiry release (PR 5), accounts, persistent storage or a
+database, font files, and deployment to Render/Neon. `01b-use-unavailable`
+and the progress screens use the pass 10 markup; `settle` and `release` have
+client shapes only and no caller yet.

@@ -910,9 +910,33 @@ body {
   font-weight: 650;
 }
 
+.steps li.done .n {
+  background: var(--accent-text);
+  color: #ffffff;
+}
+
 .steps li.now .n {
   background: var(--ink);
   color: #ffffff;
+}
+
+.note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.46);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.note b {
+  display: block;
+}
+
+.state-screen .go {
+  margin-top: 20px;
 }
 
 .steps small {

@@ -1,7 +1,7 @@
 // SD-IN-04 integration: optional name (40) and storyline (300) limits, and
 // text kept as text through storage and the checking page.
 import { randomUUID } from "node:crypto";
-import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { afterAll, beforeAll, beforeEach, describe, expect, test } from "bun:test";
 import { ensureBuilt, startService, type RunningService } from "./helpers.js";
 import {
   extractBootstrap,
@@ -31,6 +31,10 @@ afterAll(async () => {
   if (spy) await spy.stop();
 }, 10_000);
 
+beforeEach(() => {
+  spy.reset();
+});
+
 async function freshSession(): Promise<string> {
   const opened = await openUseLink(service.url, `text-code-${randomUUID()}`);
   expect(opened.response.status).toBe(200);
@@ -53,7 +57,8 @@ describe("SD-IN-04 optional name and storyline", () => {
     const empty = await submit(await freshSession(), "", "");
     expect(empty.response.status).toBe(201);
     expect(empty.body.preview).toEqual({ ...FIELDS, name: "", storyline: "" });
-    expect(spy.calls).toHaveLength(0);
+    await spy.waitForCalls(2);
+    expect(spy.calls).toHaveLength(2);
   });
 
   test("accepts 40 name characters and 300 storyline characters", async () => {
@@ -62,7 +67,8 @@ describe("SD-IN-04 optional name and storyline", () => {
     const result = await submit(await freshSession(), name, storyline);
     expect(result.response.status).toBe(201);
     expect(result.body.preview).toEqual({ ...FIELDS, name, storyline });
-    expect(spy.calls).toHaveLength(0);
+    await spy.waitForCalls(1);
+    expect(spy.calls).toHaveLength(1);
   });
 
   test("counts characters as code points for the limits", async () => {
@@ -94,7 +100,8 @@ describe("SD-IN-04 optional name and storyline", () => {
         body: "Keep the storyline to 300 characters or fewer.",
       },
     });
-    expect(spy.calls).toHaveLength(0);
+    await spy.waitForCalls(1);
+    expect(spy.calls).toHaveLength(1);
   });
 
   test("rejects a 41-character name and a 301-character storyline", async () => {
@@ -137,6 +144,7 @@ describe("SD-IN-04 optional name and storyline", () => {
     const bootstrap = extractBootstrap(html);
     expect(bootstrap.screen).toBe("checking");
     expect(bootstrap.preview).toEqual({ ...FIELDS, name, storyline });
-    expect(spy.calls).toHaveLength(0);
+    await spy.waitForCalls(1);
+    expect(spy.calls).toHaveLength(1);
   });
 });

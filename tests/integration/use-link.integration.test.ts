@@ -1,5 +1,5 @@
 // SD-HB-01 integration: the use code is read on the server and never exposed.
-import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { afterAll, beforeAll, beforeEach, describe, expect, test } from "bun:test";
 import {
   ensureBuilt,
   startService,
@@ -35,6 +35,10 @@ afterAll(async () => {
   if (service) await service.stop();
   if (spy) await spy.stop();
 }, 10_000);
+
+beforeEach(() => {
+  spy.reset();
+});
 
 function expectMissingLink(response: Response, html: string, extraForbidden: string[] = []): void {
   expect(response.status).toBe(400);
@@ -184,7 +188,8 @@ describe("SD-HB-01 status without hb_use", () => {
     expect(typeof pendingToken).toBe("string");
     expect(pendingToken.length).toBeGreaterThanOrEqual(32);
     expect(pendingToken).toMatch(/^[A-Za-z0-9_-]+$/);
-    expect(spy.calls).toHaveLength(0);
+    await spy.waitForCalls(1);
+    expect(spy.calls).toHaveLength(1);
 
     const status = await fetch(`${service.url}/v1/status?pending_token=${pendingToken}`);
     expect(status.status).toBe(200);
@@ -222,7 +227,7 @@ describe("SD-HB-01 status without hb_use", () => {
     expect(cookieOnly.status).toBe(200);
     expect(extractBootstrap(await cookieOnly.text()).screen).toBe("checking");
 
-    expect(spy.calls).toHaveLength(0);
+    expect(spy.calls).toHaveLength(1);
     expect(service.logs()).not.toContain(code);
     expect(service.logs()).not.toContain(pendingToken);
   });

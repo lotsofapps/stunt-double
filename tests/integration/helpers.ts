@@ -163,6 +163,9 @@ export interface ServiceEnv {
   HUMMINGBIRD_SERVICE_SECRET?: string | undefined;
   HOST?: string | undefined;
   PORT?: string | undefined;
+  STUNT_DOUBLE_HOLD_TIMEOUT_MS?: string | undefined;
+  STUNT_DOUBLE_HOLD_RETRY_MS?: string | undefined;
+  STUNT_DOUBLE_HOLD_RETRY_MAX_MS?: string | undefined;
 }
 
 export const BASE_SERVICE_ENV: Record<string, string> = {
@@ -173,6 +176,9 @@ export const BASE_SERVICE_ENV: Record<string, string> = {
   HUMMINGBIRD_SERVICE_SECRET: "service-secret-default",
   HOST: "127.0.0.1",
   PORT: "0",
+  STUNT_DOUBLE_HOLD_TIMEOUT_MS: "600000",
+  STUNT_DOUBLE_HOLD_RETRY_MS: "60000",
+  STUNT_DOUBLE_HOLD_RETRY_MAX_MS: "60000",
 };
 
 export function serviceEnv(overrides: ServiceEnv = {}): Record<string, string> {
@@ -311,6 +317,9 @@ export type BuiltConfig = {
   serviceSecret: string;
   host: string;
   port: number;
+  holdTimeoutMs: number;
+  holdRetryBaseMs: number;
+  holdRetryMaxMs: number;
 };
 
 export async function loadBuiltConfig(env: ServiceEnv): Promise<BuiltConfig> {

@@ -331,9 +331,10 @@ describe("banners and rejection", () => {
     expect(await target.locator(".checking-cover .starline").innerText()).toContain("Starring <b>Bold</b>");
     expect(await target.locator(".checking-cover .starline b").count()).toBe(0);
     expect(await target.evaluate(() => (window as unknown as { __pwned?: number }).__pwned)).toBeUndefined();
-    expect(spy.calls).toHaveLength(0);
+    await spy.waitForCalls(1);
+    expect(spy.calls).toHaveLength(1);
 
-    // A reload stays on checking, with no use code and no Usage API call.
+    // A reload stays on checking, with no use code and no extra Usage API call.
     const token = new URL(target.url()).searchParams.get("pending");
     const reloaded = await target.reload({ waitUntil: "networkidle" });
     expect(reloaded?.status()).toBe(200);
@@ -350,6 +351,6 @@ describe("banners and rejection", () => {
         () => (window as unknown as { __SD_STATE__?: { preview?: { storyline?: string } } }).__SD_STATE__?.preview?.storyline,
       ),
     ).toBe(story);
-    expect(spy.calls).toHaveLength(0);
+    expect(spy.calls).toHaveLength(1);
   });
 });

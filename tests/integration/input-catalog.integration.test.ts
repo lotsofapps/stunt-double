@@ -1,7 +1,7 @@
 // SD-IN-03 integration: the page offers only the v1 layout and style catalog,
 // and the service accepts only catalog members before any hold.
 import { randomUUID } from "node:crypto";
-import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { afterAll, beforeAll, beforeEach, describe, expect, test } from "bun:test";
 import { ensureBuilt, startService, type RunningService } from "./helpers.js";
 import {
   extractBootstrap,
@@ -31,6 +31,10 @@ afterAll(async () => {
   if (service) await service.stop();
   if (spy) await spy.stop();
 }, 10_000);
+
+beforeEach(() => {
+  spy.reset();
+});
 
 async function freshSession(): Promise<string> {
   const opened = await openUseLink(service.url, `catalog-code-${randomUUID()}`);
@@ -69,7 +73,8 @@ describe("SD-IN-03 layout and style catalog", () => {
         expect(result.body.preview).toEqual({ name: "", storyline: "", style, layout });
       }
     }
-    expect(spy.calls).toHaveLength(0);
+    await spy.waitForCalls(6);
+    expect(spy.calls).toHaveLength(6);
   });
 
   test("rejects a missing layout or style", async () => {
@@ -122,6 +127,7 @@ describe("SD-IN-03 layout and style catalog", () => {
       layout: LAYOUTS[1],
       style: STYLES[2],
     });
-    expect(spy.calls).toHaveLength(0);
+    await spy.waitForCalls(1);
+    expect(spy.calls).toHaveLength(1);
   });
 });

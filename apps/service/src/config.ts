@@ -8,6 +8,9 @@ export interface ServiceConfig {
   readonly serviceSecret: string;
   readonly host: string;
   readonly port: number;
+  readonly holdTimeoutMs: number;
+  readonly holdRetryBaseMs: number;
+  readonly holdRetryMaxMs: number;
 }
 
 export class ConfigError extends Error {
@@ -54,6 +57,17 @@ function port(env: Env): number {
   return parsed;
 }
 
+function positiveMs(env: Env, name: string, fallback: number): number {
+  const raw = read(env, name);
+  if (raw === "") return fallback;
+  if (!/^\d+$/.test(raw)) throw new ConfigError(`${name} must be a positive integer number of milliseconds`);
+  const parsed = Number(raw);
+  if (!Number.isSafeInteger(parsed) || parsed <= 0) {
+    throw new ConfigError(`${name} must be a positive integer number of milliseconds`);
+  }
+  return parsed;
+}
+
 export function loadConfig(env: Env = process.env): ServiceConfig {
   const missing = REQUIRED_ENV.filter((name) => read(env, name) === "");
   if (missing.length > 0) {
@@ -67,5 +81,8 @@ export function loadConfig(env: Env = process.env): ServiceConfig {
     serviceSecret: read(env, "HUMMINGBIRD_SERVICE_SECRET"),
     host: read(env, "HOST") || "0.0.0.0",
     port: port(env),
+    holdTimeoutMs: positiveMs(env, "STUNT_DOUBLE_HOLD_TIMEOUT_MS", 5000),
+    holdRetryBaseMs: positiveMs(env, "STUNT_DOUBLE_HOLD_RETRY_MS", 250),
+    holdRetryMaxMs: positiveMs(env, "STUNT_DOUBLE_HOLD_RETRY_MAX_MS", 2000),
   });
 }

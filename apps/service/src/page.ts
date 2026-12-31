@@ -1,6 +1,6 @@
 import type { CatalogView } from "./catalog.js";
 import { MAX_NAME_LENGTH, MAX_PHOTO_BYTES, MAX_PHOTOS, MAX_STORYLINE_LENGTH, MIN_PHOTOS } from "./catalog.js";
-import type { PendingSubmission } from "./intake.js";
+import type { Job, PendingSubmission } from "./store.js";
 
 export interface UploadPageState {
   screen: "upload";
@@ -10,6 +10,7 @@ export interface UploadPageState {
     storyline: number;
     photos: { min: number; max: number; maxBytes: number };
   };
+  offerUrl: string;
 }
 
 export interface CheckingPageState {
@@ -17,11 +18,28 @@ export interface CheckingPageState {
   pendingToken: string;
   preview: PendingSubmission["preview"];
   catalog: CatalogView;
+  offerUrl: string;
 }
 
-export type PageState = UploadPageState | CheckingPageState;
+export interface JobPageState {
+  screen: "queued" | "generating" | "repeat";
+  jobToken: string;
+  preview: Job["preview"];
+  catalog: CatalogView;
+}
 
-export function uploadPageState(catalog: CatalogView): UploadPageState {
+export interface UseUnavailablePageState {
+  screen: "use_unavailable";
+  offerUrl: string;
+}
+
+export type PageState =
+  | UploadPageState
+  | CheckingPageState
+  | JobPageState
+  | UseUnavailablePageState;
+
+export function uploadPageState(catalog: CatalogView, offerUrl: string): UploadPageState {
   return {
     screen: "upload",
     catalog,
@@ -30,19 +48,39 @@ export function uploadPageState(catalog: CatalogView): UploadPageState {
       storyline: MAX_STORYLINE_LENGTH,
       photos: { min: MIN_PHOTOS, max: MAX_PHOTOS, maxBytes: MAX_PHOTO_BYTES },
     },
+    offerUrl,
   };
 }
 
 export function checkingPageState(
   catalog: CatalogView,
   pending: PendingSubmission,
+  offerUrl: string,
 ): CheckingPageState {
   return {
     screen: "checking",
     pendingToken: pending.token,
     preview: pending.preview,
     catalog,
+    offerUrl,
   };
+}
+
+export function jobPageState(
+  catalog: CatalogView,
+  job: Job,
+  screen: JobPageState["screen"],
+): JobPageState {
+  return {
+    screen,
+    jobToken: job.token,
+    preview: job.preview,
+    catalog,
+  };
+}
+
+export function useUnavailablePageState(offerUrl: string): UseUnavailablePageState {
+  return { screen: "use_unavailable", offerUrl };
 }
 
 export function escapeHtml(text: string): string {

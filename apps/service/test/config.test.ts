@@ -31,6 +31,9 @@ describe("loadConfig", () => {
       serviceSecret: "service-secret-456",
       host: "0.0.0.0",
       port: 3000,
+      holdTimeoutMs: 5000,
+      holdRetryBaseMs: 250,
+      holdRetryMaxMs: 2000,
     });
     expect(Object.isFrozen(config)).toBe(true);
   });
@@ -101,6 +104,29 @@ describe("loadConfig", () => {
     for (const value of ["-1", "65536", "abc", "1.5", "3000abc", "99999999999999999999"]) {
       expect(() => loadConfig(validEnv({ PORT: value }))).toThrow(
         "PORT must be an integer between 0 and 65535",
+      );
+    }
+  });
+
+  test("accepts explicit hold timing and rejects invalid values", () => {
+    const config = loadConfig(
+      validEnv({
+        STUNT_DOUBLE_HOLD_TIMEOUT_MS: "1200",
+        STUNT_DOUBLE_HOLD_RETRY_MS: "100",
+        STUNT_DOUBLE_HOLD_RETRY_MAX_MS: "900",
+      }),
+    );
+    expect(config.holdTimeoutMs).toBe(1200);
+    expect(config.holdRetryBaseMs).toBe(100);
+    expect(config.holdRetryMaxMs).toBe(900);
+    for (const [name, value] of [
+      ["STUNT_DOUBLE_HOLD_TIMEOUT_MS", "0"],
+      ["STUNT_DOUBLE_HOLD_RETRY_MS", "-5"],
+      ["STUNT_DOUBLE_HOLD_RETRY_MAX_MS", "1.5"],
+      ["STUNT_DOUBLE_HOLD_TIMEOUT_MS", "abc"],
+    ] as const) {
+      expect(() => loadConfig(validEnv({ [name]: value }))).toThrow(
+        `${name} must be a positive integer number of milliseconds`,
       );
     }
   });

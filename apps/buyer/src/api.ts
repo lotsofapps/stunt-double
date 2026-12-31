@@ -2,6 +2,8 @@ import type { BannerCopy, Preview } from "./types";
 
 export type SubmitOutcome =
   | { kind: "checking"; pendingToken: string; preview: Preview }
+  | { kind: "repeat"; jobToken: string; preview: Preview }
+  | { kind: "use_unavailable"; offerUrl: string }
   | { kind: "rejected"; banner: BannerCopy }
   | { kind: "error"; banner: BannerCopy };
 
@@ -77,6 +79,26 @@ export async function submitIssue(input: {
         pendingToken: record["pending_token"],
         preview: record["preview"] as Preview,
       };
+    }
+    if (
+      response.status === 200 &&
+      record["status"] === "repeat" &&
+      typeof record["job_token"] === "string" &&
+      typeof record["preview"] === "object" &&
+      record["preview"] !== null
+    ) {
+      return {
+        kind: "repeat",
+        jobToken: record["job_token"],
+        preview: record["preview"] as Preview,
+      };
+    }
+    if (
+      response.status === 200 &&
+      record["status"] === "use_unavailable" &&
+      typeof record["offer_url"] === "string"
+    ) {
+      return { kind: "use_unavailable", offerUrl: record["offer_url"] };
     }
     if (response.status === 400 && record["status"] === "rejected") {
       const banner = record["banner"];
