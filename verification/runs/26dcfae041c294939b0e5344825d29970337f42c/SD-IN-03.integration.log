@@ -1,0 +1,2 @@
+ok: app check passed: bun test tests/integration/input-catalog.integration.test.ts
+ok: claim SD-IN-03 integration

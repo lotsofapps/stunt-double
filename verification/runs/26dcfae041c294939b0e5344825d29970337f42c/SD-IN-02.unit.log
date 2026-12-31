@@ -1,0 +1,2 @@
+ok: app check passed: bun test apps/service/test/photo-validation.test.ts
+ok: claim SD-IN-02 unit

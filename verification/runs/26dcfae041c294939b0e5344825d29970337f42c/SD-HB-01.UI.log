@@ -1,0 +1,17 @@
+FAIL: app check failed (exit 1): bun test tests/ui/use-link.ui.test.ts
+bun test v1.5.0 (9749a871a)
+
+::group::tests/ui/use-link.ui.test.ts:
+
+# Unhandled error between tests
+-------------------------------
+error: Cannot find package 'playwright' from '/home/runner/work/_temp/spec-gate-verify-hK6V3F/merged/tests/ui/browser.ts'
+-------------------------------
+
+
+::endgroup::
+
+ 0 pass
+ 1 fail
+ 1 error
+Ran 1 test across 1 file. [17.00ms]
