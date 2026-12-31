@@ -18,6 +18,7 @@ const BUILD_SOURCES = [
   "apps/service/package.json",
   "apps/service/tsconfig.json",
   "apps/service/src",
+  "apps/service/models",
   "apps/buyer/package.json",
   "apps/buyer/tsconfig.json",
   "apps/buyer/vite.config.ts",
@@ -45,6 +46,7 @@ function newestMtime(path: string): number {
 function depsInstalled(): boolean {
   return [
     "node_modules/typescript/package.json",
+    "node_modules/playwright/package.json",
     "apps/service/node_modules/fastify/package.json",
     "apps/buyer/node_modules/vite/package.json",
   ].every((rel) => existsSync(join(ROOT, rel)));

@@ -1,11 +1,7 @@
 import { timingSafeEqual } from "node:crypto";
+import { LAYOUTS, STYLES } from "./catalog.js";
 
-export const LAYOUTS = ["High-Fashion Gloss", "Indie Film Zine"] as const;
-export const STYLES = [
-  "K-Pop Star for a Day",
-  "90s Hong Kong Cinema",
-  "Paris Fashion Week",
-] as const;
+export { LAYOUTS, STYLES } from "./catalog.js";
 
 export type AvailabilityBody =
   | { available: true }

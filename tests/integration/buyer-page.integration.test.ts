@@ -1,6 +1,7 @@
 // Buyer page shell served by the same built service as the API.
 import { afterAll, beforeAll, describe, expect, test } from "bun:test";
 import { ensureBuilt, startService, type RunningService } from "./helpers.js";
+import { openUseLink } from "./intake-helpers.js";
 
 let service: RunningService;
 
@@ -14,11 +15,12 @@ afterAll(async () => {
 }, 10_000);
 
 describe("buyer page shell", () => {
-  test("GET / returns the built page and its assets", async () => {
-    const page = await fetch(`${service.url}/`);
+  test("GET / with a valid use link returns the built page and its assets", async () => {
+    const opened = await openUseLink(service.url, "buyer-page-code-01");
+    const page = opened.response;
     expect(page.status).toBe(200);
     expect(page.headers.get("content-type") ?? "").toContain("text/html");
-    const html = await page.text();
+    const html = opened.html;
     expect(html).toContain('<div id="root"></div>');
     expect(html).toContain("<title>Stunt Double</title>");
 

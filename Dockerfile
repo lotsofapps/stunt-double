@@ -31,6 +31,7 @@ COPY --from=build --chown=bun /app/node_modules ./node_modules
 COPY --from=build --chown=bun /app/apps/service/package.json ./apps/service/package.json
 COPY --from=build --chown=bun /app/apps/service/node_modules ./apps/service/node_modules
 COPY --from=build --chown=bun /app/apps/service/dist ./apps/service/dist
+COPY --from=build --chown=bun /app/apps/service/models ./apps/service/models
 COPY --from=build --chown=bun /app/apps/buyer/package.json ./apps/buyer/package.json
 COPY --from=build --chown=bun /app/apps/buyer/dist ./apps/buyer/dist
 
