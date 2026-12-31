@@ -1,0 +1,2 @@
+ok: app check passed: bun test tests/integration/input-photos.integration.test.ts
+ok: claim SD-IN-02 integration
