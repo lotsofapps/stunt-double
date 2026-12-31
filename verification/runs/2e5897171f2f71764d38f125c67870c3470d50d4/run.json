@@ -1,0 +1,2403 @@
+{
+  "schema": "verification-run/v1",
+  "label": "provisional",
+  "tool": {
+    "name": "spec-gate",
+    "version": "0.1.0"
+  },
+  "timestamp": "2026-12-31T05:11:34.517Z",
+  "base_ref": "origin/main",
+  "head_ref": "4a077de5f39b607a7a61242dd47dfc733656b5c0",
+  "base_tip": "737a17d5da702b1a93992c3d261e47532f7407ec",
+  "head_tip": "4a077de5f39b607a7a61242dd47dfc733656b5c0",
+  "merged_commit": "2e5897171f2f71764d38f125c67870c3470d50d4",
+  "flake_lock_sha256": null,
+  "result": "not_clean",
+  "clean": false,
+  "stale": [],
+  "errors": [
+    {
+      "code": "manifest_missing",
+      "message": "verifier.toml not found at the base ref root",
+      "file": "verifier.toml"
+    }
+  ],
+  "unparsed": [],
+  "active_specs": [
+    "docs/spec.md"
+  ],
+  "manifest": {
+    "path": "verifier.toml",
+    "present": false,
+    "entries": 0,
+    "valid_entries": 0,
+    "invalid_entries": 0
+  },
+  "claims": [
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-HB-01",
+      "title": "The use code is read on the server and never exposed",
+      "status": "current",
+      "line": 114,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-HB-01",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        },
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-HB-01",
+          "scope": "UI",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-HB-02",
+      "title": "Opening the page does not spend or hold a use",
+      "status": "current",
+      "line": 123,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-HB-02",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-HB-03",
+      "title": "One unit is held only after inputs pass",
+      "status": "current",
+      "line": 132,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-HB-03",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-HB-04",
+      "title": "A refused or failed hold starts no job",
+      "status": "current",
+      "line": 141,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-HB-04",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        },
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-HB-04",
+          "scope": "UI",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-HB-05",
+      "title": "A ready issue settles exactly one unit",
+      "status": "current",
+      "line": 150,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-HB-05",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-HB-06",
+      "title": "A job that fails before ready returns the use",
+      "status": "current",
+      "line": 159,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-HB-06",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-HB-07",
+      "title": "The hold lives longer than the job",
+      "status": "current",
+      "line": 173,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-HB-07",
+          "scope": "unit",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        },
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-HB-07",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-HB-08",
+      "title": "Repeats map to the same job",
+      "status": "current",
+      "line": 182,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-HB-08",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        },
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-HB-08",
+          "scope": "E2E",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-HB-09",
+      "title": "After a failure the same use can try again",
+      "status": "current",
+      "line": 191,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-HB-09",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-HB-10",
+      "title": "Availability answers Hummingbird",
+      "status": "current",
+      "line": 200,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-HB-10",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "no",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-HB-11",
+      "title": "Only a definite settle non-success fails a job waiting on settle",
+      "status": "current",
+      "line": 209,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-HB-11",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-HB-12",
+      "title": "The Hummingbird stand-in matches the real Usage API",
+      "status": "current",
+      "line": 223,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-HB-12",
+          "scope": "integration",
+          "oracle": "differential",
+          "double_allowed": "no",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-HB-13",
+      "title": "Resubmitting after expiry starts no new job",
+      "status": "current",
+      "line": 232,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-HB-13",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-IN-01",
+      "title": "One to three selfies",
+      "status": "current",
+      "line": 241,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-IN-01",
+          "scope": "unit",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        },
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-IN-01",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-IN-02",
+      "title": "A bad photo is rejected before a use is held",
+      "status": "current",
+      "line": 250,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-IN-02",
+          "scope": "unit",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        },
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-IN-02",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-IN-03",
+      "title": "Style and layout must be in the v1 catalog",
+      "status": "current",
+      "line": 259,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-IN-03",
+          "scope": "unit",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        },
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-IN-03",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-IN-04",
+      "title": "Optional text is length-limited and rendered as text",
+      "status": "current",
+      "line": 268,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-IN-04",
+          "scope": "unit",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        },
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-IN-04",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-JOB-01",
+      "title": "States move only along allowed paths",
+      "status": "current",
+      "line": 277,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-JOB-01",
+          "scope": "unit",
+          "oracle": "property",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        },
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-JOB-01",
+          "scope": "integration",
+          "oracle": "property",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-JOB-02",
+      "title": "Status can be read again after refresh or disconnect",
+      "status": "current",
+      "line": 286,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-JOB-02",
+          "scope": "E2E",
+          "oracle": "assertion",
+          "double_allowed": "n/a",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        },
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-JOB-02",
+          "scope": "UI",
+          "oracle": "assertion",
+          "double_allowed": "n/a",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-JOB-03",
+      "title": "A job past its deadline fails",
+      "status": "current",
+      "line": 295,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-JOB-03",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-JOB-04",
+      "title": "A failed job shows an error and a retry",
+      "status": "current",
+      "line": 304,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-JOB-04",
+          "scope": "UI",
+          "oracle": "assertion",
+          "double_allowed": "n/a",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-OUT-01",
+      "title": "A ready job has one valid PDF",
+      "status": "current",
+      "line": 313,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-OUT-01",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-OUT-02",
+      "title": "A ready job has the layout's 4:5 JPEGs",
+      "status": "current",
+      "line": 322,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-OUT-02",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-OUT-03",
+      "title": "No unrendered template markers or empty text slots",
+      "status": "current",
+      "line": 331,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-OUT-03",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-OUT-04",
+      "title": "The buyer's name appears when given",
+      "status": "current",
+      "line": 340,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-OUT-04",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-OUT-05",
+      "title": "PDF and JPEGs download separately",
+      "status": "current",
+      "line": 349,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-OUT-05",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-OUT-06",
+      "title": "Output checks run before ready",
+      "status": "current",
+      "line": 358,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-OUT-06",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-PRIV-01",
+      "title": "A download does not delete files",
+      "status": "current",
+      "line": 367,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-PRIV-01",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        },
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-PRIV-01",
+          "scope": "E2E",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-PRIV-02",
+      "title": "Every ready job expires 1 hour after ready",
+      "status": "current",
+      "line": 376,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-PRIV-02",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        },
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-PRIV-02",
+          "scope": "UI",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-PRIV-03",
+      "title": "Failed jobs leave no files",
+      "status": "current",
+      "line": 385,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-PRIV-03",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-PRIV-04",
+      "title": "An expired or deleted job is gone",
+      "status": "current",
+      "line": 394,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-PRIV-04",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-PRIV-05",
+      "title": "Job and submission links cannot be guessed",
+      "status": "current",
+      "line": 403,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-PRIV-05",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-NG-01",
+      "title": "No accounts",
+      "status": "current",
+      "line": 412,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-NG-01",
+          "scope": "E2E",
+          "oracle": "assertion",
+          "double_allowed": "n/a",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        },
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-NG-01",
+          "scope": "UI",
+          "oracle": "assertion",
+          "double_allowed": "n/a",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-NG-02",
+      "title": "No kept results",
+      "status": "current",
+      "line": 421,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-NG-02",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-NG-03",
+      "title": "Visual quality is outside verification",
+      "status": "current",
+      "line": 430,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-NG-03",
+          "scope": "unit",
+          "oracle": "review",
+          "double_allowed": "n/a",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    },
+    {
+      "spec": "docs/spec.md",
+      "claim_id": "SD-NG-04",
+      "title": "One deployment, keys by configuration",
+      "status": "current",
+      "line": 439,
+      "verdict": "not_run",
+      "reasons": [
+        "manifest_missing"
+      ],
+      "pointer_verdict": "ok",
+      "pointer_reasons": [],
+      "stale": false,
+      "checks": [
+        {
+          "spec": "docs/spec.md",
+          "claim_id": "SD-NG-04",
+          "scope": "integration",
+          "oracle": "assertion",
+          "double_allowed": "yes",
+          "gate": null,
+          "tier": null,
+          "bound": false,
+          "verdict": "not_run",
+          "reason": "manifest_missing",
+          "detail": null,
+          "not_impacted_reason": null,
+          "environment": null,
+          "pinned_environment": {
+            "flake_lock_sha256": null,
+            "browser": null,
+            "fonts": null,
+            "platform": null
+          },
+          "command": null,
+          "cwd": null,
+          "exit_code": null,
+          "duration_ms": null,
+          "log": null,
+          "contract_command": null,
+          "contract_exit_code": null,
+          "contract_duration_ms": null,
+          "contract_log": null,
+          "visual_design": null,
+          "rendering_environment": null,
+          "manifest_line": null
+        }
+      ]
+    }
+  ],
+  "rollups": {
+    "claims": {
+      "SD-HB-01": "not_run",
+      "SD-HB-02": "not_run",
+      "SD-HB-03": "not_run",
+      "SD-HB-04": "not_run",
+      "SD-HB-05": "not_run",
+      "SD-HB-06": "not_run",
+      "SD-HB-07": "not_run",
+      "SD-HB-08": "not_run",
+      "SD-HB-09": "not_run",
+      "SD-HB-10": "not_run",
+      "SD-HB-11": "not_run",
+      "SD-HB-12": "not_run",
+      "SD-HB-13": "not_run",
+      "SD-IN-01": "not_run",
+      "SD-IN-02": "not_run",
+      "SD-IN-03": "not_run",
+      "SD-IN-04": "not_run",
+      "SD-JOB-01": "not_run",
+      "SD-JOB-02": "not_run",
+      "SD-JOB-03": "not_run",
+      "SD-JOB-04": "not_run",
+      "SD-OUT-01": "not_run",
+      "SD-OUT-02": "not_run",
+      "SD-OUT-03": "not_run",
+      "SD-OUT-04": "not_run",
+      "SD-OUT-05": "not_run",
+      "SD-OUT-06": "not_run",
+      "SD-PRIV-01": "not_run",
+      "SD-PRIV-02": "not_run",
+      "SD-PRIV-03": "not_run",
+      "SD-PRIV-04": "not_run",
+      "SD-PRIV-05": "not_run",
+      "SD-NG-01": "not_run",
+      "SD-NG-02": "not_run",
+      "SD-NG-03": "not_run",
+      "SD-NG-04": "not_run"
+    },
+    "scopes": {
+      "SD-HB-01": {
+        "integration": "not_run",
+        "UI": "not_run"
+      },
+      "SD-HB-02": {
+        "integration": "not_run"
+      },
+      "SD-HB-03": {
+        "integration": "not_run"
+      },
+      "SD-HB-04": {
+        "integration": "not_run",
+        "UI": "not_run"
+      },
+      "SD-HB-05": {
+        "integration": "not_run"
+      },
+      "SD-HB-06": {
+        "integration": "not_run"
+      },
+      "SD-HB-07": {
+        "unit": "not_run",
+        "integration": "not_run"
+      },
+      "SD-HB-08": {
+        "integration": "not_run",
+        "E2E": "not_run"
+      },
+      "SD-HB-09": {
+        "integration": "not_run"
+      },
+      "SD-HB-10": {
+        "integration": "not_run"
+      },
+      "SD-HB-11": {
+        "integration": "not_run"
+      },
+      "SD-HB-12": {
+        "integration": "not_run"
+      },
+      "SD-HB-13": {
+        "integration": "not_run"
+      },
+      "SD-IN-01": {
+        "unit": "not_run",
+        "integration": "not_run"
+      },
+      "SD-IN-02": {
+        "unit": "not_run",
+        "integration": "not_run"
+      },
+      "SD-IN-03": {
+        "unit": "not_run",
+        "integration": "not_run"
+      },
+      "SD-IN-04": {
+        "unit": "not_run",
+        "integration": "not_run"
+      },
+      "SD-JOB-01": {
+        "unit": "not_run",
+        "integration": "not_run"
+      },
+      "SD-JOB-02": {
+        "E2E": "not_run",
+        "UI": "not_run"
+      },
+      "SD-JOB-03": {
+        "integration": "not_run"
+      },
+      "SD-JOB-04": {
+        "UI": "not_run"
+      },
+      "SD-OUT-01": {
+        "integration": "not_run"
+      },
+      "SD-OUT-02": {
+        "integration": "not_run"
+      },
+      "SD-OUT-03": {
+        "integration": "not_run"
+      },
+      "SD-OUT-04": {
+        "integration": "not_run"
+      },
+      "SD-OUT-05": {
+        "integration": "not_run"
+      },
+      "SD-OUT-06": {
+        "integration": "not_run"
+      },
+      "SD-PRIV-01": {
+        "integration": "not_run",
+        "E2E": "not_run"
+      },
+      "SD-PRIV-02": {
+        "integration": "not_run",
+        "UI": "not_run"
+      },
+      "SD-PRIV-03": {
+        "integration": "not_run"
+      },
+      "SD-PRIV-04": {
+        "integration": "not_run"
+      },
+      "SD-PRIV-05": {
+        "integration": "not_run"
+      },
+      "SD-NG-01": {
+        "E2E": "not_run",
+        "UI": "not_run"
+      },
+      "SD-NG-02": {
+        "integration": "not_run"
+      },
+      "SD-NG-03": {
+        "unit": "not_run"
+      },
+      "SD-NG-04": {
+        "integration": "not_run"
+      }
+    },
+    "clean": false
+  },
+  "summary": {
+    "claims": 36,
+    "checks": 49,
+    "pass": 0,
+    "fail": 0,
+    "not_run": 49,
+    "not_impacted": 0
+  }
+}
