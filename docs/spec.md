@@ -1,3 +1,9 @@
+<!-- specs:locked:efccca7 2026-12-31 type=spec -->
+
+## Link contract
+- **upstream** (this doc relies on): none
+- **referrers** (must cite this when they change): docs/design/buyer-experience.md
+
 # Stunt Double v1 spec
 
 **Status:** v1 decisions locked by Ian on Dec 19, 2026. Ready for verification. Design locked in `docs/design/buyer-experience.md` (pass 10, 2026-12-29). The formal spec lock (fresh-context challenge) ran on Dec 30, 2026. Run 1 returned BLOCKED with 4 blocking and 15 non-blocking findings; Ian approved the answers to F1 to F4, F15, and F18 on Dec 30, 2026 and all 19 run 1 findings are resolved. Run 2 returned LOCKED, with no blocking findings and 23 non-blocking findings; Ian chose to fix those findings first and all 23 run 2 findings are resolved. Run 3 returned BLOCKED with 1 blocking finding and 12 non-blocking findings; all 13 run 3 findings were fixed on Dec 30, 2026. Run 4 returned LOCKED, with no blocking findings and 16 non-blocking findings; Ian chose to fix those findings first and all 16 run 4 findings are resolved. Run 5 returned BLOCKED with 3 blocking findings and 16 non-blocking findings; all 19 run 5 findings were fixed on Dec 31, 2026. Run 6 returned BLOCKED with no blocking findings and 16 non-blocking findings; all 16 run 6 findings were fixed on Dec 31, 2026. Run 7 returned LOCKED with no blocking findings and no non-blocking findings; the formal spec lock is closed. Nothing here is built.
@@ -33,7 +39,22 @@ Locked metering for one magazine per use (OD-2): check the photos first, then ho
 
 ---
 
-## Scope
+## Problem & who breaks
+
+- Buyer: pays on Hummingbird, opens a use link with no account, uploads 1–3 selfies, picks one of 2 layouts and 3 style packs, optionally adds a name and storyline, and downloads one PDF and 8 JPEGs for 1 hour.
+- Creator: turns one paid Hummingbird use into one finished magazine, keeps `hb_use` secret, answers the platform availability probe, and returns the unit when a job fails before `ready`.
+- Hummingbird's Usage API has no check-only or consume call; one hold is per buyer session, holds expire, and retries need the same idempotency key and body. Without these rules, a reload or retry can start a second hold or job, a bad upload can spend a use, a failed job can keep the use, files can survive expiry, or `hb_use` can leak.
+
+## Non-negotiable outcome
+
+- A bad upload makes no Usage API call; a valid upload holds 1 unit and starts one job (SD-IN-01 to SD-IN-04, SD-HB-02 to SD-HB-04, SD-HB-08).
+- A job settles 1 unit only after its outputs pass; it is `ready` only after settle succeeds; a job that fails before `ready` returns the unit; a `ready` job keeps the unit spent (SD-HB-05, SD-HB-06, SD-HB-11).
+- A `ready` job has one 8-page PDF named `stunt-double-issue.pdf` and 8 JPEGs named `stunt-double-page-1.jpg` to `stunt-double-page-8.jpg` at 1080 × 1350 pixels, downloadable separately until expiry (SD-OUT-01 to SD-OUT-06, SD-PRIV-01).
+- One hour after `ready`, the job expires; its files are deleted within 5 minutes; a failed job's files are deleted within 5 minutes; expired or deleted job files answer `410 Gone` (SD-JOB-03, SD-PRIV-02 to SD-PRIV-04).
+- `hb_use` never appears in page HTML, logs, analytics, redirects, or later URLs; job and pending-submission tokens are unguessable (SD-HB-01, SD-PRIV-05).
+- Stunt Double answers Hummingbird availability, runs as one deployment configured for the Usage API base URL and server key, has no accounts or kept results, and excludes visual quality from verification (SD-HB-10, SD-NG-01 to SD-NG-04).
+
+## Scope in / out + primary flow
 
 ### In scope for v1
 - Hummingbird handoff, use validation, and metering.
@@ -425,6 +446,72 @@ Hummingbird stand-in: an integration claim whose Verify line says `double allowe
 - **Status**: current
 
 ---
+
+## KPIs & failure signal
+
+Good in production, measured by the claim checks:
+- A valid submission reaches `ready` with a settle success, one 8-page PDF, 8 JPEGs at 1080 × 1350 pixels, and downloads that work until expiry (SD-HB-05, SD-OUT-01, SD-OUT-02, SD-OUT-05, SD-PRIV-01).
+- Every `ready` job is `expired` 1 hour after `ready` and `deleted` within 5 minutes, with no file left (SD-PRIV-02).
+- A failed job is `failed`, its unit is back, and its files are `deleted` within 5 minutes (SD-HB-06, SD-PRIV-03, SD-JOB-04).
+- One use code has at most one active job; a repeat while active starts no new hold and no new job (SD-HB-08).
+
+Failure signals:
+- Any Usage API call before inputs pass or on page load; a hold not of 1 unit; a second hold or job for one active use (SD-HB-02 to SD-HB-04, SD-HB-08).
+- A job `ready` without settle success; a failed job whose unit is not back; a settle or release retry with a new idempotency key or body (SD-HB-05, SD-HB-06, SD-HB-11).
+- A job still `queued`, or `generating` without passed outputs, at the 20-minute deadline; a file still present more than 5 minutes after expiry or failure; a download at or after expiry returning a file (SD-JOB-03, SD-PRIV-02 to SD-PRIV-04).
+- `hb_use` in HTML, logs, analytics, redirects or a later URL; a token that reads another job's files or another submission's status (SD-HB-01, SD-PRIV-05).
+- Any availability answer other than `200` with a matching body; an account or email prompt; a kept file, photo, buyer text or rendered page (SD-HB-10, SD-NG-01, SD-NG-02).
+
+## Non-functional requirements
+
+Kept NFRs, each in a claim block:
+- Hold TTL is 1800 s (30 minutes); the job deadline is 20 minutes from queue (SD-HB-07, SD-JOB-03).
+- `hb_use` longer than 256 characters is refused (SD-HB-01).
+- Uploads are 1–3 selfies; each is JPEG, PNG or WebP up to 10 MB (10,485,760 bytes) (SD-IN-01).
+- The name is up to 40 characters; the storyline is up to 300 characters (SD-IN-04).
+- Output is exactly 8 PDF pages and exactly 8 JPEGs at 1080 × 1350 pixels (SD-OUT-01, SD-OUT-02).
+- Expiry is 1 hour after `ready`; cleanup runs at least every 5 minutes and deletes every file within 5 minutes after expiry or failure (SD-PRIV-02, SD-PRIV-03).
+
+## Assumptions & dependencies
+
+- Hummingbird Usage API v1.57 has three calls (`hold`, `settle`, `release`), checks the idempotency key before the hold state, returns the saved answer for a same-key retry, returns a hold's units once at its TTL, and uses `X-Hummingbird-Mode` and `X-Hummingbird-Params` for availability. Invalid if Hummingbird changes this contract; SD-HB-12 checks any stand-in against the real API.
+- One Hummingbird offer leads to Stunt Double, and the buyer picks style and layout on the Stunt Double page. Invalid if Hummingbird sends a style only through offer headers on the buyer's visit (SD-IN-03, OD-1).
+- A client can reload or reconnect and read job status without `hb_use`, and a use link can be reopened. Invalid if the client loses status without the code or reopening the link starts a separate hold (SD-JOB-02, SD-HB-08).
+- Stunt Double runs as one deployment whose Usage API base URL and server key come from configuration. Invalid if a sandbox/live split needs two deployed copies (SD-NG-04).
+- The design doc `docs/design/buyer-experience.md` at `923f5d9` carries the screens, controls, states and copy; each claim's `Points to` hash detects a changed section. Invalid if the design changes (Points to).
+
+## Data requirements
+
+- Inputs: a use link with `hb_use` (missing, empty or over 256 characters refused); 1–3 selfies (JPEG, PNG or WebP, each up to 10,485,760 bytes); one layout (High-Fashion Gloss or Indie Film Zine); one style pack (K-Pop Star for a Day, 90s Hong Kong Cinema, or Paris Fashion Week); optional name (up to 40 characters) and storyline (up to 300 characters); availability probe headers `X-Hummingbird-Mode` and `X-Hummingbird-Params` (SD-HB-01, SD-IN-01, SD-IN-03, SD-IN-04, SD-HB-10).
+- Stored while a job lives: uploads and partial outputs in `generating`; uploads, one PDF and 8 JPEGs in `ready`. A temporary check copy of uploads in `checking` is deleted when `checking` ends (SD-JOB-01, Job states).
+- Outputs: one PDF named `stunt-double-issue.pdf` with exactly 8 pages; 8 JPEGs named `stunt-double-page-1.jpg` through `stunt-double-page-8.jpg` at 1080 × 1350 pixels, page 1 the cover; rendered text contains none of `{{`, `}}`, `{% `, or `undefined`; every required text slot is filled; the cover contains `Starring <name>` when a name is given (SD-OUT-01 to SD-OUT-04, SD-OUT-06).
+- After `expired` or `failed`: every stored file is deleted within 5 minutes; an expired or deleted job's files answer `410 Gone`. The only record kept after deletion is one per settled use code with the job's final state and the settled fact, with no file, photo, buyer text or rendered page (SD-PRIV-02 to SD-PRIV-04, SD-NG-02, SD-HB-13).
+- Crash survival: this spec sets no retention beyond the job state and the settled marker; while a settle or release outcome is unknown, the job keeps its state and retries with the same idempotency key and body (SD-HB-06, SD-HB-11).
+
+## Rollback & recovery
+
+- Hold: a definite non-`allowed` answer starts no job; a timeout, transport error or `5xx` keeps the submission on `02b-checking` and retries `hold` with the same idempotency key and body until a definite answer (SD-HB-04).
+- Before `ready`: a job that enters `failed` releases its hold; every release retry uses the job's one key and the same body, continues after cleanup, and ends on a saved success, a `409` after expiry, or a definite `4xx` other than `409`; the unit is back in every case (SD-HB-06).
+- Settle: while the outcome is unknown, the job stays `generating`, keeps its files, and retries settle with the same key and body; it does not release the hold. A definite non-success moves it to `failed`; a definite success, including a saved success, moves it to `ready` (SD-HB-11).
+- Failed job: the page shows `08-failed` with **Try again**; cleanup moves `failed` → `deleted` within 5 minutes; after a definite release answer, the same use code may start a new job with a new hold key. Cleanup never changes the screen (SD-JOB-04, SD-PRIV-03, SD-HB-09, SD-JOB-01).
+- After `ready`: no rollback of the unit; the unit stays spent, expiry deletes the files, and resubmitting the same use code starts no new job and makes no hold (`10-expired-resubmit`) (SD-HB-05, SD-HB-13, SD-PRIV-02).
+- Availability: any answer other than `200`, a timeout, or a mismatched body makes the offer unavailable (SD-HB-10).
+- "Reverted" means the unit returns by `release` before `ready` or by hold TTL; a settled `ready` job is not reverted. This spec sets no deployment rollback procedure.
+
+## Security & compliance
+
+- Secret `hb_use`: read on the server only; never in page HTML, logs, analytics, redirects or any later URL; removed from the address after load; a missing, empty or longer-than-256-character code is refused before any Usage API call (SD-HB-01).
+- Hummingbird server key: sent as `Authorization: Bearer` on Usage API calls; both base URL and server key come from configuration with no separate sandbox and live copies (Background, SD-NG-04).
+- Access: job status and download links use unguessable job tokens; pending-submission tokens are unguessable and valid only while `checking`; another job's or submission's token returns no file or status (SD-PRIV-05).
+- Expiry: a request for an expired or deleted job's file answers `410 Gone` and returns no file (SD-PRIV-04).
+- Buyer content: the accepted name and storyline are placed as text, never HTML or template code; rendered text contains none of the template markers (SD-IN-04, SD-OUT-03).
+- Retention and privacy: no accounts, sign-in or email; no gallery, history or hosted result page; the settled marker holds no file, photo, buyer text or rendered page and has no route (SD-NG-01, SD-NG-02).
+- Provenance: the cover shows `Starring <name>` when a name is given (SD-OUT-04).
+- Compliance: no specific regulatory requirement is stated in this spec.
+
+## Recheck and resolution records
+
+N/A: first lock, no pointer changes.
 
 ## Design notes retained from claim references
 
