@@ -24,6 +24,9 @@ jobs:
         with:
           fetch-depth: 0 # pointer history walk needs full history
       - uses: cachix/install-nix-action@v27
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: .bun-version
       - name: Fetch base branch
         env:
           BASE_REF: ${{ github.base_ref }}

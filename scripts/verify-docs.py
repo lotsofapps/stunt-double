@@ -1,20 +1,28 @@
 #!/usr/bin/env python3
-"""Deterministic checks for the Stunt Double docs.
+"""Deterministic checks for the Stunt Double docs and gated app checks.
 
-This repo is docs-only. Each check verifies the locked spec and design docs
-themselves: lock markers, claim block shape, unique claim ids, Points to
-section hashes against the current section text, screen names and file paths
-named in the docs, relative links, and the Hummingbird stand-in contract.
+Each check first verifies the locked spec and design docs themselves: lock
+markers, claim block shape, unique claim ids, Points to section hashes against
+the current section text, screen names and file paths named in the docs,
+relative links, and the Hummingbird stand-in contract.
+
+For the gated integration checks that have a real app behind them, the doc
+checks must pass and then the matching integration test runs against the built
+service (`bun test`, pinned to .bun-version). That step may install packages
+and build the apps inside the worktree when they are missing or stale.
 
 Usage:
   verify-docs.py claim <CLAIM_ID> <SCOPE>
   verify-docs.py contract <CLAIM_ID>
 
-Exit 0 on pass, 1 on failure. No network, no writes.
+Exit 0 on pass, 1 on failure. Doc checks use no network and write nothing.
 """
 
 import hashlib
+import os
 import re
+import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -468,7 +476,84 @@ def check_contract(claim_id, errors):
             errors.check(term in hb12["rule"], f"SD-HB-12: Rule does not name {term}")
 
 
+APP_CHECKS = {
+    ("claim", "SD-HB-10", "integration"): ["tests/integration/availability.integration.test.ts"],
+    ("claim", "SD-NG-04", "integration"): ["tests/integration/config.integration.test.ts"],
+    ("contract", "SD-NG-04"): ["tests/integration/config.integration.test.ts"],
+}
+
+
+def fail(errors):
+    for e in errors.items:
+        print(f"FAIL: {e}", file=sys.stderr)
+    return 1
+
+
+def find_bun(errors):
+    override = os.environ.get("BUN", "").strip()
+    bun = override or shutil.which("bun")
+    if not bun:
+        errors.add("bun not found on PATH; install the pinned Bun from .bun-version")
+        return None
+    if not os.path.isfile(bun) or not os.access(bun, os.X_OK):
+        errors.add(f"bun is not executable: {bun}")
+        return None
+    version_file = ROOT / ".bun-version"
+    if not version_file.is_file():
+        errors.add(".bun-version is missing")
+        return None
+    pinned = version_file.read_text(encoding="utf-8").strip()
+    try:
+        result = subprocess.run(
+            [bun, "--version"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True, timeout=30,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        errors.add(f"could not run bun --version: {exc}")
+        return None
+    found = result.stdout.strip()
+    if result.returncode != 0 or found != pinned:
+        errors.add(f"Bun {pinned} is required (.bun-version); found {found or 'unknown'} at {bun}")
+        return None
+    return bun
+
+
+def run_app_check(key, errors):
+    test_files = APP_CHECKS[key]
+    for rel in test_files:
+        if not (ROOT / rel).is_file():
+            errors.add(f"app check file missing: {rel}")
+            return
+    bun = find_bun(errors)
+    if bun is None:
+        return
+    env = dict(os.environ)
+    env["PATH"] = str(Path(bun).parent) + os.pathsep + env.get("PATH", "")
+    display = "bun test " + " ".join(test_files)
+    try:
+        result = subprocess.run(
+            [bun, "test"] + test_files,
+            cwd=str(ROOT), env=env,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+            text=True, timeout=300,
+        )
+    except subprocess.TimeoutExpired:
+        errors.add(f"app check timed out after 300s: {display}")
+        return
+    except OSError as exc:
+        errors.add(f"app check could not start: {exc}")
+        return
+    if result.returncode != 0:
+        output = result.stdout.strip()
+        if len(output) > 8000:
+            output = output[-8000:]
+        errors.add(f"app check failed (exit {result.returncode}): {display}\n{output}")
+        return
+    print(f"ok: app check passed: {display}")
+
+
 def main(argv):
+    key = None
     if len(argv) == 4 and argv[1] == "claim":
         claim_id, scope = argv[2], argv[3]
         if scope not in ("unit", "integration", "E2E", "UI"):
@@ -476,16 +561,20 @@ def main(argv):
             return 2
         errors = Errors()
         check_claim(claim_id, scope, errors)
+        key = ("claim", claim_id, scope)
     elif len(argv) == 3 and argv[1] == "contract":
         errors = Errors()
         check_contract(argv[2], errors)
+        key = ("contract", argv[2])
     else:
         print(__doc__.strip(), file=sys.stderr)
         return 2
     if errors.items:
-        for e in errors.items:
-            print(f"FAIL: {e}", file=sys.stderr)
-        return 1
+        return fail(errors)
+    if key in APP_CHECKS:
+        run_app_check(key, errors)
+        if errors.items:
+            return fail(errors)
     print(f"ok: {' '.join(argv[1:])}")
     return 0
 
