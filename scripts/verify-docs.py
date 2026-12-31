@@ -380,7 +380,13 @@ def check_paths_and_links(doc_path, text, errors):
             continue
         if span.endswith((".png", ".html", ".css", ".py")):
             base = span.rsplit("/", 1)[-1]
-            hits = [p for p in ROOT.rglob(base) if ".git" not in p.parts]
+            # Prune generated/install trees: they hold no doc asset, and a
+            # concurrent app check may be installing or building in them.
+            hits = []
+            for dirpath, dirnames, filenames in os.walk(ROOT):
+                dirnames[:] = [d for d in dirnames if d not in (".git", "node_modules", "dist")]
+                if base in filenames:
+                    hits.append(Path(dirpath) / base)
             errors.check(bool(hits), f"{doc_path.relative_to(ROOT)}: file does not exist: {span}")
 
 
