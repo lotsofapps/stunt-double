@@ -1,3 +1,4 @@
+<!-- design:locked:923f5d9 2026-12-31 type=visual-design -->
 # Stunt Double · buyer experience · pass 10 (locked)
 
 **Locked:** On 2026-12-29, Ian said "Apply it to the Stunt Double repo" for this pass 10 design. Pass 10
