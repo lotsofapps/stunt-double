@@ -1,0 +1,2 @@
+ok: app check passed: bun test tests/integration/use-link.integration.test.ts
+ok: claim SD-HB-01 integration
