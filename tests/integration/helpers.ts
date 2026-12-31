@@ -18,6 +18,7 @@ const BUILD_SOURCES = [
   "apps/service/package.json",
   "apps/service/tsconfig.json",
   "apps/service/src",
+  "apps/service/models",
   "apps/buyer/package.json",
   "apps/buyer/tsconfig.json",
   "apps/buyer/vite.config.ts",

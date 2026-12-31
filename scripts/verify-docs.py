@@ -483,7 +483,18 @@ def check_contract(claim_id, errors):
 
 
 APP_CHECKS = {
+    ("claim", "SD-HB-01", "integration"): ["tests/integration/use-link.integration.test.ts"],
+    ("claim", "SD-HB-01", "UI"): ["tests/ui/use-link.ui.test.ts"],
+    ("claim", "SD-HB-02", "integration"): ["tests/integration/page-reload.integration.test.ts"],
     ("claim", "SD-HB-10", "integration"): ["tests/integration/availability.integration.test.ts"],
+    ("claim", "SD-IN-01", "unit"): ["apps/service/test/photo-validation.test.ts"],
+    ("claim", "SD-IN-01", "integration"): ["tests/integration/input-photos.integration.test.ts"],
+    ("claim", "SD-IN-02", "unit"): ["apps/service/test/photo-validation.test.ts"],
+    ("claim", "SD-IN-02", "integration"): ["tests/integration/input-photos.integration.test.ts"],
+    ("claim", "SD-IN-03", "unit"): ["apps/service/test/catalog-validation.test.ts"],
+    ("claim", "SD-IN-03", "integration"): ["tests/integration/input-catalog.integration.test.ts"],
+    ("claim", "SD-IN-04", "unit"): ["apps/service/test/text-validation.test.ts"],
+    ("claim", "SD-IN-04", "integration"): ["tests/integration/input-text.integration.test.ts"],
     ("claim", "SD-NG-04", "integration"): ["tests/integration/config.integration.test.ts"],
     ("contract", "SD-NG-04"): ["tests/integration/config.integration.test.ts"],
 }
