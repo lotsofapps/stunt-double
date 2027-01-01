@@ -1,0 +1,2 @@
+ok: app check passed: bun test tests/integration/repeats.integration.test.ts tests/integration/hold-outcomes.integration.test.ts
+ok: claim SD-HB-08 integration

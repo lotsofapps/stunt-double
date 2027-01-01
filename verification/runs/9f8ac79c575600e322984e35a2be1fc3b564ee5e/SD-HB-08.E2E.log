@@ -1,0 +1,2 @@
+ok: app check passed: bun test tests/ui/repeats.ui.test.ts
+ok: claim SD-HB-08 E2E

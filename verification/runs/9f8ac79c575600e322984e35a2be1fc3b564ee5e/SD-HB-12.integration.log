@@ -1,0 +1,22 @@
+FAIL: app check failed (exit 1): bun test tests/integration/hb12-differential.integration.test.ts
+bun test v1.5.0 (9749a871a)
+
+::group::tests/integration/hb12-differential.integration.test.ts:
+ 98 |       throw new Error(
+ 99 |         `SD-HB-12 differential check is blocked. Missing environment variable(s): ${missing.join(", ")}. ` +
+100 |           "Set the real Usage API base URL, API token, operation, allowed access secret " +
+101 |           "(at least 2 units remaining) and denied access secret (0 units remaining), then rerun. " +
+102 |           "The stand-in is never substituted for the real API.",
+103 |       );
+            ^
+error: SD-HB-12 differential check is blocked. Missing environment variable(s): SD_HB12_USAGE_API_BASE_URL, SD_HB12_API_TOKEN, SD_HB12_OPERATION, SD_HB12_ALLOWED_ACCESS_SECRET, SD_HB12_DENIED_ACCESS_SECRET. Set the real Usage API base URL, API token, operation, allowed access secret (at least 2 units remaining) and denied access secret (0 units remaining), then rerun. The stand-in is never substituted for the real API.
+      at <anonymous> (/home/runner/work/_temp/spec-gate-verify-faWnK0/merged/tests/integration/hb12-differential.integration.test.ts:103:7)
+
+::error file=../../_temp/spec-gate-verify-faWnK0/merged/tests/integration/hb12-differential.integration.test.ts,line=103,col=7,title=error: SD-HB-12 differential check is blocked. Missing environment variable(s)%3A SD_HB12_USAGE_API_BASE_URL%2C SD_HB12_API_TOKEN%2C SD_HB12_OPERATION%2C SD_HB12_ALLOWED_ACCESS_SECRET%2C SD_HB12_DENIED_ACCESS_SECRET. Set the real Usage API base URL%2C API token%2C operation%2C allowed access secret (at least 2 units remaining) and denied access secret (0 units remaining)%2C then rerun. The stand-in is never substituted for the real API.::%0A      at <anonymous> (/home/runner/work/_temp/spec-gate-verify-faWnK0/merged/tests/integration/hb12-differential.integration.test.ts:103:7)
+(fail) SD-HB-12 Hummingbird stand-in differential > fails clearly until staging values are supplied [0.24ms]
+
+::endgroup::
+
+ 0 pass
+ 1 fail
+Ran 1 test across 1 file. [11.00ms]
