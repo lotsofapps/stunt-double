@@ -138,9 +138,17 @@ export interface UploadScreenProps {
   catalog: Catalog;
   limits: Limits;
   onChecking: (preview: Preview, pendingToken: string) => void;
+  onRepeat: (preview: Preview, jobToken: string) => void;
+  onUnavailable: (offerUrl: string) => void;
 }
 
-export function UploadScreen({ catalog, limits, onChecking }: UploadScreenProps) {
+export function UploadScreen({
+  catalog,
+  limits,
+  onChecking,
+  onRepeat,
+  onUnavailable,
+}: UploadScreenProps) {
   const [cover, setCover] = useState<SlotPhoto | null>(null);
   const [extras, setExtras] = useState<SlotPhoto[]>([]);
   const [styleName, setStyleName] = useState(catalog.styles[0] ?? "K-Pop Star for a Day");
@@ -219,6 +227,14 @@ export function UploadScreen({ catalog, limits, onChecking }: UploadScreenProps)
     setBusy(false);
     if (result.kind === "checking") {
       onChecking(result.preview, result.pendingToken);
+      return;
+    }
+    if (result.kind === "repeat") {
+      onRepeat(result.preview, result.jobToken);
+      return;
+    }
+    if (result.kind === "use_unavailable") {
+      onUnavailable(result.offerUrl);
       return;
     }
     if (result.kind === "rejected") {

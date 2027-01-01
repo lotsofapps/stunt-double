@@ -5,7 +5,7 @@ import { ensureBuilt, startService, type RunningService } from "../integration/h
 import { startUsageSpy, type UsageSpy } from "../integration/intake-helpers.js";
 import { launchBrowser } from "./browser.js";
 
-const OFFER_URL = "https://buyer.example.test/buy/AbCdEf123456";
+const PURCHASE_URL = "https://buyer.onhummingbird.com/purchases";
 
 let browser: Browser;
 let spy: UsageSpy;
@@ -16,7 +16,6 @@ beforeAll(async () => {
   await ensureBuilt();
   spy = startUsageSpy();
   service = await startService({
-    HUMMINGBIRD_OFFER_PAGE_URL: OFFER_URL,
     HUMMINGBIRD_USAGE_API_BASE_URL: spy.url,
   });
   browser = await launchBrowser();
@@ -36,7 +35,7 @@ async function expectMissingLink(urlPath: string, forbidden: string[]): Promise<
   expect(await page.locator(".topbar .now").innerText()).toBe("Link not recognised");
   expect(await page.locator("h1").innerText()).toBe("This link is missing its use code.");
   const link = page.getByRole("link", { name: "Back to your purchase" });
-  expect(await link.getAttribute("href")).toBe(OFFER_URL);
+  expect(await link.getAttribute("href")).toBe(PURCHASE_URL);
   expect(await link.getAttribute("target")).toBeNull();
   const content = await page.content();
   expect(content).not.toContain("hb_use");
@@ -60,20 +59,20 @@ describe("SD-HB-01 missing-link screen in the browser", () => {
     expect(spy.calls).toHaveLength(0);
   });
 
-  test("Back to your purchase goes to the configured offer page in the same tab", async () => {
+  test("Back to your purchase goes to the fixed purchase page in the same tab", async () => {
     await expectMissingLink("/", []);
-    await page.route(OFFER_URL, (route) =>
+    await page.route(PURCHASE_URL, (route) =>
       route.fulfill({ status: 200, contentType: "text/html", body: "<h1>Offer</h1>" }),
     );
     const pagesBefore = page.context().pages().length;
     await Promise.all([
-      page.waitForURL(OFFER_URL),
+      page.waitForURL(PURCHASE_URL),
       page.getByRole("link", { name: "Back to your purchase" }).click(),
     ]);
-    expect(page.url()).toBe(OFFER_URL);
+    expect(page.url()).toBe(PURCHASE_URL);
     expect(page.context().pages().length).toBe(pagesBefore);
     expect(await page.locator("h1").innerText()).toBe("Offer");
-    await page.unroute(OFFER_URL);
+    await page.unroute(PURCHASE_URL);
   });
 });
 

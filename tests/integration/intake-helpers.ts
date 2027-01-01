@@ -10,11 +10,13 @@ export interface UsageCall {
 export interface UsageSpy {
   url: string;
   calls: UsageCall[];
+  reset: () => void;
+  waitForCalls: (expected: number, timeoutMs?: number) => Promise<UsageCall[]>;
   stop: () => Promise<void>;
 }
 
-// A local stand-in for the Hummingbird Usage API that records every call. In
-// this PR no hold, settle, or release call is expected, so any call is a bug.
+// A Usage API stand-in that records every call and never answers. An accepted
+// submission sends one hold; it stays on 02b-checking for the whole test.
 export function startUsageSpy(): UsageSpy {
   const calls: UsageCall[] = [];
   const server = Bun.serve({
@@ -22,12 +24,22 @@ export function startUsageSpy(): UsageSpy {
     port: 0,
     async fetch(request) {
       calls.push({ method: request.method, url: request.url, body: await request.text() });
-      return Response.json({ decision: "refused" }, { status: 200 });
+      return new Promise<Response>(() => {});
     },
   });
   return {
     url: `http://127.0.0.1:${server.port}`,
     calls,
+    reset: () => {
+      calls.length = 0;
+    },
+    waitForCalls: async (expected: number, timeoutMs = 5000) => {
+      const deadline = Date.now() + timeoutMs;
+      while (calls.length < expected && Date.now() < deadline) {
+        await new Promise((resolve) => setTimeout(resolve, 10));
+      }
+      return calls;
+    },
     stop: async () => {
       await server.stop(true);
     },
@@ -126,6 +138,8 @@ export interface PageBootstrap {
     photos: { min: number; max: number; maxBytes: number };
   };
   pendingToken?: string;
+  jobToken?: string;
+  offerUrl?: string;
   preview?: { name: string; storyline: string; style: string; layout: string };
 }
 

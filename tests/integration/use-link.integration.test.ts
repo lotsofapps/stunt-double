@@ -1,11 +1,6 @@
 // SD-HB-01 integration: the use code is read on the server and never exposed.
-import { afterAll, beforeAll, describe, expect, test } from "bun:test";
-import {
-  ensureBuilt,
-  startService,
-  type RunningService,
-  type ServiceEnv,
-} from "./helpers.js";
+import { afterAll, beforeAll, beforeEach, describe, expect, test } from "bun:test";
+import { ensureBuilt, startService, type RunningService } from "./helpers.js";
 import {
   submissionBody,
   fixtureBytes,
@@ -16,25 +11,25 @@ import {
   type UsageSpy,
 } from "./intake-helpers.js";
 
-const OFFER_URL = "https://buyer.example.test/buy/example?plan=one&ref=use";
+const PURCHASE_URL = "https://buyer.onhummingbird.com/purchases";
 
 let spy: UsageSpy;
 let service: RunningService;
 
-const SERVICE_ENV: ServiceEnv = {
-  HUMMINGBIRD_OFFER_PAGE_URL: OFFER_URL,
-};
-
 beforeAll(async () => {
   await ensureBuilt();
   spy = startUsageSpy();
-  service = await startService({ ...SERVICE_ENV, HUMMINGBIRD_USAGE_API_BASE_URL: spy.url });
+  service = await startService({ HUMMINGBIRD_USAGE_API_BASE_URL: spy.url });
 }, 240_000);
 
 afterAll(async () => {
   if (service) await service.stop();
   if (spy) await spy.stop();
 }, 10_000);
+
+beforeEach(() => {
+  spy.reset();
+});
 
 function expectMissingLink(response: Response, html: string, extraForbidden: string[] = []): void {
   expect(response.status).toBe(400);
@@ -45,7 +40,7 @@ function expectMissingLink(response: Response, html: string, extraForbidden: str
   expect(html).toContain("Link not recognised");
   expect(html).toContain("This link is <em>missing</em> its use code.");
   expect(html).toContain(
-    '<a class="go" href="https://buyer.example.test/buy/example?plan=one&amp;ref=use">Back to your purchase</a>',
+    `<a class="go" href="${PURCHASE_URL}">Back to your purchase</a>`,
   );
   expect(html).not.toContain("target=");
   expect(html).not.toContain("_blank");
@@ -184,7 +179,8 @@ describe("SD-HB-01 status without hb_use", () => {
     expect(typeof pendingToken).toBe("string");
     expect(pendingToken.length).toBeGreaterThanOrEqual(32);
     expect(pendingToken).toMatch(/^[A-Za-z0-9_-]+$/);
-    expect(spy.calls).toHaveLength(0);
+    await spy.waitForCalls(1);
+    expect(spy.calls).toHaveLength(1);
 
     const status = await fetch(`${service.url}/v1/status?pending_token=${pendingToken}`);
     expect(status.status).toBe(200);
@@ -222,7 +218,7 @@ describe("SD-HB-01 status without hb_use", () => {
     expect(cookieOnly.status).toBe(200);
     expect(extractBootstrap(await cookieOnly.text()).screen).toBe("checking");
 
-    expect(spy.calls).toHaveLength(0);
+    expect(spy.calls).toHaveLength(1);
     expect(service.logs()).not.toContain(code);
     expect(service.logs()).not.toContain(pendingToken);
   });

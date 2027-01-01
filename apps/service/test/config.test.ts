@@ -6,7 +6,6 @@ function validEnv(overrides: Env = {}): Env {
     HUMMINGBIRD_USAGE_API_BASE_URL: "https://usage.example.test",
     HUMMINGBIRD_API_TOKEN: "usage-key-123",
     STUNT_DOUBLE_OPERATION: "sd_use",
-    HUMMINGBIRD_OFFER_PAGE_URL: "https://buyer.example.test/buy/abc",
     HUMMINGBIRD_SERVICE_SECRET: "service-secret-456",
     ...overrides,
   };
@@ -16,7 +15,6 @@ const REQUIRED = [
   "HUMMINGBIRD_USAGE_API_BASE_URL",
   "HUMMINGBIRD_API_TOKEN",
   "STUNT_DOUBLE_OPERATION",
-  "HUMMINGBIRD_OFFER_PAGE_URL",
   "HUMMINGBIRD_SERVICE_SECRET",
 ];
 
@@ -27,10 +25,12 @@ describe("loadConfig", () => {
       usageApiBaseUrl: "https://usage.example.test",
       usageApiKey: "usage-key-123",
       operation: "sd_use",
-      offerPageUrl: "https://buyer.example.test/buy/abc",
       serviceSecret: "service-secret-456",
       host: "0.0.0.0",
       port: 3000,
+      holdTimeoutMs: 5000,
+      holdRetryBaseMs: 250,
+      holdRetryMaxMs: 2000,
     });
     expect(Object.isFrozen(config)).toBe(true);
   });
@@ -41,7 +41,6 @@ describe("loadConfig", () => {
         HUMMINGBIRD_USAGE_API_BASE_URL: "  https://usage.example.test  ",
         HUMMINGBIRD_API_TOKEN: "  usage-key-123  ",
         STUNT_DOUBLE_OPERATION: "  sd_use  ",
-        HUMMINGBIRD_OFFER_PAGE_URL: "  http://localhost:4000/buy/x  ",
         HUMMINGBIRD_SERVICE_SECRET: "  service-secret-456  ",
         HOST: " 127.0.0.1 ",
         PORT: " 8080 ",
@@ -50,7 +49,6 @@ describe("loadConfig", () => {
     expect(config.usageApiBaseUrl).toBe("https://usage.example.test");
     expect(config.usageApiKey).toBe("usage-key-123");
     expect(config.operation).toBe("sd_use");
-    expect(config.offerPageUrl).toBe("http://localhost:4000/buy/x");
     expect(config.serviceSecret).toBe("service-secret-456");
     expect(config.host).toBe("127.0.0.1");
     expect(config.port).toBe(8080);
@@ -87,20 +85,35 @@ describe("loadConfig", () => {
     }
   });
 
-  test("rejects invalid offer page URLs", () => {
-    for (const value of ["nope", "javascript:alert(1)", "ftp://buyer.example.test/buy/x"]) {
-      expect(() => loadConfig(validEnv({ HUMMINGBIRD_OFFER_PAGE_URL: value }))).toThrow(
-        "HUMMINGBIRD_OFFER_PAGE_URL must be a valid http(s) URL",
-      );
-    }
-  });
-
   test("accepts port 0 and rejects malformed or out-of-range ports", () => {
     expect(loadConfig(validEnv({ PORT: "0" })).port).toBe(0);
     expect(loadConfig(validEnv({ PORT: "65535" })).port).toBe(65535);
     for (const value of ["-1", "65536", "abc", "1.5", "3000abc", "99999999999999999999"]) {
       expect(() => loadConfig(validEnv({ PORT: value }))).toThrow(
         "PORT must be an integer between 0 and 65535",
+      );
+    }
+  });
+
+  test("accepts explicit hold timing and rejects invalid values", () => {
+    const config = loadConfig(
+      validEnv({
+        STUNT_DOUBLE_HOLD_TIMEOUT_MS: "1200",
+        STUNT_DOUBLE_HOLD_RETRY_MS: "100",
+        STUNT_DOUBLE_HOLD_RETRY_MAX_MS: "900",
+      }),
+    );
+    expect(config.holdTimeoutMs).toBe(1200);
+    expect(config.holdRetryBaseMs).toBe(100);
+    expect(config.holdRetryMaxMs).toBe(900);
+    for (const [name, value] of [
+      ["STUNT_DOUBLE_HOLD_TIMEOUT_MS", "0"],
+      ["STUNT_DOUBLE_HOLD_RETRY_MS", "-5"],
+      ["STUNT_DOUBLE_HOLD_RETRY_MAX_MS", "1.5"],
+      ["STUNT_DOUBLE_HOLD_TIMEOUT_MS", "abc"],
+    ] as const) {
+      expect(() => loadConfig(validEnv({ [name]: value }))).toThrow(
+        `${name} must be a positive integer number of milliseconds`,
       );
     }
   });

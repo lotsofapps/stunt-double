@@ -22,8 +22,16 @@ export interface BannerCopy {
 }
 
 export type Bootstrap =
-  | { screen: "upload"; catalog: Catalog; limits: Limits }
-  | { screen: "checking"; pendingToken: string; preview: Preview; catalog: Catalog };
+  | { screen: "upload"; catalog: Catalog; limits: Limits; offerUrl: string }
+  | {
+      screen: "checking";
+      pendingToken: string;
+      preview: Preview;
+      catalog: Catalog;
+      offerUrl: string;
+    }
+  | { screen: "queued" | "generating" | "repeat"; jobToken: string; preview: Preview; catalog: Catalog }
+  | { screen: "use_unavailable"; offerUrl: string };
 
 declare global {
   interface Window {

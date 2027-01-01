@@ -123,15 +123,14 @@ describe("text escaping for server-rendered pages and bootstrap data", () => {
     });
   });
 
-  test("missing-link page escapes the configured offer URL and opens in the same tab", () => {
+  test("missing-link page links to the fixed purchase URL in the same tab", () => {
     const html = renderMissingLinkPage(
       '<html><head><link rel="stylesheet" href="/assets/a.css"></head></html>',
-      "https://buyer.example.test/buy/example?x=1&y=2",
     );
     expect(html).toContain("Link not recognised");
     expect(html).toContain("This link is <em>missing</em> its use code.");
     expect(html).toContain(
-      '<a class="go" href="https://buyer.example.test/buy/example?x=1&amp;y=2">Back to your purchase</a>',
+      '<a class="go" href="https://buyer.onhummingbird.com/purchases">Back to your purchase</a>',
     );
     expect(html).not.toContain("target=");
     expect(html).not.toContain("_blank");

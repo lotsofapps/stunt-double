@@ -13,7 +13,6 @@ import { catalogView } from "./catalog.js";
 import type { ServiceConfig } from "./config.js";
 import { UltraFaceDetector, type FaceDetector } from "./face.js";
 import {
-  IntakeStore,
   pathOnly,
   readQueryToken,
   readUseCode,
@@ -22,11 +21,23 @@ import {
 } from "./intake.js";
 import {
   checkingPageState,
+  jobPageState,
+  PURCHASE_URL,
   renderAppPage,
   renderMissingLinkPage,
   renderNotFoundPage,
   uploadPageState,
+  useUnavailablePageState,
 } from "./page.js";
+import {
+  MemoryStore,
+  newHoldIdempotencyKey,
+  type Job,
+  type PendingSubmission,
+  type Store,
+  type UseSession,
+} from "./store.js";
+import { UsageClient } from "./usage.js";
 import {
   validateSubmission,
   type SubmissionInput,
@@ -40,7 +51,9 @@ export function defaultBuyerDistDir(): string {
 export interface BuildAppOptions {
   buyerDistDir?: string;
   detector?: FaceDetector;
-  store?: IntakeStore;
+  store?: Store;
+  usage?: UsageClient;
+  now?: () => number;
 }
 
 function header(value: string | string[] | undefined): string | undefined {
@@ -98,9 +111,58 @@ export function buildApp(config: ServiceConfig, options: BuildAppOptions = {}): 
   const indexHtml = readFileSync(join(buyerDistDir, "index.html"), "utf8");
   const catalog = catalogView();
   const detector = options.detector ?? new UltraFaceDetector();
-  const store = options.store ?? new IntakeStore();
+  const store = options.store ?? new MemoryStore(options.now);
+  const usage =
+    options.usage ??
+    new UsageClient({
+      timeoutMs: config.holdTimeoutMs,
+      retryBaseMs: config.holdRetryBaseMs,
+      retryMaxMs: config.holdRetryMaxMs,
+      log: (line) => console.error(`stunt-double: ${line}`),
+    });
+
+  const holdControllers = new Map<string, AbortController>();
+
+  function startHold(pending: PendingSubmission): void {
+    const controller = new AbortController();
+    holdControllers.set(pending.token, controller);
+    void (async () => {
+      try {
+        const answer = await usage.holdToDefinite(
+          {
+            baseUrl: config.usageApiBaseUrl,
+            apiToken: config.usageApiKey,
+            accessSecret: pending.code,
+            operation: config.operation,
+            units: 1,
+            idempotencyKey: pending.holdIdempotencyKey,
+          },
+          controller.signal,
+        );
+        if (controller.signal.aborted) return;
+        if (answer.kind === "allowed") {
+          store.createJobFromPending(pending, answer.holdId);
+          console.log("stunt-double: hold allowed; job queued");
+        } else {
+          store.markPendingRefused(pending.token);
+          console.log(`stunt-double: hold refused (status ${answer.status})`);
+        }
+      } catch (error) {
+        if (controller.signal.aborted) return;
+        const name = error instanceof Error ? error.name : "unknown";
+        console.error(`stunt-double: hold worker stopped unexpectedly (${name})`);
+      } finally {
+        holdControllers.delete(pending.token);
+      }
+    })();
+  }
 
   const app = Fastify({ logger: false, bodyLimit: 64 * 1024 * 1024 });
+
+  app.addHook("onClose", async () => {
+    for (const controller of holdControllers.values()) controller.abort();
+    holdControllers.clear();
+  });
 
   app.get("/healthz", async () => ({ status: "ok" }));
 
@@ -129,54 +191,145 @@ export function buildApp(config: ServiceConfig, options: BuildAppOptions = {}): 
     return reply
       .code(400)
       .type("text/html; charset=utf-8")
-      .send(renderMissingLinkPage(indexHtml, config.offerPageUrl));
+      .send(renderMissingLinkPage(indexHtml));
   }
 
-  function openUseLink(reply: FastifyReply, code: string, rawUrl: string | undefined) {
-    const session = store.createSession(code);
-    reply.header("set-cookie", sessionCookie(session.token));
-    return reply
-      .type("text/html; charset=utf-8")
-      .send(renderAppPage(indexHtml, uploadPageState(catalog), pathOnly(rawUrl)));
+  function notFound(reply: FastifyReply) {
+    return reply.code(404).type("text/html; charset=utf-8").send(renderNotFoundPage(indexHtml));
   }
 
   function sessionFor(request: { headers: { cookie?: string | undefined } }) {
     return store.session(sessionTokenFromCookie(request.headers.cookie));
   }
 
+  function renderUpload(reply: FastifyReply, rawUrl?: string) {
+    return reply
+      .type("text/html; charset=utf-8")
+      .send(
+        renderAppPage(
+          indexHtml,
+          uploadPageState(catalog),
+          rawUrl === undefined ? undefined : pathOnly(rawUrl),
+        ),
+      );
+  }
+
+  function renderChecking(reply: FastifyReply, pending: PendingSubmission, cleanPath?: string) {
+    return reply
+      .type("text/html; charset=utf-8")
+      .send(
+        renderAppPage(
+          indexHtml,
+          checkingPageState(catalog, pending),
+          cleanPath,
+        ),
+      );
+  }
+
+  function renderUseUnavailable(reply: FastifyReply, cleanPath?: string) {
+    return reply
+      .type("text/html; charset=utf-8")
+      .send(
+        renderAppPage(
+          indexHtml,
+          useUnavailablePageState(),
+          cleanPath,
+        ),
+      );
+  }
+
+  function renderJob(
+    reply: FastifyReply,
+    job: Job,
+    screen: "queued" | "generating" | "repeat",
+    cleanPath?: string,
+  ) {
+    return reply
+      .type("text/html; charset=utf-8")
+      .send(renderAppPage(indexHtml, jobPageState(catalog, job, screen), cleanPath));
+  }
+
+  function renderCurrentJob(reply: FastifyReply, job: Job, cleanPath?: string) {
+    if (job.state === "queued") return renderJob(reply, job, "queued", cleanPath);
+    if (job.state === "generating") return renderJob(reply, job, "generating", cleanPath);
+    // ready, failed, expired and deleted screens arrive with later PRs.
+    return notFound(reply);
+  }
+
+  function renderSession(reply: FastifyReply, session: UseSession) {
+    const job = store.activeJobForCode(session.code);
+    if (job !== undefined) {
+      return renderCurrentJob(reply, job, `/?job_token=${encodeURIComponent(job.token)}`);
+    }
+    const pending = store.pendingForSession(session);
+    if (pending !== undefined && pending.state === "checking") {
+      return renderChecking(reply, pending);
+    }
+    if (pending !== undefined && pending.state === "refused") {
+      return renderUseUnavailable(reply, "/");
+    }
+    return renderUpload(reply);
+  }
+
+  function openUseLink(
+    request: { headers: { cookie?: string | undefined } },
+    reply: FastifyReply,
+    code: string,
+    rawUrl: string,
+  ) {
+    const existing = sessionFor(request);
+    let session: UseSession;
+    if (existing !== undefined && existing.code === code) {
+      session = existing;
+    } else {
+      session = store.createSession(code);
+      reply.header("set-cookie", sessionCookie(session.token));
+    }
+    const cleanPath = pathOnly(rawUrl);
+    const job = store.activeJobForCode(code);
+    if (job !== undefined) {
+      return renderJob(reply, job, "repeat", cleanPath);
+    }
+    const pending = store.pendingForSession(session);
+    if (pending !== undefined && pending.state === "checking") {
+      return renderChecking(reply, pending, cleanPath);
+    }
+    if (pending !== undefined && pending.state === "refused") {
+      return renderUseUnavailable(reply, cleanPath);
+    }
+    return renderUpload(reply, rawUrl);
+  }
+
   app.get("/", async (request, reply) => {
     noStore(reply);
-    const rawUrl = request.raw.url;
-    const pendingToken = readQueryToken(rawUrl, "pending");
+    const rawUrl = request.raw.url ?? "";
+    const pendingToken = readQueryToken(rawUrl, "pending") ?? readQueryToken(rawUrl, "pending_token");
     if (pendingToken !== undefined) {
       const pending = store.pendingByToken(pendingToken);
       if (pending !== undefined && pending.state === "checking") {
-        return reply
-          .type("text/html; charset=utf-8")
-          .send(renderAppPage(indexHtml, checkingPageState(catalog, pending)));
+        return renderChecking(reply, pending);
       }
       const useCode = readUseCode(rawUrl);
-      if (useCode.kind === "valid") return openUseLink(reply, useCode.code, rawUrl);
+      if (useCode.kind === "valid") return openUseLink(request, reply, useCode.code, rawUrl);
       if (useCode.kind === "invalid") return missingLink(reply);
-      return reply.code(404).type("text/html; charset=utf-8").send(renderNotFoundPage(indexHtml));
+      const session = sessionFor(request);
+      if (session !== undefined) return renderSession(reply, session);
+      return notFound(reply);
+    }
+
+    const jobToken = readQueryToken(rawUrl, "job_token");
+    if (jobToken !== undefined) {
+      const job = store.jobByToken(jobToken);
+      if (job !== undefined) return renderCurrentJob(reply, job);
+      return notFound(reply);
     }
 
     const useCode = readUseCode(rawUrl);
-    if (useCode.kind === "valid") return openUseLink(reply, useCode.code, rawUrl);
+    if (useCode.kind === "valid") return openUseLink(request, reply, useCode.code, rawUrl);
     if (useCode.kind === "invalid") return missingLink(reply);
 
     const session = sessionFor(request);
-    if (session !== undefined) {
-      const pending = store.pendingForSession(session);
-      if (pending !== undefined && pending.state === "checking") {
-        return reply
-          .type("text/html; charset=utf-8")
-          .send(renderAppPage(indexHtml, checkingPageState(catalog, pending)));
-      }
-      return reply
-        .type("text/html; charset=utf-8")
-        .send(renderAppPage(indexHtml, uploadPageState(catalog)));
-    }
+    if (session !== undefined) return renderSession(reply, session);
     return missingLink(reply);
   });
 
@@ -186,12 +339,26 @@ export function buildApp(config: ServiceConfig, options: BuildAppOptions = {}): 
     if (session === undefined) {
       return reply.code(401).send({ status: "refused", error: "no active use" });
     }
+    const job = store.activeJobForCode(session.code);
+    if (job !== undefined) {
+      return reply.code(200).send({
+        status: "repeat",
+        job_token: job.token,
+        preview: job.preview,
+      });
+    }
     const existing = store.pendingForSession(session);
-    if (existing !== undefined) {
+    if (existing !== undefined && existing.state === "checking") {
       return reply.code(200).send({
         status: "checking",
         pending_token: existing.token,
         preview: existing.preview,
+      });
+    }
+    if (existing !== undefined && existing.state === "refused") {
+      return reply.code(200).send({
+        status: "use_unavailable",
+        offer_url: PURCHASE_URL,
       });
     }
     const input = parseSubmissionInput(request.body);
@@ -199,12 +366,17 @@ export function buildApp(config: ServiceConfig, options: BuildAppOptions = {}): 
     if (!result.ok) {
       return reply.code(400).send({ status: "rejected", banner: result.banner });
     }
-    const pending = store.createPending(session, {
-      name: result.value.name,
-      storyline: result.value.storyline,
-      style: result.value.style,
-      layout: result.value.layout,
-    });
+    const pending = store.createPending(
+      session,
+      {
+        name: result.value.name,
+        storyline: result.value.storyline,
+        style: result.value.style,
+        layout: result.value.layout,
+      },
+      newHoldIdempotencyKey(),
+    );
+    startHold(pending);
     return reply.code(201).send({
       status: "checking",
       pending_token: pending.token,
@@ -222,8 +394,13 @@ export function buildApp(config: ServiceConfig, options: BuildAppOptions = {}): 
         return reply.code(200).send({ state: pending.state });
       }
     }
-    // Job tokens arrive with the job store in a later PR; until then they are
-    // unknown and refused like any other token.
+    const jobToken = readQueryToken(rawUrl, "job_token");
+    if (jobToken !== undefined) {
+      const job = store.jobByToken(jobToken);
+      if (job !== undefined) {
+        return reply.code(200).send({ state: job.state });
+      }
+    }
     return reply.code(404).send({ error: "not found" });
   });
 

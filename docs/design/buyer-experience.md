@@ -1,4 +1,4 @@
-<!-- design:locked:923f5d9 2026-12-31 type=visual-design -->
+<!-- design:locked:c228c5c 2027-01-01 type=visual-design -->
 # Stunt Double · buyer experience · pass 10 (locked)
 
 **Locked:** On 2026-12-29, Ian said "Apply it to the Stunt Double repo" for this pass 10 design. Pass 10
@@ -17,7 +17,7 @@ The five items marked Owner in the fix list. Each is a design-owner decision, co
 | # | Decision | Rule |
 |---|---|---|
 | D1 | What "Save all 8 pages" does | Share sheet where the browser can share files; otherwise 8 separate downloads. Never an archive. Full rule §7.2. |
-| D2 | Where "Back to your purchase" goes | One anchor, label stays "Back to your purchase", same destination on both error screens: the Hummingbird offer page for this service, set by configuration. Opens in the same tab. |
+| D2 | Where "Back to your purchase" goes | One anchor, label stays "Back to your purchase", same destination on both error screens: the fixed URL `https://buyer.onhummingbird.com/purchases` for every seller. No per-offer URL. Opens in the same tab. |
 | D3 | Retry after failure | Failed always shows **Try again**. It returns to the upload page with photos cleared and look, layout, name and story kept. A new job and a new hold start only when the buyer submits again. Retry is allowed again after each failure for as long as Hummingbird allows a new hold; a refused hold lands on `use-unavailable`. |
 | D4 | Pill sizes | **Changed.** Every pill control is at least 44 px tall on phone and 32 px tall on desktop (was ~22 px). Full rule §5. |
 | D5 | Photo 1 and the catalog names | Photo 1 has **Replace cover photo** only, never Remove (a submission needs 1–3 photos, SD-IN-01). Names locked: looks K-Pop Star for a Day, 90s Hong Kong Cinema, Paris Fashion Week; layouts High-Fashion Gloss, Indie Film Zine. |
@@ -254,11 +254,10 @@ On tap the page fetches the 8 JPEGs, then:
   sent and no hold is made until the buyer taps **Make my issue**. If the new hold is refused the page
   shows `01b-use-unavailable`.
 - **Back to your purchase (D2).** An anchor styled as the dark primary `.go` button, same label on
-  `01-missing-link`, `01b-use-unavailable` and any later refused submission. Destination: the Hummingbird
-  offer page for this service, one configured URL per offer: `https://<buyer-host>/buy/<link_id>`, where
-  `link_id` is the offer's public buy-link id (12 characters, `[A-Za-z0-9_-]`); every buyer of the offer gets
-  the same URL. Staging host is `hummingbird-buyer-sg.onrender.com`; no production buyer host exists yet.
-  Same tab.
+  `01-missing-link`, `01b-use-unavailable` and any later refused submission. Destination: one fixed URL,
+  `https://buyer.onhummingbird.com/purchases`, the Your purchases page on `buyer.onhummingbird.com`, for
+  every seller and every offer. No per-offer URL and no staging host. The destination is a code constant,
+  not configuration. Same tab.
 - **Copy kept verbatim** from pass 9: the expired, resubmit-after-expiry, failed, use-unavailable,
   missing-link, checking, queued, generating, repeat-same-job text; the story card labels ("Name on the
   cover", "Storyline or occasion", "3 of 40", "72 of 300", "Optional", placeholders "Add a name" /

@@ -159,20 +159,24 @@ export interface ServiceEnv {
   HUMMINGBIRD_USAGE_API_BASE_URL?: string | undefined;
   HUMMINGBIRD_API_TOKEN?: string | undefined;
   STUNT_DOUBLE_OPERATION?: string | undefined;
-  HUMMINGBIRD_OFFER_PAGE_URL?: string | undefined;
   HUMMINGBIRD_SERVICE_SECRET?: string | undefined;
   HOST?: string | undefined;
   PORT?: string | undefined;
+  STUNT_DOUBLE_HOLD_TIMEOUT_MS?: string | undefined;
+  STUNT_DOUBLE_HOLD_RETRY_MS?: string | undefined;
+  STUNT_DOUBLE_HOLD_RETRY_MAX_MS?: string | undefined;
 }
 
 export const BASE_SERVICE_ENV: Record<string, string> = {
   HUMMINGBIRD_USAGE_API_BASE_URL: "https://usage.example.test",
   HUMMINGBIRD_API_TOKEN: "usage-key-default",
   STUNT_DOUBLE_OPERATION: "sd_use",
-  HUMMINGBIRD_OFFER_PAGE_URL: "https://buyer.example.test/buy/example",
   HUMMINGBIRD_SERVICE_SECRET: "service-secret-default",
   HOST: "127.0.0.1",
   PORT: "0",
+  STUNT_DOUBLE_HOLD_TIMEOUT_MS: "600000",
+  STUNT_DOUBLE_HOLD_RETRY_MS: "60000",
+  STUNT_DOUBLE_HOLD_RETRY_MAX_MS: "60000",
 };
 
 export function serviceEnv(overrides: ServiceEnv = {}): Record<string, string> {
@@ -307,10 +311,12 @@ export type BuiltConfig = {
   usageApiBaseUrl: string;
   usageApiKey: string;
   operation: string;
-  offerPageUrl: string;
   serviceSecret: string;
   host: string;
   port: number;
+  holdTimeoutMs: number;
+  holdRetryBaseMs: number;
+  holdRetryMaxMs: number;
 };
 
 export async function loadBuiltConfig(env: ServiceEnv): Promise<BuiltConfig> {

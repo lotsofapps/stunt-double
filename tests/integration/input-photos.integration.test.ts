@@ -2,7 +2,7 @@
 // single-face checks run before any hold, with one banner at a time and no
 // Usage API call for rejected input.
 import { randomUUID } from "node:crypto";
-import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { afterAll, beforeAll, beforeEach, describe, expect, test } from "bun:test";
 import { ensureBuilt, startService, type RunningService } from "./helpers.js";
 import {
   fixtureBytes,
@@ -31,6 +31,13 @@ afterAll(async () => {
   if (spy) await spy.stop();
 }, 10_000);
 
+let expectedHolds = 0;
+
+beforeEach(() => {
+  spy.reset();
+  expectedHolds = 0;
+});
+
 async function freshSession(): Promise<string> {
   const opened = await openUseLink(service.url, `photo-code-${randomUUID()}`);
   expect(opened.response.status).toBe(200);
@@ -42,13 +49,15 @@ async function submit(cookie: string, photos: Uint8Array[], fields = FIELDS) {
   return submitRaw(service.url, cookie, submissionBody(photos, fields));
 }
 
-function expectAccepted(result: Awaited<ReturnType<typeof submit>>): string {
+async function expectAccepted(result: Awaited<ReturnType<typeof submit>>): Promise<string> {
   expect(result.response.status).toBe(201);
   expect(result.body.status).toBe("checking");
   expect(typeof result.body.pending_token).toBe("string");
   expect(result.body.pending_token.length).toBeGreaterThanOrEqual(32);
   expect(Object.keys(result.body).sort()).toEqual(["pending_token", "preview", "status"]);
-  expect(spy.calls).toHaveLength(0);
+  expectedHolds += 1;
+  await spy.waitForCalls(expectedHolds);
+  expect(spy.calls).toHaveLength(expectedHolds);
   return result.body.pending_token;
 }
 
@@ -77,28 +86,28 @@ describe("SD-IN-01 photo count, format, and size", () => {
     const neil = await fixtureBytes("neil-armstrong.jpg");
 
     const one = await submit(await freshSession(), [sally]);
-    expectAccepted(one);
+    await expectAccepted(one);
 
     const two = await submit(await freshSession(), [sally, mae]);
-    expectAccepted(two);
+    await expectAccepted(two);
 
     const three = await submit(await freshSession(), [sally, mae, neil]);
-    expectAccepted(three);
+    await expectAccepted(three);
   });
 
   test("accepts PNG and WebP photos", async () => {
     const png = await fixtureBytes("mae-jemison.png");
     const webp = await fixtureBytes("sally-ride.webp");
-    expectAccepted(await submit(await freshSession(), [png]));
-    expectAccepted(await submit(await freshSession(), [webp]));
-    expectAccepted(await submit(await freshSession(), [png, webp]));
+    await expectAccepted(await submit(await freshSession(), [png]));
+    await expectAccepted(await submit(await freshSession(), [webp]));
+    await expectAccepted(await submit(await freshSession(), [png, webp]));
   });
 
   test("accepts a photo of exactly 10,485,760 bytes", async () => {
     const sally = await fixtureBytes("sally-ride.jpg");
     const exact = padTo(sally, MAX_PHOTO_BYTES);
     expect(exact.length).toBe(10_485_760);
-    expectAccepted(await submit(await freshSession(), [exact]));
+    await expectAccepted(await submit(await freshSession(), [exact]));
   });
 
   test("rejects zero photos with the cover photo banner", async () => {
@@ -110,7 +119,7 @@ describe("SD-IN-01 photo count, format, and size", () => {
     });
     // The rejected submission did not consume the session or store a pending.
     const sally = await fixtureBytes("sally-ride.jpg");
-    expectAccepted(await submit(cookie, [sally]));
+    await expectAccepted(await submit(cookie, [sally]));
   });
 
   test("rejects a fourth photo", async () => {
@@ -201,6 +210,6 @@ describe("SD-IN-02 single-face check and one banner at a time", () => {
       title: "Photo 1 shows more than one face.",
       body: PHOTO_ONE_FACE_BODY,
     });
-    expectAccepted(await submit(cookie, [sally]));
+    await expectAccepted(await submit(cookie, [sally]));
   });
 });
