@@ -1,11 +1,6 @@
 // SD-HB-01 integration: the use code is read on the server and never exposed.
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from "bun:test";
-import {
-  ensureBuilt,
-  startService,
-  type RunningService,
-  type ServiceEnv,
-} from "./helpers.js";
+import { ensureBuilt, startService, type RunningService } from "./helpers.js";
 import {
   submissionBody,
   fixtureBytes,
@@ -16,19 +11,15 @@ import {
   type UsageSpy,
 } from "./intake-helpers.js";
 
-const OFFER_URL = "https://buyer.example.test/buy/example?plan=one&ref=use";
+const PURCHASE_URL = "https://buyer.onhummingbird.com/purchases";
 
 let spy: UsageSpy;
 let service: RunningService;
 
-const SERVICE_ENV: ServiceEnv = {
-  HUMMINGBIRD_OFFER_PAGE_URL: OFFER_URL,
-};
-
 beforeAll(async () => {
   await ensureBuilt();
   spy = startUsageSpy();
-  service = await startService({ ...SERVICE_ENV, HUMMINGBIRD_USAGE_API_BASE_URL: spy.url });
+  service = await startService({ HUMMINGBIRD_USAGE_API_BASE_URL: spy.url });
 }, 240_000);
 
 afterAll(async () => {
@@ -49,7 +40,7 @@ function expectMissingLink(response: Response, html: string, extraForbidden: str
   expect(html).toContain("Link not recognised");
   expect(html).toContain("This link is <em>missing</em> its use code.");
   expect(html).toContain(
-    '<a class="go" href="https://buyer.example.test/buy/example?plan=one&amp;ref=use">Back to your purchase</a>',
+    `<a class="go" href="${PURCHASE_URL}">Back to your purchase</a>`,
   );
   expect(html).not.toContain("target=");
   expect(html).not.toContain("_blank");

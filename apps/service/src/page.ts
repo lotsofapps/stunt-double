@@ -2,6 +2,8 @@ import type { CatalogView } from "./catalog.js";
 import { MAX_NAME_LENGTH, MAX_PHOTO_BYTES, MAX_PHOTOS, MAX_STORYLINE_LENGTH, MIN_PHOTOS } from "./catalog.js";
 import type { Job, PendingSubmission } from "./store.js";
 
+export const PURCHASE_URL = "https://buyer.onhummingbird.com/purchases";
+
 export interface UploadPageState {
   screen: "upload";
   catalog: CatalogView;
@@ -39,7 +41,7 @@ export type PageState =
   | JobPageState
   | UseUnavailablePageState;
 
-export function uploadPageState(catalog: CatalogView, offerUrl: string): UploadPageState {
+export function uploadPageState(catalog: CatalogView): UploadPageState {
   return {
     screen: "upload",
     catalog,
@@ -48,21 +50,20 @@ export function uploadPageState(catalog: CatalogView, offerUrl: string): UploadP
       storyline: MAX_STORYLINE_LENGTH,
       photos: { min: MIN_PHOTOS, max: MAX_PHOTOS, maxBytes: MAX_PHOTO_BYTES },
     },
-    offerUrl,
+    offerUrl: PURCHASE_URL,
   };
 }
 
 export function checkingPageState(
   catalog: CatalogView,
   pending: PendingSubmission,
-  offerUrl: string,
 ): CheckingPageState {
   return {
     screen: "checking",
     pendingToken: pending.token,
     preview: pending.preview,
     catalog,
-    offerUrl,
+    offerUrl: PURCHASE_URL,
   };
 }
 
@@ -79,8 +80,8 @@ export function jobPageState(
   };
 }
 
-export function useUnavailablePageState(offerUrl: string): UseUnavailablePageState {
-  return { screen: "use_unavailable", offerUrl };
+export function useUnavailablePageState(): UseUnavailablePageState {
+  return { screen: "use_unavailable", offerUrl: PURCHASE_URL };
 }
 
 export function escapeHtml(text: string): string {
@@ -126,8 +127,8 @@ export function renderAppPage(
   return `${indexHtml.slice(0, index)}${scripts.join("")}${indexHtml.slice(index)}`;
 }
 
-export function renderMissingLinkPage(indexHtml: string, offerPageUrl: string): string {
-  const href = escapeHtml(offerPageUrl);
+export function renderMissingLinkPage(indexHtml: string): string {
+  const href = escapeHtml(PURCHASE_URL);
   return `<!doctype html>
 <html lang="en">
 <head>

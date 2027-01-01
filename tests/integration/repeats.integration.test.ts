@@ -49,7 +49,6 @@ describe("SD-HB-08 repeats on the built service", () => {
       HUMMINGBIRD_USAGE_API_BASE_URL: standin.url,
       HUMMINGBIRD_API_TOKEN: API_TOKEN,
       STUNT_DOUBLE_OPERATION: "sd_use",
-      HUMMINGBIRD_OFFER_PAGE_URL: "https://buyer.example.test/buy/example",
     });
   }, 240_000);
 

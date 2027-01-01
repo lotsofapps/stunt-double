@@ -5,7 +5,7 @@
 # `POST /v1/availability`, and the health check at `/healthz`. `PORT` comes
 # from Render; HOST stays non-loopback.
 #
-# The five required config values are `sync: false`, so their values are
+# The four required config values are `sync: false`, so their values are
 # entered in the Render dashboard and never committed. HOST and NODE_ENV are
 # non-secret server settings. No registry credential is needed: Render builds
 # the image from this repository.
@@ -31,8 +31,6 @@ services:
       - key: HUMMINGBIRD_API_TOKEN
         sync: false
       - key: STUNT_DOUBLE_OPERATION
-        sync: false
-      - key: HUMMINGBIRD_OFFER_PAGE_URL
         sync: false
       - key: HUMMINGBIRD_SERVICE_SECRET
         sync: false

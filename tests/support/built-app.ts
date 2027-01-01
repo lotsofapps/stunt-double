@@ -36,7 +36,6 @@ export function testConfig(overrides: Partial<ServiceConfig> = {}): ServiceConfi
     usageApiBaseUrl: "http://127.0.0.1:1",
     usageApiKey: "test-usage-api-token",
     operation: "sd_use",
-    offerPageUrl: "https://buyer.example.test/buy/example",
     serviceSecret: "test-service-secret",
     host: "127.0.0.1",
     port: 0,

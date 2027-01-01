@@ -11,7 +11,7 @@ import {
 import { launchBrowser } from "./browser.js";
 
 const SALLY = join(ROOT, "tests/fixtures/images/sally-ride.jpg");
-const OFFER_URL = "https://buyer.example.test/buy/refused-hb04";
+const PURCHASE_URL = "https://buyer.onhummingbird.com/purchases";
 const API_TOKEN = "ui-hold-api-token";
 
 let browser: Browser;
@@ -31,7 +31,6 @@ beforeAll(async () => {
   service = await startService({
     HUMMINGBIRD_USAGE_API_BASE_URL: standin.url,
     HUMMINGBIRD_API_TOKEN: API_TOKEN,
-    HUMMINGBIRD_OFFER_PAGE_URL: OFFER_URL,
   });
   browser = await launchBrowser();
 }, 240_000);
@@ -83,7 +82,7 @@ describe("SD-HB-04 hold screens in the browser", () => {
       "We couldn’t reserve your use, so no issue was started and nothing was made.",
     );
     const link = target.getByRole("link", { name: "Back to your purchase" });
-    expect(await link.getAttribute("href")).toBe(OFFER_URL);
+    expect(await link.getAttribute("href")).toBe(PURCHASE_URL);
     expect(await link.getAttribute("target")).toBeNull();
     const content = await target.content();
     expect(content).not.toContain(code);
@@ -98,18 +97,18 @@ describe("SD-HB-04 hold screens in the browser", () => {
     expect(sent["ttl_seconds"]).toBe(1800);
     expect(sent["operation"]).toBe("sd_use");
 
-    await target.route(OFFER_URL, (route) =>
+    await target.route(PURCHASE_URL, (route) =>
       route.fulfill({ status: 200, contentType: "text/html", body: "<h1>Purchase</h1>" }),
     );
     const pagesBefore = target.context().pages().length;
     await Promise.all([
-      target.waitForURL(OFFER_URL),
+      target.waitForURL(PURCHASE_URL),
       link.click(),
     ]);
-    expect(target.url()).toBe(OFFER_URL);
+    expect(target.url()).toBe(PURCHASE_URL);
     expect(target.context().pages().length).toBe(pagesBefore);
     expect(await target.locator("h1").innerText()).toBe("Purchase");
-    await target.unroute(OFFER_URL);
+    await target.unroute(PURCHASE_URL);
   }, 60_000);
 
   test("an unknown hold stays on 02b-checking under the pending token on reload with no new hold", async () => {

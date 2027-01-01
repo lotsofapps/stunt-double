@@ -13,7 +13,6 @@ import { startUsageStandIn, type StandIn } from "../support/hummingbird-standin.
 import { waitFor } from "../support/built-app.js";
 
 const API_TOKEN = "usage-api-token-hb03";
-const OFFER_URL = "https://buyer.example.test/buy/example";
 const ALLOWED_CODE = "allowed-code-hb03";
 const ALLOWED_CODE_TWO = "allowed-code-two-hb03";
 
@@ -35,7 +34,6 @@ beforeAll(async () => {
     HUMMINGBIRD_USAGE_API_BASE_URL: standin.url,
     HUMMINGBIRD_API_TOKEN: API_TOKEN,
     STUNT_DOUBLE_OPERATION: "sd_use",
-    HUMMINGBIRD_OFFER_PAGE_URL: OFFER_URL,
   });
 }, 240_000);
 

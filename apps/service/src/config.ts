@@ -4,7 +4,6 @@ export interface ServiceConfig {
   readonly usageApiBaseUrl: string;
   readonly usageApiKey: string;
   readonly operation: string;
-  readonly offerPageUrl: string;
   readonly serviceSecret: string;
   readonly host: string;
   readonly port: number;
@@ -24,7 +23,6 @@ const REQUIRED_ENV = [
   "HUMMINGBIRD_USAGE_API_BASE_URL",
   "HUMMINGBIRD_API_TOKEN",
   "STUNT_DOUBLE_OPERATION",
-  "HUMMINGBIRD_OFFER_PAGE_URL",
   "HUMMINGBIRD_SERVICE_SECRET",
 ] as const;
 
@@ -77,7 +75,6 @@ export function loadConfig(env: Env = process.env): ServiceConfig {
     usageApiBaseUrl: httpUrl(env, "HUMMINGBIRD_USAGE_API_BASE_URL"),
     usageApiKey: read(env, "HUMMINGBIRD_API_TOKEN"),
     operation: read(env, "STUNT_DOUBLE_OPERATION"),
-    offerPageUrl: httpUrl(env, "HUMMINGBIRD_OFFER_PAGE_URL"),
     serviceSecret: read(env, "HUMMINGBIRD_SERVICE_SECRET"),
     host: read(env, "HOST") || "0.0.0.0",
     port: port(env),

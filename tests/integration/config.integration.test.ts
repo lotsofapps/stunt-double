@@ -14,7 +14,6 @@ const ALPHA = {
   baseUrl: "https://usage-alpha.example.test/api",
   key: "usage-key-alpha-7c1e",
   operation: "sd_alpha",
-  offerUrl: "https://buyer-alpha.example.test/buy/alpha",
   secret: "service-secret-alpha-4d2b",
 } as const;
 
@@ -22,7 +21,6 @@ const BETA = {
   baseUrl: "https://usage-beta.example.test/api",
   key: "usage-key-beta-93af",
   operation: "sd_beta",
-  offerUrl: "https://buyer-beta.example.test/buy/beta",
   secret: "service-secret-beta-1e8c",
 } as const;
 
@@ -31,7 +29,6 @@ function envFor(target: typeof ALPHA | typeof BETA): ServiceEnv {
     HUMMINGBIRD_USAGE_API_BASE_URL: target.baseUrl,
     HUMMINGBIRD_API_TOKEN: target.key,
     STUNT_DOUBLE_OPERATION: target.operation,
-    HUMMINGBIRD_OFFER_PAGE_URL: target.offerUrl,
     HUMMINGBIRD_SERVICE_SECRET: target.secret,
   };
 }
@@ -46,14 +43,12 @@ describe("configuration switches one deployment (SD-NG-04)", () => {
     expect(alpha.usageApiBaseUrl).toBe(ALPHA.baseUrl);
     expect(alpha.usageApiKey).toBe(ALPHA.key);
     expect(alpha.operation).toBe(ALPHA.operation);
-    expect(alpha.offerPageUrl).toBe(ALPHA.offerUrl);
     expect(alpha.serviceSecret).toBe(ALPHA.secret);
 
     const beta = await loadBuiltConfig(envFor(BETA));
     expect(beta.usageApiBaseUrl).toBe(BETA.baseUrl);
     expect(beta.usageApiKey).toBe(BETA.key);
     expect(beta.operation).toBe(BETA.operation);
-    expect(beta.offerPageUrl).toBe(BETA.offerUrl);
     expect(beta.serviceSecret).toBe(BETA.secret);
   });
 

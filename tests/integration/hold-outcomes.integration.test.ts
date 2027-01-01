@@ -15,7 +15,7 @@ import { startUsageStandIn, type StandIn } from "../support/hummingbird-standin.
 import { waitFor } from "../support/built-app.js";
 
 const API_TOKEN = "usage-api-token-hb04";
-const OFFER_URL = "https://buyer.example.test/buy/abc?plan=one&ref=use";
+const PURCHASE_URL = "https://buyer.onhummingbird.com/purchases";
 const DENIED_CODE = "denied-code-hb04";
 const INVALID_CODE = "invalid-secret-code-hb04";
 const UNKNOWN_OPERATION_CODE = "unknown-operation-code-hb04";
@@ -42,7 +42,6 @@ beforeAll(async () => {
     HUMMINGBIRD_USAGE_API_BASE_URL: standin.url,
     HUMMINGBIRD_API_TOKEN: API_TOKEN,
     STUNT_DOUBLE_OPERATION: "sd_use",
-    HUMMINGBIRD_OFFER_PAGE_URL: OFFER_URL,
     STUNT_DOUBLE_HOLD_TIMEOUT_MS: "1000",
     STUNT_DOUBLE_HOLD_RETRY_MS: "10",
     STUNT_DOUBLE_HOLD_RETRY_MAX_MS: "20",
@@ -87,7 +86,7 @@ async function expectUseUnavailable(code: string): Promise<void> {
     const bootstrap = await pageWithCookie(opened.cookie);
     return bootstrap.screen === "use_unavailable" ? bootstrap : undefined;
   });
-  expect(unavailable.offerUrl).toBe(OFFER_URL);
+  expect(unavailable.offerUrl).toBe(PURCHASE_URL);
   expect(unavailable.jobToken).toBeUndefined();
   expect(unavailable.pendingToken).toBeUndefined();
 
@@ -115,7 +114,7 @@ async function expectUseUnavailable(code: string): Promise<void> {
   // A repeated submit makes no new hold and reports the same unavailable use.
   const repeated = await submitValid(opened.cookie);
   expect(repeated.response.status).toBe(200);
-  expect(repeated.body).toEqual({ status: "use_unavailable", offer_url: OFFER_URL });
+  expect(repeated.body).toEqual({ status: "use_unavailable", offer_url: PURCHASE_URL });
 
   // Re-opening the use link also shows 01b without a hold.
   const reopened = await openUseLink(service.url, code);

@@ -22,6 +22,7 @@ import {
 import {
   checkingPageState,
   jobPageState,
+  PURCHASE_URL,
   renderAppPage,
   renderMissingLinkPage,
   renderNotFoundPage,
@@ -190,7 +191,7 @@ export function buildApp(config: ServiceConfig, options: BuildAppOptions = {}): 
     return reply
       .code(400)
       .type("text/html; charset=utf-8")
-      .send(renderMissingLinkPage(indexHtml, config.offerPageUrl));
+      .send(renderMissingLinkPage(indexHtml));
   }
 
   function notFound(reply: FastifyReply) {
@@ -207,7 +208,7 @@ export function buildApp(config: ServiceConfig, options: BuildAppOptions = {}): 
       .send(
         renderAppPage(
           indexHtml,
-          uploadPageState(catalog, config.offerPageUrl),
+          uploadPageState(catalog),
           rawUrl === undefined ? undefined : pathOnly(rawUrl),
         ),
       );
@@ -219,7 +220,7 @@ export function buildApp(config: ServiceConfig, options: BuildAppOptions = {}): 
       .send(
         renderAppPage(
           indexHtml,
-          checkingPageState(catalog, pending, config.offerPageUrl),
+          checkingPageState(catalog, pending),
           cleanPath,
         ),
       );
@@ -231,7 +232,7 @@ export function buildApp(config: ServiceConfig, options: BuildAppOptions = {}): 
       .send(
         renderAppPage(
           indexHtml,
-          useUnavailablePageState(config.offerPageUrl),
+          useUnavailablePageState(),
           cleanPath,
         ),
       );
@@ -357,7 +358,7 @@ export function buildApp(config: ServiceConfig, options: BuildAppOptions = {}): 
     if (existing !== undefined && existing.state === "refused") {
       return reply.code(200).send({
         status: "use_unavailable",
-        offer_url: config.offerPageUrl,
+        offer_url: PURCHASE_URL,
       });
     }
     const input = parseSubmissionInput(request.body);

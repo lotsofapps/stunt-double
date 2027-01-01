@@ -77,7 +77,6 @@ Required:
 - `HUMMINGBIRD_USAGE_API_BASE_URL`: base URL for the Hummingbird Usage API (http or https).
 - `HUMMINGBIRD_API_TOKEN`: server key for the Hummingbird Usage API.
 - `STUNT_DOUBLE_OPERATION`: the single `operation` this deployment offers.
-- `HUMMINGBIRD_OFFER_PAGE_URL`: buyer offer page URL.
 - `HUMMINGBIRD_SERVICE_SECRET`: shared secret Hummingbird sends as `Authorization: Bearer`
   when it calls `/v1/availability`.
 
@@ -94,7 +93,9 @@ Optional:
   250 ms.
 
 One deployment changes targets through these values only; there are no
-sandbox/live copies and no keys or URLs in source.
+sandbox/live copies and no keys or configurable URLs in source. The **Back to
+your purchase** destination is one fixed code constant,
+`https://buyer.onhummingbird.com/purchases`, for every seller.
 
 ## Routes
 
@@ -121,8 +122,8 @@ sandbox/live copies and no keys or URLs in source.
   - A missing, empty, repeated, or over-256-character `hb_use` with no valid
     pending-submission token returns `400` with the server-rendered
     `01-missing-link` page: top pill "Link not recognised" and a same-tab
-    **Back to your purchase** link to `HUMMINGBIRD_OFFER_PAGE_URL`. No
-    redirect, and no `hb_use` in HTML or assets.
+    **Back to your purchase** link to `https://buyer.onhummingbird.com/purchases`.
+    No redirect, and no `hb_use` in HTML or assets.
   - With a valid session cookie and no `hb_use`, reloads the upload page,
     the checking page for a pending submission, the
     `01b-use-unavailable` page after a refused hold, or the current job screen
@@ -140,8 +141,8 @@ sandbox/live copies and no keys or URLs in source.
   the session cookie. No session → `401`. An active job → `200
   {"status":"repeat","job_token","preview"}` for that same job, with no hold.
   An existing pending submission → `200 {"status":"checking","pending_token","preview"}`,
-  or `200 {"status":"use_unavailable","offer_url"}` after a refused hold, with
-  no new hold. Failed input checks → `400
+  or `200 {"status":"use_unavailable","offer_url":"https://buyer.onhummingbird.com/purchases"}`
+  after a refused hold, with no new hold. Failed input checks → `400
   {"status":"rejected","banner":{"title","body"}}`. Passed checks → `201
   {"status":"checking","pending_token","preview":{"name","storyline","style","layout"}}`.
   Passing the checks starts one `hold` in the background; it does not wait for
@@ -273,7 +274,7 @@ The runtime image copies `apps/service/models` alongside `dist`, so face
 detection works with no network access.
 `deploy/targets/stg/render.yaml` is the Render staging Blueprint: one free
 Docker web service `stunt-double-sg` in Singapore with `/healthz` as its health
-check. The five required config values are `sync: false` and are entered in
+check. The four required config values are `sync: false` and are entered in
 Render, never committed.
 
 Local image build and run:
@@ -284,7 +285,6 @@ docker run --rm -p 3000:3000 \
   -e HUMMINGBIRD_USAGE_API_BASE_URL=https://usage.example.test \
   -e HUMMINGBIRD_API_TOKEN=placeholder \
   -e STUNT_DOUBLE_OPERATION=placeholder \
-  -e HUMMINGBIRD_OFFER_PAGE_URL=https://buyer.example.test/buy/placeholder \
   -e HUMMINGBIRD_SERVICE_SECRET=placeholder \
   stunt-double:local
 ```

@@ -16,7 +16,6 @@ async function main(): Promise<void> {
   const app = buildApp(config);
   console.log(`stunt-double: usage API base URL ${config.usageApiBaseUrl}`);
   console.log(`stunt-double: operation ${config.operation}`);
-  console.log(`stunt-double: offer page URL ${config.offerPageUrl}`);
 
   try {
     await app.listen({ host: config.host, port: config.port });
